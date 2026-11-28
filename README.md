@@ -1,7 +1,5 @@
 # F.R.A.N.K.
 
-Tracker-Watch/icons/128.png
-
 **Fristenbasiertes Ressourcen- und Aushangmanagement mit Nachverfolgung und Koordination**
 
 F.R.A.N.K. hält fest, wo welches Plakat hängt und ab wann es ausgetauscht werden soll. Ein Tracker als eigenständige HTML-Datei verwaltet Pläne und Aushänge. Eine optionale Browsererweiterung erinnert persönlich an die gespeicherten Fristen.
