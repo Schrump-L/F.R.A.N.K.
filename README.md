@@ -34,7 +34,7 @@ MIT-Lizenz, siehe `LICENSE`. Nutzung, Änderung, Weitergabe und Verkauf sind erl
 
 Konzeption und Entwicklung: Linus Terbeck. Fehlermeldungen können über die GitHub-Issues des Projekts gemeldet werden. Es gibt keine zugesagten Support- oder Wartungsfristen.
 
-Code und Handbuch wurden mit Unterstützung von ChatGPT/Codex erstellt. Das Kalender-Auge-Logo wurde mit ChatGPT generiert.
+Code und Handbuch wurden mit Unterstützung von Codex erstellt. Das Kalender-Auge-Logo wurde mit ChatGPT generiert.
 
 Die Programme liefern keine externen Softwarebibliotheken, Icon-Sammlungen oder Schriftdateien mit. Die Oberfläche verwendet auf dem jeweiligen Rechner vorhandene Schriften. Im PDF-Handbuch sind ausschließlich die benötigten Zeichen folgender Schriften eingebettet:
 
