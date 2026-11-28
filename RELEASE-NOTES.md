@@ -7,7 +7,7 @@ Erste öffentliche Vorabversion eines einfachen Werkzeugs für physische Plakata
 - Tracker als eigenständige HTML-Datei mit Plänen, Schaukästen, aktuellen Plakaten, Wechselhistorie und A4-Ausdruck.
 - Übersichtskarte, die auf vorhandene Schaukästen verweist.
 - Optionale persönliche Browsererweiterung mit Warnzeitpunkten, Zeilenfarben, datierten Pausen und Icon-Zähler.
-- Handbuch, Kurzanleitung, Quellcode, automatisierte Tests und Prüfbericht.
+- Handbuch, Kurzanleitung, Quellcode und automatisierte Tests.
 
 ## Download
 
@@ -21,11 +21,9 @@ Die Browsererweiterung wird als entpackte Erweiterung installiert. Die Anleitung
 
 Im neuen Tracker **Speicheroptionen → Daten importieren** wählen und die bisherige gespeicherte HTML-Datei auswählen. Anschließend speichern. Die Quelle bleibt unverändert. Danach die Erweiterung aktualisieren beziehungsweise mit der neuen gespeicherten Datei verbinden.
 
-## Prüfstand
+## Stand der Vorabversion
 
-100 automatisierte Tests mit Browser-/Dateiadaptern sind erfolgreich. Die tatsächliche Installation und der Browserneustart unter Windows, dauerhafte Dateifreigaben, native Benachrichtigungen, gerenderte Oberflächen, Barrierefreiheit und physischer Ausdruck sind noch nicht praktisch abgenommen. Deshalb ist diese Veröffentlichung als **Pre-release** gekennzeichnet.
-
-Ein Virenscanner-Ergebnis und eine IT-Freigabe sind nicht Bestandteil der bisherigen Prüfungen. Falls ein Scan durchgeführt wird, dessen Datum, Produkt und Ergebnis hier konkret ergänzen.
+100 automatisierte Tests mit Browser-/Dateiadaptern bestanden. Die praktische Windows-/Browserabnahme ist noch offen. Diese Veröffentlichung ist deshalb als **Pre-release** gekennzeichnet.
 
 ## Lizenz
 

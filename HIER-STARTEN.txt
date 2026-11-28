@@ -19,8 +19,6 @@ Dokumentation:
 - FRANK-Arbeitsgrundlage.md: vollständiger abgestimmter Programmstand.
 - Dokumentation/FRANK-Handbuch.pdf und .docx: Anleitung für beide Programme.
 - Dokumentation/FRANK-Kurzanleitung.pdf: einseitige Alltagshilfe.
-- Pruefbericht.md: Umsetzung, 100 bestandene automatisierte Tests
-  und ausdrücklich noch nicht getestete Windows-/Browser-Szenarien.
 - SHA256SUMS.txt: Prüfsummen der Originaldateien in diesem Paket.
 
 Die Oberfläche und die nativen Dateifreigaben/Benachrichtigungen müssen

@@ -12,4 +12,4 @@
 - Einstellungen als verständliche TXT importieren/exportieren, optionale Pfadmitgabe und gesonderte Pfadübernahme standardmäßig aus. Fehlerhafte Ersatzdateien ändern keine Einstellungen oder Daten.
 - Dateiüberwachung und Aktualisierungsarchitektur bleiben unverändert. Nur vollständiger Browserstart und manuelle Aktualisierung lesen die Quelle; vorhandener lokaler Tagesalarm prüft den Cache.
 
-Die frühere Ordnerbezeichnung bleibt zur Aktualisierung entpackter Installationen erhalten. Frühere Änderungsdateien dokumentieren ausdrücklich den damaligen Versionsstand.
+Die frühere Ordnerbezeichnung bleibt zur Aktualisierung entpackter Installationen erhalten. Die öffentliche Änderungsübersicht steht außerdem in `../CHANGELOG.md`.

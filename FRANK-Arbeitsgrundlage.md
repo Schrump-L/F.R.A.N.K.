@@ -1,6 +1,6 @@
 # F.R.A.N.K. Arbeitsgrundlage
 
-Stand: 28. November 2026. Diese Fassung beschreibt die umgesetzte Überarbeitung beider Programme. Der ergänzende Prüfbericht unterscheidet automatisierte Prüfungen von noch offenen Tests auf Windows-Rechnern.
+Stand: 28. November 2026. Diese Fassung beschreibt die umgesetzte Überarbeitung beider Programme. Sie beschreibt Funktionen, Datenmodell und Bedienung.
 
 ## Zweck und gemeinsame Gestaltung
 
@@ -111,8 +111,8 @@ Ein manuell hinterlegter vollständiger Pfad kann optional mitgegeben werden; di
 
 Die Erweiterung hat keine Web-Hostfreigaben, keine Content-Scripts, kein Office-/Kalender-API, keinen Server und keine Telemetrie. Der einzige Fetch ist eine geprüfte `file:`-Adresse; die bevorzugte Dateiauswahl verwendet einen lesenden Handle. TXT und Tracker-Inhalte werden als Daten validiert, nicht als Code ausgeführt. Die bestehende CSP und die Berechtigungen `storage`, `alarms`, `notifications` sowie optional `file:///*` bleiben bestehen.
 
-## Übergabe und noch offene praktische Abnahme
+## Übergabe
 
-Die Auslieferung enthält den leeren Tracker, die entpackbare Erweiterung, Handbuch, Kurzanleitung, Arbeitsgrundlage, Quellcode und Prüfbericht mit reproduzierbaren Tests. Der interne Ordnername `Tracker-Watch` bleibt für Updates bestehender entpackter Installationen bestehen; die sichtbare Bezeichnung ist F.R.A.N.K.
+Die Auslieferung enthält den leeren Tracker, die entpackbare Erweiterung, Handbuch, Kurzanleitung, Arbeitsgrundlage, Quellcode und ausführbare Tests. Der interne Ordnername `Tracker-Watch` bleibt für Updates bestehender entpackter Installationen bestehen; die sichtbare Bezeichnung ist F.R.A.N.K.
 
-100 automatisierte Tests sind erfolgreich. Geprüft wurden unter anderem reale Speicherfunktionen mit Dateiadaptern, danach das Einlesen derselben gespeicherten HTML durch die Erweiterung, historische Daten, Kennungen, Karte, Mehrfachwarnungen, Snooze, Badge, Cachefehler und TXT-Import. Nicht durchgeführt: tatsächliche Installation und vollständiger Neustart von Chrome/Edge unter Windows, dauerhafte native Dateifreigaben, echte Netzlaufwerke/OneDrive, native Meldungszustellung, praktische Darkmode-/Layout-/Druckabnahme und Screenreader-/Vergrößerungsprüfung. Es gibt keine behauptete Virenprüfung oder IT-Freigabe. GitHub-Veröffentlichung und signierte Store-/Unternehmensverteilung sind nicht durchgeführt.
+Stand: Vorabversion. 100 automatisierte Tests mit Browser-/Dateiadaptern bestanden; die praktische Windows-/Browserabnahme ist noch offen.

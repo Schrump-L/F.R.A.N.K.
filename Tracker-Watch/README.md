@@ -33,9 +33,8 @@ Eine vorhandene Tracker-Datei kann weiter gelesen werden. Für einen eigenen sta
 
 Nur lokale Dateien, Explorer-erreichbare Netzlaufwerke oder lokal synchronisierte Dateien. Keine Webadresse, kein Office-Kalender, keine Telemetrie, kein Server, keine Content-Scripts und keine Web-Hostberechtigungen. Importierte HTML wird nicht ausgeführt. Berechtigungen bleiben `storage`, `alarms`, `notifications` und optional `file:///*` für die Pfadvariante. Die native Dateiauswahl verwendet einen einzelnen lesenden Handle.
 
-- `TESTS.md`: Testaufruf, tatsächlich geprüfte Fälle und offene Windows-Abnahme.
+- `TESTS.md`: Anleitung zum Ausführen der automatisierten Tests.
 - `INTEGRATION.md`: Zusammenspiel mit der Tracker-HTML und stabiles Leseformat.
 - `CHANGES-1.0.0.md`: Änderungen dieser Überarbeitung.
-- `TEST-RESULTS.tap`: Ergebnis des vollständigen automatisierten Testlaufs.
 
 Keine Virenprüfung, Store-Signatur oder IT-Freigabe ist Bestandteil dieses Pakets. Die TXT-Datei ist ein einsehbares Austauschformat; ihre Endung allein ist kein Sicherheitsnachweis.

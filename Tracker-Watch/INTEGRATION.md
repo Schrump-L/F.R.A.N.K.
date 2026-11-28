@@ -12,8 +12,6 @@ Die Header-Kennung bleibt `<meta name="poster-tracker-signature" content="poster
 
 Alte Dateien ohne `posterId` sind lesbar. Für sie wird eine deterministische Ersatzkennung verwendet. Der neue Tracker erzeugt dieselbe Ersatzkennung bei Übernahme und behält sie bei Korrekturen; ein ausdrücklich bestätigter Wechsel erzeugt anschließend eine neue Kennung. Ein vollkommen identischer, in einer alten Programmversion ohne Aushangkennung erfasster Wechsel bleibt bis zur Übernahme in die neue Version technisch nicht unterscheidbar.
 
-## Durchgeführte Integrationstests
+## Automatisierte Tests ausführen
 
-Die Tests führen das ausgelieferte HTML-Skript in einer Node-VM mit DOM- und Datei-Adaptern aus. Sie betätigen die realen Speicher-/Bearbeitungsfunktionen, schreiben die erzeugte HTML in temporäre Dateien und lassen den produktiven Erweiterungsleser dieselben Bytes einlesen. Geprüft sind insbesondere unbestätigte Entwürfe, Abbrechen, Korrektur, tatsächlicher Wechsel, unveränderte Frist mit Bestätigung/Abbruch, gleiche Titel in mehreren Bereichen, Historie, leerer Fristwert, automatische Speicherung, Schreibfehler sowie identischer neuer Aushang und alte persönliche Pause.
-
-Das ist kein Test einer echten Chrome-/Edge-Installation unter Windows. Native Berechtigungen, Browser-Neustart, Netzlaufwerke/OneDrive, native Meldungen, tatsächliche Druckausgabe und Barrierefreiheit müssen dort geprüft werden. Die ausführlichen Prüfergebnisse stehen in `TESTS.md` und `TEST-RESULTS.tap`.
+Die Testanleitung steht in `TESTS.md`. Browser- und Dateischnittstellen werden dort durch Adapter simuliert. Die praktische Windows-/Browserabnahme bleibt eine separate Aufgabe.
