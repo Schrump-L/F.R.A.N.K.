@@ -1,0 +1,49 @@
+F.R.A.N.K. - Dateiliste und SHA-256-Pruefsummen
+Release: v1.0.0-beta.1
+Stand: 28.11.2026
+
+Diese TXT-Datei zusammen mit der folgenden ZIP-Datei beim GitHub-Release
+bereitstellen. Beide Dateien gehoeren zu demselben Release-Stand.
+
+1. RELEASE-DATEI
+SHA256	Groesse_Bytes	Datei
+c18c92f73a82cdc9af4ac3bb14af542914dd3d15500d8c820d27bfea3c056915	201880	FRANK-Release-v1.0.0-beta.1.zip
+
+2. INHALT DER ZIP-DATEI
+Anzahl Dateien: 16
+Gesamtgroesse entpackt in Bytes: 391118
+Die folgenden Groessen beziehen sich auf die entpackten Dateien.
+Pfade sind relativ zu dem Ordner, in den die ZIP-Datei entpackt wird.
+SHA256	Groesse_Bytes	Dateipfad
+0e207fa8bb2904c89e1735d20b4ba579559ea6047d6985ebc9ae0c380806b991	129923	FRANK-Handbuch.pdf
+acb6c6907b14b4eb175837f34a7672a9c85fa7ff3d286cb83b9a71920dbd54af	159712	FRANK-Tracker.html
+09f329f2355c14ec2d4421cd14baeed9743d6f9897e5b5a623f39b7005d8f563	1070	LICENSE
+7d39d4534ffe43c2f786e57aacc2208cae68464be582e7853b8424909032d83f	3685	README.md
+09f329f2355c14ec2d4421cd14baeed9743d6f9897e5b5a623f39b7005d8f563	1070	Tracker-Watch/LICENSE
+68aeeba7122b87e8c75178e6170ad250552bd20aef212166857ad27d50c9952e	17312	Tracker-Watch/background.js
+b926aa7945d7d6d1f081053497d27f3948e4fc44f2c265eba69c95c5e3e28ed8	19318	Tracker-Watch/core.mjs
+2633158dd8cfd90c3d976cfe0c2c40b5c5887e0d69a473d529760d08631f5186	15349	Tracker-Watch/icons/128.png
+6cfd251fc04f12be0c2e302a6b1bc8debaf75f5c2f607835c056a4439d97bd42	1397	Tracker-Watch/icons/16.png
+9f908108e0307742f78e128699cc704d609935814f9e02bf8484eb05d97a0e74	2435	Tracker-Watch/icons/32.png
+f5783efa3366766afbfecfe3a02030631a8751def5eecbccb4ef8531102e838b	4110	Tracker-Watch/icons/48.png
+1f17299ccc75b6b1e8aaf68345b88b99a1d9a21303b3dbea46031b3be05f5c97	1003	Tracker-Watch/manifest.json
+16d1568aeec08284cd184aac804d7662f0355a08ee228bffc7d98680d17e7d2c	7665	Tracker-Watch/popup.css
+737eeb7f3420ce34e67233beed16c7d0d2b7beb3a09befa2d09f7b49aebc35b0	7303	Tracker-Watch/popup.html
+573c97d27e71dcc7ccc9941a07a7567759369321fe460dd35a49b8a13608d678	17329	Tracker-Watch/popup.js
+986840b80978083b923037da65bf8d80aedb1fd9dcb6ade1089bbeee86da0e34	2437	Tracker-Watch/source-store.mjs
+
+3. DOWNLOAD UNTER WINDOWS PRUEFEN
+PowerShell im Downloadordner oeffnen und ausfuehren:
+Get-FileHash -Algorithm SHA256 -LiteralPath '.\FRANK-Release-v1.0.0-beta.1.zip'
+
+Der angezeigte Hash muss mit der Pruefsumme unter 1. uebereinstimmen.
+Gross- und Kleinschreibung des Hashs sind dabei unerheblich.
+Die Groesse laesst sich so in Bytes anzeigen:
+(Get-Item -LiteralPath '.\FRANK-Release-v1.0.0-beta.1.zip').Length
+
+Fuer eine einzelne entpackte Datei denselben Get-FileHash-Befehl mit
+ihrem Dateipfad verwenden und mit Abschnitt 2 vergleichen.
+
+Pruefsummen ermoeglichen den Vergleich mit dem hier dokumentierten Stand.
+Sie sind keine Virenpruefung und keine digitale Signatur des Herausgebers.
+Diese Pruefliste ist eine separate Release-Datei und nicht Teil der ZIP.

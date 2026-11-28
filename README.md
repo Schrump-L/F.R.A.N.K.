@@ -33,3 +33,12 @@ Vorabversion `v1.0.0-beta.1`. Die praktische Windows-/Browserabnahme ist noch of
 MIT-Lizenz, siehe `LICENSE`. Nutzung, Änderung, Weitergabe und Verkauf sind erlaubt; der Copyright- und Lizenzhinweis muss in Kopien oder wesentlichen Teilen der Software erhalten bleiben.
 
 Konzeption und Entwicklung: Linus Terbeck. Fehlermeldungen können über die GitHub-Issues des Projekts gemeldet werden. Es gibt keine zugesagten Support- oder Wartungsfristen.
+
+Code und Handbuch wurden mit Unterstützung von ChatGPT/Codex erstellt. Das Kalender-Auge-Logo wurde mit ChatGPT generiert.
+
+Die Programme liefern keine externen Softwarebibliotheken, Icon-Sammlungen oder Schriftdateien mit. Die Oberfläche verwendet auf dem jeweiligen Rechner vorhandene Schriften. Im PDF-Handbuch sind ausschließlich die benötigten Zeichen folgender Schriften eingebettet:
+
+- **Liberation Sans 2.1.5:** Digitized data copyright (c) 2010 Google Corporation; Copyright (c) 2012 Red Hat, Inc. [SIL Open Font License 1.1](https://github.com/liberationfonts/liberation-fonts/blob/main/LICENSE).
+- **Carlito 1.103:** Copyright (c) 2010–2013 by tyPoland Lukasz Dziedzic; Reserved Font Name „Carlito“. [SIL Open Font License 1.1](https://github.com/google/fonts/blob/main/ofl/carlito/OFL.txt).
+
+Diese eingebetteten Schriftteile bleiben unter der OFL 1.1; die MIT-Lizenz des Projekts ersetzt ihre Lizenz nicht. Die [OFL-FAQ, Abschnitte 1.10–1.13](https://openfontlicense.org/ofl-faq/) erläutert die zulässige PDF-Einbettung.
