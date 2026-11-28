@@ -1,3 +1,0 @@
-export const row=(overrides={})=>({id:"case-07",number:7,name:"Rahmen links",areaId:"hall",areaName:"Westfalenhalle",title:"Mario Barth",expiresOn:"2026-11-22",...overrides});
-export const data=(cases=[row()],overrides={})=>({datasetId:"dataset-a",updatedAt:1795089600000,cases,...overrides});
-export const documentFor=input=>`<!doctype html><html><head><meta charset="utf-8"><meta name="poster-tracker-signature" content="poster-tracker"><title>Poster Tracker V700</title></head><body><script id="poster-tracker-reader" type="application/json">${JSON.stringify(input).replace(/</g,"\\u003c")}</script><script id="app-state" type="application/json">{"schema":700}</script></body></html>`;
