@@ -1,12 +1,12 @@
 # F.R.A.N.K.
 
-![Kalender mit stilisiertem Auge](Tracker-Watch/icons/128.png)
+Tracker-Watch/icons/128.png
 
 **Fristenbasiertes Ressourcen- und Aushangmanagement mit Nachverfolgung und Koordination**
 
 F.R.A.N.K. hält fest, wo welches Plakat hängt und ab wann es ausgetauscht werden soll. Ein Tracker als eigenständige HTML-Datei verwaltet Pläne und Aushänge. Eine optionale Browsererweiterung erinnert persönlich an die gespeicherten Fristen.
 
-**Stand:** erste Vorabversion. Für Chrome und Edge vorgesehen. 100 automatisierte Logik- und Integrationstests mit Browser-/Dateiadaptern sind erfolgreich. Die praktische Abnahme unter Windows einschließlich echter Dateifreigaben, Benachrichtigungen, Layout und Barrierefreiheit steht aus. Einzelheiten im [Prüfbericht](Pruefbericht.md).
+**Stand:** erste Vorabversion. Für Chrome und Edge vorgesehen. 100 automatisierte Logik- und Integrationstests mit Browser-/Dateiadaptern sind erfolgreich. Die praktische Abnahme unter Windows einschließlich echter Dateifreigaben, Benachrichtigungen, Layout und Barrierefreiheit steht aus. Einzelheiten im Prüfbericht(Pruefbericht.md).
 
 ## Herunterladen und starten
 
