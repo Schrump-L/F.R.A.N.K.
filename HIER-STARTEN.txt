@@ -1,0 +1,30 @@
+F.R.A.N.K. - Tracker und persönliche Browsererinnerungen
+Stand: 28. November 2026
+
+1. FRANK-Tracker.html im Browser öffnen.
+   Neue Standorte anlegen oder über Speicheroptionen > Daten importieren
+   die Daten aus der bisherigen gespeicherten Tracker-Datei übernehmen.
+   Danach speichern. Die neue Vorlage enthält keine echten Gebäudepläne.
+
+2. Die persönliche Erweiterung liegt im Ordner Tracker-Watch.
+   Installation beziehungsweise Aktualisierung siehe README.md darin
+   oder Dokumentation/FRANK-Handbuch.pdf, Seite 5.
+   Bestehende entpackte Installationen am gleichen Ordnerpfad aktualisieren
+   und neu laden; nicht zuerst deinstallieren.
+
+3. In der Erweiterung die gespeicherte Tracker-HTML auswählen.
+   Sie wird nur gelesen. Erinnerungen und Pausen gelten nur persönlich.
+
+Dokumentation:
+- FRANK-Arbeitsgrundlage.md: vollständiger abgestimmter Programmstand.
+- Dokumentation/FRANK-Handbuch.pdf und .docx: Anleitung für beide Programme.
+- Dokumentation/FRANK-Kurzanleitung.pdf: einseitige Alltagshilfe.
+- Pruefbericht.md: Umsetzung, 100 bestandene automatisierte Tests
+  und ausdrücklich noch nicht getestete Windows-/Browser-Szenarien.
+- SHA256SUMS.txt: Prüfsummen der Originaldateien in diesem Paket.
+
+Die Oberfläche und die nativen Dateifreigaben/Benachrichtigungen müssen
+auf den vorgesehenen Windows-Rechnern praktisch geprüft werden.
+Eine Virenscanner-Prüfung, IT-Freigabe oder Store-Signierung ist
+nicht Bestandteil der bisherigen Prüfungen. Veröffentlichung als
+Vorabversion: v1.0.0-beta.1. Die Lizenz liegt als LICENSE bei.

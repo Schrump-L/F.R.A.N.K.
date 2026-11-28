@@ -1,0 +1,610 @@
+TAP version 13
+# Subtest: Worker-Start und Statusanzeige lesen keine Datei; Browserstart liest asynchron genau einmal
+ok 1 - Worker-Start und Statusanzeige lesen keine Datei; Browserstart liest asynchron genau einmal
+  ---
+  duration_ms: 26.083661
+  type: 'test'
+  ...
+# Subtest: Ersteinrichtung speichert Quelle, Datenbestand und persönliche Einstellung
+ok 2 - Ersteinrichtung speichert Quelle, Datenbestand und persönliche Einstellung
+  ---
+  duration_ms: 7.695829
+  type: 'test'
+  ...
+# Subtest: Einmal vorwarnen, offline weiterarbeiten und nach Worker-Neustart nicht erneut vorwarnen
+ok 3 - Einmal vorwarnen, offline weiterarbeiten und nach Worker-Neustart nicht erneut vorwarnen
+  ---
+  duration_ms: 10.130279
+  type: 'test'
+  ...
+# Subtest: Zwei-Wochen-Hinweis nur einmal je Ausfallphase, Cache bleibt danach aktiv
+ok 4 - Zwei-Wochen-Hinweis nur einmal je Ausfallphase, Cache bleibt danach aktiv
+  ---
+  duration_ms: 7.542511
+  type: 'test'
+  ...
+# Subtest: Ungültiger neuer Stand und anderer Datenbestand ersetzen den Cache nicht
+ok 5 - Ungültiger neuer Stand und anderer Datenbestand ersetzen den Cache nicht
+  ---
+  duration_ms: 8.317947
+  type: 'test'
+  ...
+# Subtest: Eine fehlerhafte Ersatzdatei verändert weder Quelle, Cache noch deren Abgleichstatus
+ok 6 - Eine fehlerhafte Ersatzdatei verändert weder Quelle, Cache noch deren Abgleichstatus
+  ---
+  duration_ms: 4.522795
+  type: 'test'
+  ...
+# Subtest: Ein normaler Plakatwechsel verwirft alte Schlüssel und sichtbare alte Hinweise
+ok 7 - Ein normaler Plakatwechsel verwirft alte Schlüssel und sichtbare alte Hinweise
+  ---
+  duration_ms: 6.625833
+  type: 'test'
+  ...
+# Subtest: Deaktivieren wirkt auch während eines langsamen Abgleichs sofort
+ok 8 - Deaktivieren wirkt auch während eines langsamen Abgleichs sofort
+  ---
+  duration_ms: 10.870697
+  type: 'test'
+  ...
+# Subtest: Aus blendet alle Hinweise aus, Datenabgleich beim Browserstart bleibt erhalten
+ok 9 - Aus blendet alle Hinweise aus, Datenabgleich beim Browserstart bleibt erhalten
+  ---
+  duration_ms: 6.337435
+  type: 'test'
+  ...
+# Subtest: Blockierte Benachrichtigungen und API-Fehler setzen keinen Gesendet-Merker
+ok 10 - Blockierte Benachrichtigungen und API-Fehler setzen keinen Gesendet-Merker
+  ---
+  duration_ms: 6.439066
+  type: 'test'
+  ...
+# Subtest: Fehlende Dateiberechtigung führt zu keinem Leseversuch und erhält den Cache
+ok 11 - Fehlende Dateiberechtigung führt zu keinem Leseversuch und erhält den Cache
+  ---
+  duration_ms: 4.502686
+  type: 'test'
+  ...
+# Subtest: Benachrichtigung öffnet Übersicht; Deaktivieren-Button schaltet persönliche Hinweise aus
+ok 12 - Benachrichtigung öffnet Übersicht; Deaktivieren-Button schaltet persönliche Hinweise aus
+  ---
+  duration_ms: 16.973534
+  type: 'test'
+  ...
+# Subtest: Aufrufe anderer Seiten und nachträglich manipulierte Webadressen werden abgewehrt
+ok 13 - Aufrufe anderer Seiten und nachträglich manipulierte Webadressen werden abgewehrt
+  ---
+  duration_ms: 4.895929
+  type: 'test'
+  ...
+# Subtest: Gleicher Titel an zwei IDs erzeugt zwei Aushänge; abgelaufene bleiben aktiv
+ok 14 - Gleicher Titel an zwei IDs erzeugt zwei Aushänge; abgelaufene bleiben aktiv
+  ---
+  duration_ms: 3.841936
+  type: 'test'
+  ...
+# Subtest: Badge: keine relevanten Fristen
+ok 15 - Badge: keine relevanten Fristen
+  ---
+  duration_ms: 2.885558
+  type: 'test'
+  ...
+# Subtest: Badge: drei bevorstehende Fristen
+ok 16 - Badge: drei bevorstehende Fristen
+  ---
+  duration_ms: 3.466569
+  type: 'test'
+  ...
+# Subtest: Badge: zwei überfällige Fristen
+ok 17 - Badge: zwei überfällige Fristen
+  ---
+  duration_ms: 0.454644
+  type: 'test'
+  ...
+# Subtest: Badge: drei bevorstehende plus zwei überfällige Fristen
+ok 18 - Badge: drei bevorstehende plus zwei überfällige Fristen
+  ---
+  duration_ms: 0.618788
+  type: 'test'
+  ...
+# Subtest: Badge zählt den Fristtag nur als überfällig und gleiche Titel an eigenen IDs separat
+ok 19 - Badge zählt den Fristtag nur als überfällig und gleiche Titel an eigenen IDs separat
+  ---
+  duration_ms: 11.365109
+  type: 'test'
+  ...
+# Subtest: Badge bleibt nach bereits ausgegebenem Hinweis sichtbar und stimmt mit der Popup-Summe überein
+ok 20 - Badge bleibt nach bereits ausgegebenem Hinweis sichtbar und stimmt mit der Popup-Summe überein
+  ---
+  duration_ms: 15.100207
+  type: 'test'
+  ...
+# Subtest: Badge wird beim Worker-Start ohne Popup initialisiert und nach Neustart wiederhergestellt
+ok 21 - Badge wird beim Worker-Start ohne Popup initialisiert und nach Neustart wiederhergestellt
+  ---
+  duration_ms: 20.463428
+  type: 'test'
+  ...
+# Subtest: Badge folgt Vorwarnzeit und Aus-Einstellung unmittelbar ohne neue Dateiabfrage
+ok 22 - Badge folgt Vorwarnzeit und Aus-Einstellung unmittelbar ohne neue Dateiabfrage
+  ---
+  duration_ms: 9.824155
+  type: 'test'
+  ...
+# Subtest: Manuelles Einlesen ändert das Badge und entfernt ein altes Badge bei null
+ok 23 - Manuelles Einlesen ändert das Badge und entfernt ein altes Badge bei null
+  ---
+  duration_ms: 7.306463
+  type: 'test'
+  ...
+# Subtest: Unerreichbare oder widersprüchliche Datei erhält Badge und Cache
+ok 24 - Unerreichbare oder widersprüchliche Datei erhält Badge und Cache
+  ---
+  duration_ms: 14.519937
+  type: 'test'
+  ...
+# Subtest: Vorhandener Tagesalarm aktualisiert nur den Cache-Zähler und führt keine Dateiabfrage aus
+ok 25 - Vorhandener Tagesalarm aktualisiert nur den Cache-Zähler und führt keine Dateiabfrage aus
+  ---
+  duration_ms: 2.994289
+  type: 'test'
+  ...
+# Subtest: Synchronisierungshinweis ist keine Frist und geht nicht in den Zähler ein
+ok 26 - Synchronisierungshinweis ist keine Frist und geht nicht in den Zähler ein
+  ---
+  duration_ms: 2.095287
+  type: 'test'
+  ...
+# Subtest: Windows, UNC und Datei-URLs werden auf eine feste HTML-Datei normalisiert
+ok 27 - Windows, UNC und Datei-URLs werden auf eine feste HTML-Datei normalisiert
+  ---
+  duration_ms: 2.702616
+  type: 'test'
+  ...
+# Subtest: Die versionsfreie Kennung und der stabile Datenabschnitt genügen auch für V700
+ok 28 - Die versionsfreie Kennung und der stabile Datenabschnitt genügen auch für V700
+  ---
+  duration_ms: 1.514305
+  type: 'test'
+  ...
+# Subtest: HTML-Kommentare, Scripttexte und Attribute täuschen keine echte Kopfkennung vor
+ok 29 - HTML-Kommentare, Scripttexte und Attribute täuschen keine echte Kopfkennung vor
+  ---
+  duration_ms: 2.116958
+  type: 'test'
+  ...
+# Subtest: Beliebige Stream-Grenzen einschließlich UTF-8 und schließender Tags
+ok 30 - Beliebige Stream-Grenzen einschließlich UTF-8 und schließender Tags
+  ---
+  duration_ms: 23.400853
+  type: 'test'
+  ...
+# Subtest: Der Stream endet nach den Nutzdaten vor einem großen Bild-Datenblock
+ok 31 - Der Stream endet nach den Nutzdaten vor einem großen Bild-Datenblock
+  ---
+  duration_ms: 40.529858
+  type: 'test'
+  ...
+# Subtest: Fehlende, unvollständige oder widersprüchliche Nutzdaten verwerfen den neuen Stand
+ok 32 - Fehlende, unvollständige oder widersprüchliche Nutzdaten verwerfen den neuen Stand
+  ---
+  duration_ms: 4.061232
+  type: 'test'
+  ...
+# Subtest: Leere Plätze entfallen, gleiche Titel und Orte mit eigener ID bleiben erhalten
+ok 33 - Leere Plätze entfallen, gleiche Titel und Orte mit eigener ID bleiben erhalten
+  ---
+  duration_ms: 0.263241
+  type: 'test'
+  ...
+# Subtest: Kalendertage, Schaltjahre und erstes Ablaufdatum entsprechen der Hauptdatei
+ok 34 - Kalendertage, Schaltjahre und erstes Ablaufdatum entsprechen der Hauptdatei
+  ---
+  duration_ms: 0.889469
+  type: 'test'
+  ...
+# Subtest: Tageswechsel und Sommerzeit sind in mehreren lokalen Zeitzonen stabil
+ok 35 - Tageswechsel und Sommerzeit sind in mehreren lokalen Zeitzonen stabil
+  ---
+  duration_ms: 254.013922
+  type: 'test'
+  ...
+# Subtest: Übersicht zeigt Überfälliges zuerst und undatierte Aushänge zuletzt
+ok 36 - Übersicht zeigt Überfälliges zuerst und undatierte Aushänge zuletzt
+  ---
+  duration_ms: 0.974294
+  type: 'test'
+  ...
+# Subtest: Einmal vorwarnen, nach Fristüberschreitung genau einmal erneut
+ok 37 - Einmal vorwarnen, nach Fristüberschreitung genau einmal erneut
+  ---
+  duration_ms: 0.913013
+  type: 'test'
+  ...
+# Subtest: Plakatwechsel, Leerung und Entfernung schließen die bisherige Erinnerung ab
+ok 38 - Plakatwechsel, Leerung und Entfernung schließen die bisherige Erinnerung ab
+  ---
+  duration_ms: 0.36441
+  type: 'test'
+  ...
+# Subtest: Gebündelte Benachrichtigungen verraten keine Titel oder Standorte
+ok 39 - Gebündelte Benachrichtigungen verraten keine Titel oder Standorte
+  ---
+  duration_ms: 6.490433
+  type: 'test'
+  ...
+# Subtest: Alterswarnung bezieht sich auf erfolgreichen Abgleich, nicht Dateibearbeitung
+ok 40 - Alterswarnung bezieht sich auf erfolgreichen Abgleich, nicht Dateibearbeitung
+  ---
+  duration_ms: 0.226526
+  type: 'test'
+  ...
+# Subtest: Abbruchsignal beendet einen laufenden Dateistream ohne einen leeren Stand zu akzeptieren
+ok 41 - Abbruchsignal beendet einen laufenden Dateistream ohne einen leeren Stand zu akzeptieren
+  ---
+  duration_ms: 0.636714
+  type: 'test'
+  ...
+# Subtest: Dateiauswahl: Nur lesender Handle wird dauerhaft referenziert, kein Pfadabruf und keine neue Hostfreigabe
+ok 42 - Dateiauswahl: Nur lesender Handle wird dauerhaft referenziert, kein Pfadabruf und keine neue Hostfreigabe
+  ---
+  duration_ms: 24.890292
+  type: 'test'
+  ...
+# Subtest: Gespeicherte Dateiauswahl wird nach Worker-/Browserstart ohne neues Auswahlfenster gelesen
+ok 43 - Gespeicherte Dateiauswahl wird nach Worker-/Browserstart ohne neues Auswahlfenster gelesen
+  ---
+  duration_ms: 17.272447
+  type: 'test'
+  ...
+# Subtest: Unerreichbarer oder beschädigter ausgewählter Dateistand erhält Cache und Badge
+ok 44 - Unerreichbarer oder beschädigter ausgewählter Dateistand erhält Cache und Badge
+  ---
+  duration_ms: 20.184705
+  type: 'test'
+  ...
+# Subtest: Entzogene Lesefreigabe fordert keinen Zugriff im Hintergrund an und erhält den Stand
+ok 45 - Entzogene Lesefreigabe fordert keinen Zugriff im Hintergrund an und erhält den Stand
+  ---
+  duration_ms: 13.175744
+  type: 'test'
+  ...
+# Subtest: Ungültige Ersatzdatei übernimmt weder Quelle noch Handle und lässt das bisherige Badge bestehen
+ok 46 - Ungültige Ersatzdatei übernimmt weder Quelle noch Handle und lässt das bisherige Badge bestehen
+  ---
+  duration_ms: 20.406303
+  type: 'test'
+  ...
+# Subtest: Dateidatenbestand ist beim automatischen Abgleich gepinnt; bewusste neue Auswahl darf ihn wechseln
+ok 47 - Dateidatenbestand ist beim automatischen Abgleich gepinnt; bewusste neue Auswahl darf ihn wechseln
+  ---
+  duration_ms: 11.327695
+  type: 'test'
+  ...
+# Subtest: Bisherige Pfadquelle bleibt bis zur gültigen Dateiauswahl erhalten und ist als Rückfallweg nutzbar
+ok 48 - Bisherige Pfadquelle bleibt bis zur gültigen Dateiauswahl erhalten und ist als Rückfallweg nutzbar
+  ---
+  duration_ms: 13.029513
+  type: 'test'
+  ...
+# Subtest: Mehrere Warnfarben: kürzeste erreichte Stufe, Stichtag rot und gleiche Klassifizierung im Badge
+ok 49 - Mehrere Warnfarben: kürzeste erreichte Stufe, Stichtag rot und gleiche Klassifizierung im Badge
+  ---
+  duration_ms: 5.493154
+  type: 'test'
+  ...
+# Subtest: Urlaubsrückkehr: nur letzte fällige Warnstufe pro Aushang; ältere Stufen sind danach abgegolten
+ok 50 - Urlaubsrückkehr: nur letzte fällige Warnstufe pro Aushang; ältere Stufen sind danach abgegolten
+  ---
+  duration_ms: 1.405754
+  type: 'test'
+  ...
+# Subtest: Ohne Stichtagsoption wird eine verpasste Vorwarnung auch nach Ablauf einmal nachgeholt
+ok 51 - Ohne Stichtagsoption wird eine verpasste Vorwarnung auch nach Ablauf einmal nachgeholt
+  ---
+  duration_ms: 0.762531
+  type: 'test'
+  ...
+# Subtest: Pause vor Fristbeginn: Datum steuert nur Meldungen, Liste und Badge bleiben vollständig
+ok 52 - Pause vor Fristbeginn: Datum steuert nur Meldungen, Liste und Badge bleiben vollständig
+  ---
+  duration_ms: 15.691063
+  type: 'test'
+  ...
+# Subtest: Manuelles Fortsetzen nach einer bereits gesendeten Meldung erinnert genau einmal erneut
+ok 53 - Manuelles Fortsetzen nach einer bereits gesendeten Meldung erinnert genau einmal erneut
+  ---
+  duration_ms: 11.503815
+  type: 'test'
+  ...
+# Subtest: Gleicher Titel und gleiche Frist beim echten Plakatwechsel: alte Pause und Gesendet-Merker enden
+ok 54 - Gleicher Titel und gleiche Frist beim echten Plakatwechsel: alte Pause und Gesendet-Merker enden
+  ---
+  duration_ms: 21.03715
+  type: 'test'
+  ...
+# Subtest: Legacy-Gesendet-Merker und Legacy-Einstellungen migrieren ohne erneute Meldung
+ok 55 - Legacy-Gesendet-Merker und Legacy-Einstellungen migrieren ohne erneute Meldung
+  ---
+  duration_ms: 0.565789
+  type: 'test'
+  ...
+# Subtest: TXT-Einstellungen sind lesbar und enthalten standardmäßig weder Pfad noch Aushänge oder Pausen
+ok 56 - TXT-Einstellungen sind lesbar und enthalten standardmäßig weder Pfad noch Aushänge oder Pausen
+  ---
+  duration_ms: 1.663036
+  type: 'test'
+  ...
+# Subtest: TXT-Validierung weist doppelte Warnstufen, ungültige Farben und Webadressen zurück
+ok 57 - TXT-Validierung weist doppelte Warnstufen, ungültige Farben und Webadressen zurück
+  ---
+  duration_ms: 0.53966
+  type: 'test'
+  ...
+# Subtest: Einstellungen importieren ohne Pfad erhält Quelle, Datenbestand und persönliche Pausen ohne Dateizugriff
+ok 58 - Einstellungen importieren ohne Pfad erhält Quelle, Datenbestand und persönliche Pausen ohne Dateizugriff
+  ---
+  duration_ms: 5.762513
+  type: 'test'
+  ...
+# Subtest: Einstellungsimport mit fehlerhafter Ersatzdatei ist atomar und erhält den gesamten bisherigen Stand
+ok 59 - Einstellungsimport mit fehlerhafter Ersatzdatei ist atomar und erhält den gesamten bisherigen Stand
+  ---
+  duration_ms: 5.077568
+  type: 'test'
+  ...
+# Subtest: Einstellungsimport mit gültigem gewähltem Pfad übernimmt genau diesen Stand
+ok 60 - Einstellungsimport mit gültigem gewähltem Pfad übernimmt genau diesen Stand
+  ---
+  duration_ms: 6.447829
+  type: 'test'
+  ...
+# Subtest: Großes Erweiterungsfenster öffnet per Icon und wird wiederverwendet; kein Popup und keine neue Berechtigung
+ok 61 - Großes Erweiterungsfenster öffnet per Icon und wird wiederverwendet; kein Popup und keine neue Berechtigung
+  ---
+  duration_ms: 19.68253
+  type: 'test'
+  ...
+# Subtest: Aushangkennung: Korrektur behält sie, tatsächlicher Wechsel bei gleichem Titel und Datum ersetzt sie
+ok 62 - Aushangkennung: Korrektur behält sie, tatsächlicher Wechsel bei gleichem Titel und Datum ersetzt sie
+  ---
+  duration_ms: 28.406955
+  type: 'test'
+  ...
+# Subtest: Karte setzt nur eine Referenz; Reader zählt Aushänge weiterhin genau einmal
+ok 63 - Karte setzt nur eine Referenz; Reader zählt Aushänge weiterhin genau einmal
+  ---
+  duration_ms: 6.803176
+  type: 'test'
+  ...
+# Subtest: Kartenmenü bearbeitet denselben Aushang vor Ort oder öffnet seinen Gebäudeplan
+ok 64 - Kartenmenü bearbeitet denselben Aushang vor Ort oder öffnet seinen Gebäudeplan
+  ---
+  duration_ms: 6.664751
+  type: 'test'
+  ...
+# Subtest: Kartenmarkierung entfernen löscht weder Schaukasten noch Historie
+ok 65 - Kartenmarkierung entfernen löscht weder Schaukasten noch Historie
+  ---
+  duration_ms: 5.165869
+  type: 'test'
+  ...
+# Subtest: Karte druckt referenzierte Pins; Zoom kann weit über 600 Prozent und danach eingepasst werden
+ok 66 - Karte druckt referenzierte Pins; Zoom kann weit über 600 Prozent und danach eingepasst werden
+  ---
+  duration_ms: 6.458095
+  type: 'test'
+  ...
+# Subtest: Import fehlerhafter Kartenreferenzen wird vor Bestätigung und Mutation abgebrochen
+ok 67 - Import fehlerhafter Kartenreferenzen wird vor Bestätigung und Mutation abgebrochen
+  ---
+  duration_ms: 3.927032
+  type: 'test'
+  ...
+# Subtest: Altbestand bleibt aktiv; gleiche historische Titel und Fristüberschreitungen werden nicht als Wechsel gedeutet
+ok 68 - Altbestand bleibt aktiv; gleiche historische Titel und Fristüberschreitungen werden nicht als Wechsel gedeutet
+  ---
+  duration_ms: 3.569562
+  type: 'test'
+  ...
+# Subtest: Doppelte Schaukasten-ID und mehrere aktive Plakate liefern Konflikt mit Nummer und Titeln
+ok 69 - Doppelte Schaukasten-ID und mehrere aktive Plakate liefern Konflikt mit Nummer und Titeln
+  ---
+  duration_ms: 4.515103
+  type: 'test'
+  ...
+# Subtest: Integration: Echte Speicherfunktion erzeugt Datei, die Tracker Watch vollständig liest
+ok 70 - Integration: Echte Speicherfunktion erzeugt Datei, die Tracker Watch vollständig liest
+  ---
+  duration_ms: 130.047883
+  type: 'test'
+  ...
+# Subtest: Integration: Tippen, Abbrechen und Bestätigen ohne Dateispeicherung erreichen Watch nicht
+ok 71 - Integration: Tippen, Abbrechen und Bestätigen ohne Dateispeicherung erreichen Watch nicht
+  ---
+  duration_ms: 52.791923
+  type: 'test'
+  ...
+# Subtest: Integration: Tatsächlicher Wechsel mit neuer Frist beendet die alte Überfälligkeitsmeldung
+ok 72 - Integration: Tatsächlicher Wechsel mit neuer Frist beendet die alte Überfälligkeitsmeldung
+  ---
+  duration_ms: 21.870364
+  type: 'test'
+  ...
+# Subtest: Integration: Mehrere Tabs, gleiche Titel und identische Pinpositionen bleiben unabhängig
+ok 73 - Integration: Mehrere Tabs, gleiche Titel und identische Pinpositionen bleiben unabhängig
+  ---
+  duration_ms: 28.119149
+  type: 'test'
+  ...
+# Subtest: Integration: Historie anzeigen, vergangene Fristen und leere neue Frist ändern aktive Daten korrekt
+ok 74 - Integration: Historie anzeigen, vergangene Fristen und leere neue Frist ändern aktive Daten korrekt
+  ---
+  duration_ms: 31.240967
+  type: 'test'
+  ...
+# Subtest: Integration: Automatisches Speichern und gelöschter Schaukasten werden übernommen
+ok 75 - Integration: Automatisches Speichern und gelöschter Schaukasten werden übernommen
+  ---
+  duration_ms: 35.343405
+  type: 'test'
+  ...
+# Subtest: Integration: Automatik reicht nur bestätigte Eingaben durch und erhält Watch-Einstellungen
+ok 76 - Integration: Automatik reicht nur bestätigte Eingaben durch und erhält Watch-Einstellungen
+  ---
+  duration_ms: 35.977849
+  type: 'test'
+  ...
+# Subtest: Integration: Schreibfehler im Poster Tracker lassen den gespeicherten Aushang aktiv
+ok 77 - Integration: Schreibfehler im Poster Tracker lassen den gespeicherten Aushang aktiv
+  ---
+  duration_ms: 24.514274
+  type: 'test'
+  ...
+# Subtest: Integration: Alte Frist abbrechen, Datum bearbeiten und erst dann automatisch speichern
+ok 78 - Integration: Alte Frist abbrechen, Datum bearbeiten und erst dann automatisch speichern
+  ---
+  duration_ms: 27.705846
+  type: 'test'
+  ...
+# Subtest: Integration: Alte Frist abbrechen und bewusst leeren erzeugt einen Aushang ohne Frist
+ok 79 - Integration: Alte Frist abbrechen und bewusst leeren erzeugt einen Aushang ohne Frist
+  ---
+  duration_ms: 22.990475
+  type: 'test'
+  ...
+# Subtest: Integration: Alte überfällige Frist nach Hinweis bewusst übernehmen ist erlaubt
+ok 80 - Integration: Alte überfällige Frist nach Hinweis bewusst übernehmen ist erlaubt
+  ---
+  duration_ms: 22.712383
+  type: 'test'
+  ...
+# Subtest: Integration: Auch eine noch zukünftige unveränderte Frist wird ausdrücklich bestätigt
+ok 81 - Integration: Auch eine noch zukünftige unveränderte Frist wird ausdrücklich bestätigt
+  ---
+  duration_ms: 23.747837
+  type: 'test'
+  ...
+# Subtest: Integration: Eine Titelkorrektur löst keinen Wechselhinweis und keine Archivierung aus
+ok 82 - Integration: Eine Titelkorrektur löst keinen Wechselhinweis und keine Archivierung aus
+  ---
+  duration_ms: 41.198169
+  type: 'test'
+  ...
+# Subtest: Integration: Bei bislang fehlender Frist gibt es keinen Hinweis auf ein unverändertes Datum
+ok 83 - Integration: Bei bislang fehlender Frist gibt es keinen Hinweis auf ein unverändertes Datum
+  ---
+  duration_ms: 22.26531
+  type: 'test'
+  ...
+# Subtest: Integration: Identischer neuer Aushang erhält beim Speichern eine neue Kennung und beendet die alte persönliche Pause
+ok 84 - Integration: Identischer neuer Aushang erhält beim Speichern eine neue Kennung und beendet die alte persönliche Pause
+  ---
+  duration_ms: 22.14412
+  type: 'test'
+  ...
+# Subtest: Fenster zeigt dieselbe relevante Gesamtsumme und Dringlichkeit wie der Zähler
+ok 85 - Fenster zeigt dieselbe relevante Gesamtsumme und Dringlichkeit wie der Zähler
+  ---
+  duration_ms: 35.317846
+  type: 'test'
+  ...
+# Subtest: Dateiauswahl im Popup nutzt den nativen Dialog, behält den Handle und fordert keine breite Hostfreigabe an
+ok 86 - Dateiauswahl im Popup nutzt den nativen Dialog, behält den Handle und fordert keine breite Hostfreigabe an
+  ---
+  duration_ms: 19.045631
+  type: 'test'
+  ...
+# Subtest: Popup erneuert eine entzogene Dateifreigabe nur durch ausdrücklichen Klick und nur lesend
+ok 87 - Popup erneuert eine entzogene Dateifreigabe nur durch ausdrücklichen Klick und nur lesend
+  ---
+  duration_ms: 11.955515
+  type: 'test'
+  ...
+# Subtest: Popup fängt einen vom Browser gesperrten nativen Dateidialog verständlich ab
+ok 88 - Popup fängt einen vom Browser gesperrten nativen Dateidialog verständlich ab
+  ---
+  duration_ms: 9.905025
+  type: 'test'
+  ...
+# Subtest: Warnzeilen lassen sich ergänzen; doppelte Fristen werden vor dem Speichern erklärt
+ok 89 - Warnzeilen lassen sich ergänzen; doppelte Fristen werden vor dem Speichern erklärt
+  ---
+  duration_ms: 6.856816
+  type: 'test'
+  ...
+# Subtest: Pause ist pro Plakat datiert und kann auch im Voraus gesetzt werden
+ok 90 - Pause ist pro Plakat datiert und kann auch im Voraus gesetzt werden
+  ---
+  duration_ms: 6.333309
+  type: 'test'
+  ...
+# Subtest: TXT-Import fragt die Pfadübernahme ab und lässt sie standardmäßig aus
+ok 91 - TXT-Import fragt die Pfadübernahme ab und lässt sie standardmäßig aus
+  ---
+  duration_ms: 5.440416
+  type: 'test'
+  ...
+# Subtest: Startschutz: Unbekanntes Datenformat zeigt Erklärung und bleibt ohne Schreibzugriff
+ok 92 - Startschutz: Unbekanntes Datenformat zeigt Erklärung und bleibt ohne Schreibzugriff
+  ---
+  duration_ms: 32.386325
+  type: 'test'
+  ...
+# Subtest: Startschutz: Beschädigtes JSON wird verständlich abgefangen
+ok 93 - Startschutz: Beschädigtes JSON wird verständlich abgefangen
+  ---
+  duration_ms: 5.28071
+  type: 'test'
+  ...
+# Subtest: Startschutz: Fehlender eingebetteter Datenbestand wird abgefangen
+ok 94 - Startschutz: Fehlender eingebetteter Datenbestand wird abgefangen
+  ---
+  duration_ms: 8.533791
+  type: 'test'
+  ...
+# Subtest: Startschutz: Datenkonflikte erscheinen auch beim direkten Öffnen verständlich
+ok 95 - Startschutz: Datenkonflikte erscheinen auch beim direkten Öffnen verständlich
+  ---
+  duration_ms: 8.231994
+  type: 'test'
+  ...
+# Subtest: Startschutz: Gültige Daten starten weiter normal und behalten ihre ID
+ok 96 - Startschutz: Gültige Daten starten weiter normal und behalten ihre ID
+  ---
+  duration_ms: 34.533889
+  type: 'test'
+  ...
+# Subtest: Wechseldatum: Zukünftige tatsächliche Buchung verändert weder Aushang noch Historie
+ok 97 - Wechseldatum: Zukünftige tatsächliche Buchung verändert weder Aushang noch Historie
+  ---
+  duration_ms: 5.702535
+  type: 'test'
+  ...
+# Subtest: Wechseldatum: Schutz wirkt auch unterhalb der Oberfläche und vor jeder Mutation
+ok 98 - Wechseldatum: Schutz wirkt auch unterhalb der Oberfläche und vor jeder Mutation
+  ---
+  duration_ms: 5.370391
+  type: 'test'
+  ...
+# Subtest: Wechseldatum: Heute und rückwirkende Buchungen bleiben möglich, Fristen dürfen zukünftig sein
+ok 99 - Wechseldatum: Heute und rückwirkende Buchungen bleiben möglich, Fristen dürfen zukünftig sein
+  ---
+  duration_ms: 5.666951
+  type: 'test'
+  ...
+# Subtest: Historie: Aktuelle Standortnamen sind in Ansicht und CSV ausdrücklich gekennzeichnet
+ok 100 - Historie: Aktuelle Standortnamen sind in Ansicht und CSV ausdrücklich gekennzeichnet
+  ---
+  duration_ms: 19.919993
+  type: 'test'
+  ...
+1..100
+# tests 100
+# suites 0
+# pass 100
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 769.543468
