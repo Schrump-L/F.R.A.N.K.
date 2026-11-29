@@ -1,0 +1,1092 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="poster-tracker-signature" content="poster-tracker">
+<!-- Konzeption und Entwicklung: Linus Terbeck -->
+<!--
+SPDX-License-Identifier: MIT
+MIT License
+
+Copyright (c) 2026 Linus Terbeck
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Veranstaltungsplakate und Wechseltermine: Schaukästen auf Gebäudeplänen, aktuelle Aushänge und dokumentierte Plakatwechsel.">
+<title>F.R.A.N.K. – Tracker</title>
+<style>:root{--ink:#263245;--muted:#6d7889;--paper:#e9edf2;--line:#c9d1dd;--green:#315eaf;--green-dark:#21477f;--green-pale:#e9f0fc;--amber:#a75b13;--amber-pale:#fff0d9;--orange:#e79532;--red:#b64138;--red-pale:#fce9e7;--blue:#315eaf;font:12px Arial,Helvetica,sans-serif;color:var(--ink)}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);padding:18px 14px}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:disabled{opacity:.45;cursor:default}button,input,select{outline-offset:2px}button:focus-visible{outline:2px solid #527abe}svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex:none}i[data-icon]{display:inline-flex}.hidden,[hidden]{display:none!important}.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);overflow:hidden;white-space:nowrap}
+.app-shell{max-width:1080px;margin:0 auto;background:#fafbfd;border:1px solid #a5b2c4;border-radius:3px;box-shadow:0 3px 15px #1d355010}.app-header{height:43px;padding:0 10px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #a5b2c4;background:#dce4ef}.brand{display:flex;align-items:center;gap:8px;white-space:nowrap}.brand-mark{width:24px;height:24px;display:grid;place-items:center;background:var(--green);color:white;border-radius:2px}.brand-name{margin:0;font-size:14px;font-weight:700;letter-spacing:-.3px}.header-actions{display:flex;align-items:center;gap:5px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:28px;border:1px solid #bbc7d8;border-radius:2px;background:#fff;padding:5px 9px;font-size:11px;white-space:nowrap}.btn:hover{background:#edf3fd;border-color:#8ea5c7}.btn.primary{background:var(--green);color:white;border-color:var(--green)}.btn.primary:hover{background:var(--green-dark)}.btn.ghost{background:transparent;border-color:transparent}.btn.danger{background:var(--red-pale);color:var(--red);border-color:transparent}.icon-btn{display:inline-grid;place-items:center;width:26px;height:26px;padding:4px;background:transparent;border:1px solid transparent;border-radius:2px}.icon-btn:hover{background:#e6edf8;border-color:#bdc9d9}
+main{padding:0}.board-tabs{display:flex;align-items:center;gap:4px;min-height:33px;padding:0 7px;background:#eff2f6;border-bottom:1px solid var(--line)}.tabs{display:flex;align-items:stretch;align-self:stretch;gap:2px;flex:1;min-width:0;overflow:auto;scrollbar-width:thin}.tab{padding:7px 12px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);white-space:nowrap;font-size:11px;display:flex;align-items:center;gap:7px}.tab[aria-selected=true]{color:var(--ink);background:#fafbfd;border-bottom-color:var(--orange);font-weight:600}.tab:hover{background:#e4eaf4}.tab-count{font-size:9px;padding:1px 4px;color:var(--muted);background:#e0e6ef;border-radius:2px}.add-area{color:var(--green);flex:none}.board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 10px;border-bottom:1px solid var(--line);background:#fafbfd}.area-caption{font-size:10px;color:var(--muted)}.board-actions{display:flex;align-items:center;gap:5px}.board-actions .btn{min-height:25px;padding:4px 7px;font-size:10px}.edit-mode{background:var(--amber-pale)!important;border-color:#d0a35a!important;color:#8b5014!important}
+.plan-viewport{height:clamp(260px,calc(100dvh - 510px),460px);position:relative;overflow:hidden;display:grid;place-items:center;padding:17px;background-color:#e2e8f0;background-image:radial-gradient(#bfcbd980 1px,transparent 1px);background-size:18px 18px}.plan-canvas{position:relative;background:white;max-width:100%;max-height:100%;box-shadow:0 1px 6px #1b355317;isolation:isolate}.plan-canvas.editing{cursor:crosshair;outline:1px dashed var(--green);outline-offset:4px}.plan-image{display:block;width:100%;height:100%;user-select:none;pointer-events:none}.plan-empty{position:absolute;inset:0;display:grid;place-items:center;background:#f4f7fb;border:1px dashed #b7c5d8}.empty-inner{text-align:center;padding:16px;max-width:310px}.empty-inner h2{font-size:15px;margin:0 0 9px;font-weight:600}.empty-inner p{font-size:11px;line-height:1.7;color:var(--muted);margin:0 0 15px}.empty-buttons{display:flex;justify-content:center;gap:7px;flex-wrap:wrap}.board-footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 10px;border-top:1px solid var(--line);color:var(--muted);font-size:10px}.edit-hint{color:var(--green)}.legend{display:flex;gap:11px;align-items:center}.legend span{display:flex;align-items:center;gap:4px;white-space:nowrap}.dot{display:inline-block;flex:none;width:6px;height:6px;border-radius:1px;background:var(--green)}.dot.event{background:var(--blue)}.dot.exchange{background:var(--orange)}.dot.overdue{background:var(--red)}.overview-status{border:0;background:transparent;color:var(--muted);font-size:10px;padding:3px 0;text-align:left}.overview-status strong{font-weight:600;color:var(--amber)}
+.pin{position:absolute;z-index:2;transform:translate(-50%,-100%);padding:0;border:0;background:transparent;user-select:none;touch-action:none;--pin-color:var(--green);filter:drop-shadow(0 2px 2px #263b5330)}.pin-body{position:relative;width:28px;height:24px;border:2px solid white;border-radius:2px;background:var(--pin-color);color:white;display:grid;place-items:center}.pin-body:after{content:"";position:absolute;bottom:-5px;left:50%;width:7px;height:7px;transform:translateX(-50%) rotate(45deg);background:var(--pin-color);border-bottom:2px solid white;border-right:2px solid white}.pin-number{font:600 10px Consolas,"Liberation Mono",monospace;z-index:1}.pin.due{--pin-color:var(--orange)}.pin.overdue{--pin-color:var(--red)}.pin.focused .pin-body{outline:2px solid #95b0dc}.pin:hover,.pin:focus-visible{z-index:5}.pin-label{position:absolute;bottom:calc(100% + 7px);left:50%;transform:translateX(-50%);background:var(--ink);color:white;white-space:nowrap;max-width:240px;text-overflow:ellipsis;overflow:hidden;padding:6px 8px;font-size:10px;pointer-events:none;opacity:0;border-radius:2px}.pin:hover .pin-label,.pin:focus-visible .pin-label{opacity:1}.pin[aria-expanded=true] .pin-label{display:none}.pin.dragging{z-index:10;cursor:grabbing}.editing .pin{cursor:grab}
+.pin-editor{position:absolute;z-index:20;left:0;top:0;width:318px;max-width:calc(100% - 16px);padding:6px;background:#fffdf2;border:1px solid #9aa9be;border-left:3px solid var(--green);border-radius:2px;box-shadow:0 3px 8px #1c355326}.pin-row{display:flex;gap:4px;align-items:center}.pin-row+.pin-row{margin-top:4px}.pin-badge{display:grid;place-items:center;font:10px Consolas,"Liberation Mono",monospace;width:23px;height:23px;background:var(--green);color:white;border-radius:2px;flex:none}.pin-editor input[type=text]{min-width:0;width:100%;height:25px;border:1px solid #d9d9c9;border-radius:2px;padding:4px 6px;background:#fffffc;font-size:11px;color:var(--ink)}.pin-editor #pinName{font-weight:600;border-color:transparent;background:transparent}.pin-editor .icon-btn{width:23px;height:23px;padding:3px;flex:none}.pin-editor .icon-btn:hover{background:#edeedc;border-color:#d5d6c4}.pin-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}.pin-date{min-width:0;display:block;font-size:9px;color:var(--muted);font-weight:400;margin:0}.pin-date-label{font-size:9px;font-weight:400;display:flex;justify-content:space-between;align-items:center;min-height:12px;margin-bottom:2px}.auto-label{font-size:8px;color:var(--green)}.pin-date-line{display:flex;align-items:center;gap:2px}.pin-editor input[type=date]{display:block;min-width:0;width:100%;height:25px;border:1px solid #d9d9c9;border-radius:2px;background:#fffffc;color:var(--ink);font-size:10px;padding:3px}.pin-editor .reset-date{width:20px;height:23px;padding:3px}.pin-editor input:focus{outline:1px solid #95b0dc;border-color:var(--green)}
+.demo-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--amber-pale);border-bottom:1px solid #e0c999;padding:5px 10px;color:#8a561d;font-size:10px}.demo-banner .btn{min-height:22px;padding:3px 6px;font-size:10px}
+.schedule-panel{border-top:1px solid #a5b2c4}.schedule-panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:32px;padding:7px 10px;background:#eaf0f7;font-size:11px;font-weight:600;user-select:none}.schedule-panel>summary::-webkit-details-marker{display:none}.schedule-panel>summary:before{content:"▸";font-size:10px;color:var(--green)}.schedule-panel[open]>summary:before{content:"▾"}.schedule-heading{flex:1;display:flex;align-items:center;gap:8px}.schedule-count{font:9px Consolas,"Liberation Mono",monospace;background:#dce5f2;color:var(--muted);padding:2px 5px;border-radius:2px}.today-label{font-size:10px;font-weight:400;color:var(--muted)}.schedule-scroll{max-height:150px;overflow:auto;border-top:1px solid var(--line);background:white}.schedule-list{list-style:none;padding:0;margin:0}.schedule-entry{width:100%;display:grid;grid-template-columns:75px 78px minmax(0,1fr) minmax(110px,210px);align-items:center;gap:10px;text-align:left;border:0;border-bottom:1px solid #e7ecf3;border-left:3px solid transparent;padding:8px 10px;background:white;font-size:11px}.schedule-entry:hover{background:#f1f5fc}.schedule-list li:last-child .schedule-entry{border-bottom:0}.schedule-entry.overdue{border-left-color:var(--red);background:#fffafa}.schedule-entry.due{border-left-color:var(--orange)}.schedule-date{font-variant-numeric:tabular-nums;font-size:10px;line-height:1.5}.schedule-date strong{display:block;font-weight:600}.schedule-date small{font-size:9px;color:var(--muted)}.schedule-entry.overdue .schedule-date small{color:var(--red)}.schedule-entry.due .schedule-date small{color:var(--amber)}.schedule-kind{font-size:9px;color:var(--muted);display:flex;gap:5px;align-items:center}.schedule-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.schedule-location{font-size:10px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.schedule-empty{padding:17px 12px;color:var(--muted);font-size:11px;line-height:1.7}.rules-note{padding:6px 10px;border-top:1px solid var(--line);font-size:9px;color:var(--muted);background:#f4f6fa;line-height:1.6}
+.app-footer{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding:7px 10px;font-size:9px;line-height:1.6;color:var(--muted)}.save-state{display:flex;align-items:center;gap:5px;white-space:nowrap}.save-state.unsaved{color:var(--amber)}.save-state.error{color:var(--red)}.footer-help{text-align:right;max-width:560px}
+dialog{width:min(455px,calc(100vw - 24px));max-height:calc(100dvh - 30px);padding:0;border:1px solid #a5b2c4;border-radius:3px;background:#fafbfd;color:var(--ink);box-shadow:0 10px 50px #1a2f4b40;overflow:auto}dialog::backdrop{background:#22314655}.dialog-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:15px 16px 12px}.eyebrow{font-size:9px;color:var(--green);text-transform:uppercase;letter-spacing:.8px;margin:0 0 5px}.dialog-heading h2{font-size:18px;font-weight:600;margin:0}.dialog-heading p{font-size:11px;line-height:1.7;color:var(--muted);margin:7px 0 0}.dialog-body{padding:0 16px 16px}.dialog-actions{padding:10px 16px;border-top:1px solid var(--line);background:#edf1f6;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.action-group{display:flex;align-items:center;gap:6px}.field{margin-bottom:14px}.field:last-child{margin-bottom:0}label,.field-label{display:block;font-size:11px;font-weight:600;margin-bottom:6px}input[type=text],input[type=number],select{width:100%;border:1px solid #bdc9d9;border-radius:2px;padding:8px 9px;background:white;color:var(--ink);font-size:12px}input:focus,select:focus{border-color:var(--green);outline:1px solid #a6bce0}input[type=file]{max-width:100%;font-size:11px}.helper{font-size:10px;line-height:1.7;color:var(--muted);margin:7px 0 0}.rule-block{padding:12px;border:1px solid var(--line);border-left:2px solid var(--green);background:white;margin-bottom:12px;border-radius:2px}.rule-block h3{font-size:12px;margin:0 0 7px;font-weight:600}.rule-block p{font-size:10px;line-height:1.7;color:var(--muted);margin:0 0 10px}.rule-block .helper{margin:8px 0 0}.rule-row{display:grid;grid-template-columns:70px 1fr;gap:8px}.area-preview{height:110px;display:grid;place-items:center;background:#eaf0f7;border:1px solid var(--line);overflow:hidden;margin-bottom:10px}.area-preview img{width:100%;height:100%;object-fit:contain}.area-preview span{font-size:10px;color:var(--muted)}.upload-error{font-size:11px;color:var(--red);margin:7px 0 0}.help-step{font-size:11px;line-height:1.8;color:var(--muted);margin:0 0 12px}.help-step strong{color:var(--ink);font-weight:600}.dialog-notice{padding:9px 10px;border-left:2px solid var(--green);background:var(--green-pale);font-size:10px;line-height:1.8;color:var(--green-dark);margin-top:12px}.toast{position:fixed;z-index:100;bottom:17px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 24px);border:1px solid #7389a6;border-radius:3px;background:var(--ink);color:white;padding:10px 14px;font-size:11px;line-height:1.6;text-align:center;box-shadow:0 2px 12px #172b4929}
+@media(max-width:650px){body{padding:8px}.app-header{height:39px;padding:0 7px;gap:8px}.brand-name{font-size:13px}.brand-mark{width:22px;height:22px}.header-actions{gap:2px}.header-actions .btn{padding:5px 6px;min-height:26px}.header-actions .btn span{display:none}.header-actions .help-button{display:none}.board-tabs{min-height:31px;padding:0 5px}.tab{padding:7px 9px;font-size:10px}.board-toolbar{padding:5px 7px}.board-actions{gap:3px}.board-actions .btn{padding:4px 6px;font-size:9px}.board-actions .btn svg{width:13px;height:13px}.plan-viewport{height:clamp(285px,47vh,400px);padding:12px}.board-footer{padding:6px 7px;flex-wrap:wrap;font-size:9px;gap:7px}.legend{gap:9px}.overview-status{font-size:9px}.schedule-entry{grid-template-columns:65px 62px minmax(0,1fr);gap:7px;padding:8px 7px}.schedule-location{grid-column:2/-1;font-size:9px}.schedule-title{font-size:10px}.schedule-kind{font-size:9px}.schedule-date{font-size:9px;grid-row:1/3}.schedule-scroll{max-height:190px}.today-label{font-size:9px}.app-footer{padding:6px 7px;flex-direction:column;gap:4px}.footer-help{text-align:left}.pin-editor{width:304px}.rules-note{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.bottom-panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid #a5b2c4}.bottom-panels .schedule-panel{border-top:0;min-width:0}.overview-panel{border-left:1px solid #a5b2c4;min-width:0}.overview-head{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:32px;padding:7px 10px;background:#eaf0f7}.overview-head h2{font-size:11px;font-weight:600;margin:0}.overview-scroll{max-height:150px;overflow:auto;border-top:1px solid var(--line);background:white}.overview-table{width:100%;border-collapse:collapse;text-align:left;font-size:10px;table-layout:fixed}.overview-table th{position:sticky;top:0;z-index:1;background:#f1f4f9;border-bottom:1px solid var(--line);padding:6px 8px;font-size:9px;font-weight:600;color:var(--muted)}.overview-table th:nth-child(1){width:34%}.overview-table th:nth-child(2){width:43%}.overview-table th:nth-child(3){width:23%}.overview-table td{padding:7px 8px;border-bottom:1px solid #e7ecf3;vertical-align:middle}.overview-table tbody tr:last-child td{border-bottom:0}.overview-table tbody tr{cursor:pointer}.overview-table tbody tr:hover{background:#f1f5fc}.overview-open{display:block;border:0;padding:0;background:transparent;text-align:left;color:inherit;font-size:10px;width:100%;line-height:1.5}.overview-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}.overview-area{display:block;font-size:9px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.overview-poster{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.overview-date{font-size:9px;white-space:nowrap;font-variant-numeric:tabular-nums}.overview-date.overdue{color:var(--red);font-weight:600}.overview-date.due{color:var(--amber);font-weight:600}.schedule-entry{grid-template-columns:68px 63px minmax(0,1fr);gap:7px}.schedule-location{grid-column:2/-1;font-size:9px}.schedule-date{grid-row:1/3}
+@media(max-width:720px){.bottom-panels{grid-template-columns:1fr}.overview-panel{border-left:0;border-top:1px solid #a5b2c4}.overview-scroll{max-height:150px}.overview-table{font-size:10px}}
+
+.app-header{height:36px;justify-content:flex-end}.scope-switch{display:inline-flex;align-items:center;gap:2px;min-width:0;font-weight:400}.scope-label{display:inline-block;max-width:135px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}.scope-arrow{display:inline-grid;place-items:center;flex:none;width:19px;height:20px;padding:2px;border:1px solid transparent;border-radius:2px;background:transparent;color:var(--green)}.scope-arrow svg{width:12px;height:12px}.scope-arrow:hover{background:#d9e4f5;border-color:#b7c6dc}.overview-head h2{display:flex;align-items:center;gap:3px;min-width:0;white-space:nowrap}.overview-head h2>span:first-child{flex:none}.schedule-heading{min-width:0;white-space:nowrap}.zoom-controls{display:inline-flex;align-items:center;border:1px solid #bdc9d9;border-radius:2px;background:white;margin-right:5px;flex:none;height:25px}.zoom-button,.zoom-label{display:inline-grid;place-items:center;border:0;background:transparent;color:var(--ink);height:23px;font-size:10px;padding:3px}.zoom-button{width:23px}.zoom-button svg{width:13px;height:13px}.zoom-label{min-width:43px;border-left:1px solid #e1e6ef;border-right:1px solid #e1e6ef;font-variant-numeric:tabular-nums}.zoom-button:hover,.zoom-label:hover{background:#e9f0fc}.plan-viewport{display:block;overflow:auto;scrollbar-gutter:stable;padding:14px}.plan-stage{position:relative;min-width:100%;min-height:100%}.plan-canvas{position:absolute;max-width:none;max-height:none}
+@media(max-width:650px){.app-header{height:34px}.scope-label{max-width:108px}.scope-arrow{width:17px}.scope-switch{gap:0}.board-actions>.btn{font-size:0;gap:0;width:25px;height:25px;padding:4px}.board-actions>.btn span{display:none}.zoom-controls{margin-right:2px}.plan-viewport{padding:10px}}
+.poster-action{flex:none;height:25px;padding:3px 6px;font-size:10px;border:1px solid #b9c8de;border-radius:2px;background:#edf3fd;color:var(--green)}.poster-action:hover{background:#dce8fb}.changing-poster{border-left-color:var(--orange);background:#fff8e8}.changing-poster .poster-action{background:var(--green);color:white;border-color:var(--green)}
+@media(max-width:850px){#printPlanButton{width:25px;gap:0;padding:4px}#printPlanButton span{display:none}}
+#planPrintSheet{display:none}
+@media print{
+ html,body{margin:0!important;padding:0!important;background:white!important}
+ body>:not(#planPrintSheet){display:none!important}
+ dialog::backdrop{display:none!important;background:transparent!important}
+ #planPrintSheet{display:block!important;margin:0;padding:0;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+ #planPrintSheet>svg{display:block;width:100%;height:100%;max-width:none;max-height:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+/* Gezielte Anpassungen der vorhandenen kompakten Oberfläche. */
+:root{font-size:13px;--muted:#526176}
+.app-shell{max-width:1120px}.app-header{height:auto;min-height:58px;justify-content:space-between;padding:8px 10px;flex-wrap:wrap;gap:8px}
+.brand{display:block}.brand-name{font-size:16px;line-height:1.3;margin:0}.brand-subtitle{font-size:11px;color:var(--muted);margin:3px 0 0}
+.btn{font-size:12px;min-height:30px;padding:5px 8px}.icon-btn{width:auto;min-width:28px;height:28px;font-size:16px}
+.header-actions{flex-wrap:wrap}.board-toolbar{flex-wrap:wrap;gap:5px}.board-actions{flex-wrap:wrap;gap:5px}.board-actions .btn{font-size:11px;min-height:28px;padding:4px 7px}
+.add-area{font-size:20px;min-width:28px}.tab{font-size:12px;min-height:32px}.tab-count{font-size:10px}
+.scope-arrow{width:28px;height:28px;font-size:19px}.scope-label{max-width:140px}.zoom-controls{height:28px}.zoom-button,.zoom-label{height:26px;font-size:13px}.zoom-button{width:28px}.zoom-label{min-width:45px;font-size:11px}
+.overview-status{font-size:11px;min-height:28px}.board-footer{font-size:11px}.pin{min-width:28px;min-height:28px}.pin-number{font-size:11px}
+.pin-editor{width:390px;padding:9px;max-width:calc(100% - 16px);max-height:calc(100% - 16px);overflow-y:auto;overscroll-behavior:contain}.pin-editor label{font-size:12px;margin:0 0 4px}.pin-editor input[type=text],.pin-editor input[type=date]{height:30px;font-size:13px;padding:5px 6px;width:100%;border:1px solid #b8c3d2;background:white}
+.pin-editor #pinName{font-weight:600;border-color:#b8c3d2;background:white}.pin-editor-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;gap:8px}.pin-editor-head strong{font-size:12px}
+.pin-editor .pin-badge{display:inline;font-size:12px;background:transparent;color:inherit}.pin-fields{display:grid;gap:8px}.pin-fields .date-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pin-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}.pin-actions .btn{font-size:11px;min-height:30px;flex:1;padding:5px 6px}
+.delete-case{font-size:11px;background:transparent;border:0;color:#953a31;text-decoration:underline;padding:4px;min-height:28px}
+.editor-hint{font-size:11px;color:#87500f;margin:6px 0 0;line-height:1.4}.editor-hint:empty{display:none}
+.list-options{padding:5px 10px;background:#f4f6fa;border-top:1px solid var(--line);display:flex;align-items:center;gap:12px}
+.check-label{display:inline-flex;align-items:center;gap:6px;min-height:28px;font-size:12px;font-weight:400;margin:0}.check-label input{width:16px;height:16px;margin:0;accent-color:#315eaf}
+.overview-head h2,.schedule-heading{font-size:12px}.today-label{font-size:11px}.overview-table{font-size:12px}.overview-table th{font-size:11px;padding:7px}.overview-table td{padding:7px;line-height:1.45}
+.overview-open{font-size:12px;min-height:28px}.overview-name{white-space:normal}.overview-area{font-size:11px;white-space:normal}.overview-poster{white-space:normal;overflow-wrap:anywhere}.overview-date{white-space:normal;font-size:11px}.overview-table th:nth-child(1){width:33%}.overview-table th:nth-child(2){width:38%}.overview-table th:nth-child(3){width:29%}
+.historical{background:#f2f4f7!important;color:#526176}.history-label{display:block;font-size:10px;font-weight:600}.historical .overview-poster{font-style:italic}
+.schedule-scroll,.overview-scroll{max-height:195px}.schedule-entry{grid-template-columns:96px minmax(0,1fr);gap:3px 9px;font-size:12px;min-height:48px}.schedule-date{grid-row:1/4;font-size:11px}.schedule-date small{font-size:10px}.schedule-title{white-space:normal;overflow-wrap:anywhere;font-size:12px}.schedule-location{grid-column:2;font-size:11px;white-space:normal}.schedule-status{grid-column:2;font-size:11px}.schedule-entry.overdue .schedule-status{color:#9b2e28}.schedule-entry.due .schedule-status{color:#815015}
+.schedule-entry{grid-template-columns:82px minmax(0,1fr);font-size:12px}.schedule-date{grid-row:1/4;font-size:12px;line-height:1.4}.schedule-date small{font-size:10px}.schedule-title{grid-column:2;grid-row:1;font-size:12px;white-space:normal;overflow-wrap:anywhere}.schedule-location{grid-row:2}.schedule-status{grid-row:3}
+.rules-note{font-size:11px}.app-footer{font-size:11px;align-items:center;flex-wrap:wrap}.footer-help{text-align:left;max-width:none;flex:1 1 340px}.shared-note{flex-basis:100%;margin:0;font-size:10px;line-height:1.5}
+.save-state{font-size:11px;font-weight:600}.save-state:before{content:"";width:9px;height:9px;flex:none;border-radius:50%;background:#b37b12}.save-state.saved{color:#28633b}.save-state.saved:before{background:#39834e}.save-state.unsaved{color:#80510a}.save-state.error{color:#a32c27}.save-state.error:before{background:#b73b31}
+.dialog-heading h2{font-size:18px}.dialog-heading p,.helper,.rule-block p,.dialog-body label{font-size:12px}.dialog-body input,.dialog-body select{font-size:13px}.dialog-actions .btn{font-size:12px}.upload-error{font-size:12px}
+.help-popout{position:fixed;z-index:60;right:16px;top:70px;width:430px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);background:#fff;border:1px solid #8e9eb4;border-radius:2px;box-shadow:0 4px 18px #24395435;overflow:hidden}
+.help-titlebar{display:flex;align-items:center;justify-content:space-between;padding:6px 9px;background:#dce4ef;cursor:move;touch-action:none;min-height:36px}.help-titlebar h2{font-size:14px;margin:0}.help-close{border:0;background:transparent;min-width:28px;min-height:28px;font-size:21px}
+.help-content{padding:10px 12px;overflow:auto;max-height:calc(100dvh - 85px)}.help-content p{font-size:12px;line-height:1.55;margin:0 0 10px}.help-content p:last-child{margin-bottom:0}.help-content strong{display:block;color:#263245}
+@media(max-width:850px){#printPlanButton{width:auto;gap:0;padding:4px 7px}#printPlanButton span{display:inline}.board-actions .btn{font-size:11px}}
+@media(max-width:650px){.app-header{min-height:56px}.header-actions .btn{font-size:11px;min-height:28px}.header-actions .btn span{display:inline}.header-actions .help-button{display:inline-flex}.board-actions>.btn{width:auto;height:auto;min-height:28px;font-size:11px;gap:0;padding:4px 7px}.board-actions>.btn span{display:inline}.board-toolbar{align-items:flex-start}.scope-label{max-width:88px}.scope-arrow{width:26px;height:26px}.schedule-heading{gap:3px}.overview-head,.schedule-panel>summary{padding:6px}.overview-date{font-size:11px}.pin-editor{width:390px}.pin-fields .date-fields{grid-template-columns:1fr}.pin-actions .btn{flex:1 1 auto}.help-popout{left:12px!important;right:12px;top:60px;width:auto;max-height:calc(100dvh - 72px)}.help-titlebar{cursor:default;touch-action:auto}.help-content{max-height:calc(100dvh - 115px)}.app-footer{gap:7px}.footer-help{flex-basis:auto}}
+
+.plan-frame{position:relative}.plan-stage{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}.plan-viewport{touch-action:none;overscroll-behavior:contain}.plan-viewport.map-moving,.map-moving .plan-stage,.map-moving .pin{cursor:grabbing}.pin-editor{touch-action:auto;user-select:text;-webkit-user-select:text}
+.pan-controls{position:absolute;z-index:6;right:12px;bottom:12px;display:grid;grid-template-columns:repeat(3,28px);grid-template-rows:repeat(2,28px);gap:2px;touch-action:manipulation}
+.pan-button{display:grid;place-items:center;border:1px solid #a7b6ca;border-radius:2px;background:#fafbfdeF;color:#263245;font-size:17px;line-height:1;padding:0;min-width:28px;min-height:28px}.pan-button:hover{background:#e6edf8}.pan-up{grid-column:2;grid-row:1}.pan-left{grid-column:1;grid-row:2}.pan-down{grid-column:2;grid-row:2}.pan-right{grid-column:3;grid-row:2}
+.historical.removed .overview-open:disabled,.schedule-entry.historical:disabled{opacity:1;cursor:default}.overview-table tbody tr.removed{cursor:default}.removed-note{display:block;font-size:10px;color:#526176}
+/* Shared status palette with Tracker Watch; classification remains unchanged. */
+.app-shell{max-width:1280px}
+.overview-table tbody tr.ok td,.schedule-entry:not(.historical):not(.due):not(.overdue){background:#e9f0fc}
+.overview-table tbody tr.due td,.schedule-entry.due:not(.historical){background:#fff0d9}
+.overview-table tbody tr.overdue td,.schedule-entry.overdue:not(.historical){background:#fce9e7}
+.overview-table tbody tr td:first-child{border-left:3px solid transparent}
+.overview-table tbody tr.ok td:first-child{border-left-color:#315eaf}
+.overview-table tbody tr.due td:first-child{border-left-color:#e79532}
+.overview-table tbody tr.overdue td:first-child{border-left-color:#b64138}
+.overview-table tbody tr.historical td{background:#f2f4f7}
+.overview-table tbody tr:hover td{filter:brightness(.98)}
+@media(max-width:650px){.pan-controls{grid-template-columns:repeat(3,32px);grid-template-rows:repeat(2,32px);right:8px;bottom:8px}.pan-button{min-width:32px;min-height:32px}}
+/* F.R.A.N.K. — ruhiges, gemeinsames Erscheinungsbild. */
+:root{color-scheme:light;font:16px/1.5 "Segoe UI",system-ui,sans-serif;--ink:#243247;--muted:#526176;--paper:#f3f4f6;--line:#d8dde4;--green:#2463a6;--green-dark:#1b4e85;--green-pale:#eaf1fa}
+body{padding:28px 24px;background:var(--paper)}
+.app-shell{max-width:1540px;border:1px solid var(--line);border-radius:0;box-shadow:none;background:#fff}
+.app-header{min-height:124px;padding:24px 32px;background:#fff;gap:24px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:20px;white-space:normal}.brand-logo{width:64px;height:64px;flex:none}.brand-name{font-size:30px;line-height:1.15;font-weight:600;letter-spacing:.5px}.brand-subtitle{font-size:15px;line-height:1.5;margin:8px 0 0;color:var(--muted)}
+button,input,select{font:inherit}.btn,.board-actions .btn,.header-actions .btn{font-size:17px;min-height:44px;padding:9px 15px;border-radius:0}.btn.ghost{background:transparent;border-color:transparent;color:#245b94}.btn.ghost:hover{background:#edf2f8;border-color:#ccd7e4}.btn.primary{background:var(--green);border-color:var(--green)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #2463a6;outline-offset:3px}.icon-btn{min-width:44px;height:44px;font-size:25px;border-radius:0}.board-tabs{padding:0 24px;min-height:64px;gap:12px;background:#fafbfc}.tabs{gap:12px}.tab{font-size:17px;min-height:64px;padding:16px 20px;gap:12px;border-bottom-width:3px}.tab[aria-selected=true]{background:white;border-bottom-color:var(--green)}.tab-count{font-size:14px;background:#edf0f4;padding:1px 7px}.add-area{font-size:30px;min-width:44px}
+.board-toolbar{padding:18px 24px;gap:16px;background:white}.board-actions{gap:14px;flex-wrap:wrap}.overview-status{font-size:15px;min-height:44px;max-width:100%}.zoom-controls{height:44px;border-radius:0;margin:0}.zoom-button,.zoom-label{height:42px;font-size:20px}.zoom-button{width:44px}.zoom-label{min-width:72px;font-size:15px}.zoom-button svg{width:18px;height:18px}.edit-mode{background:#eaf1fa!important;color:#1b4e85!important;border-color:#7c9dc2!important}
+.plan-viewport{height:clamp(460px,57vh,780px);padding:24px;background:#edf0f3;background-image:radial-gradient(#cad2dd 1px,transparent 1px);background-size:24px 24px}.plan-canvas{box-shadow:0 1px 8px #20304015}.empty-inner{max-width:500px;padding:32px}.empty-inner h2{font-size:24px;margin-bottom:16px}.empty-inner p{font-size:16px;line-height:1.7}.board-footer{padding:16px 24px;font-size:14px;gap:20px;background:#fff;flex-wrap:wrap}.legend{gap:20px}.dot{width:9px;height:9px}.legend span{gap:8px}
+.pin{min-width:44px;min-height:44px;display:flex;align-items:flex-end;justify-content:center}.pin-body{width:32px;height:29px}.pin-number{font:600 13px "Segoe UI",sans-serif}.pin-label{font-size:14px;max-width:360px;line-height:1.5}.pin-editor{width:440px;padding:18px;max-height:calc(100% - 24px);background:#fff;border-color:#9eb0c6;box-shadow:0 4px 20px #20304026;border-radius:0}.pin-editor-head{gap:12px;margin-bottom:14px}.pin-editor-head strong{font-size:16px}.pin-editor .pin-badge{font-size:16px}.pin-editor label{font-size:14px;line-height:1.45;margin-bottom:5px}.pin-fields{gap:14px}.pin-editor input[type=text],.pin-editor input[type=date]{height:44px;font-size:16px;padding:8px}.pin-editor .date-fields{gap:12px}.pin-actions{gap:10px;margin-top:18px}.pin-actions .btn{font-size:15px;min-height:44px;padding:8px 10px;flex:1 1 auto}.pin-actions #changePosterButton{order:3;flex-basis:100%;background:#f7f8fa;color:#245b94;border-color:#d8dde4}.delete-case{font-size:14px;min-height:44px}.editor-hint{font-size:14px;line-height:1.5}.pan-controls{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);right:18px;bottom:18px;gap:3px}.pan-button{min-width:44px;min-height:44px;font-size:24px;border-color:#c3cdd9;background:#fffefc}
+.list-options{padding:18px 24px;background:white;gap:20px;flex-wrap:wrap}.check-label{font-size:16px;min-height:44px;gap:10px}.check-label input{width:20px;height:20px}.bottom-panels{border-color:var(--line)}.overview-panel{border-color:var(--line)}.overview-head,.schedule-panel>summary{min-height:72px;padding:16px 24px;background:#fafbfc;gap:12px}.overview-head h2,.schedule-heading{font-size:18px;font-weight:600;gap:10px;white-space:normal}.scope-arrow{width:44px;height:44px;font-size:26px}.scope-label{max-width:160px;font-size:16px}.scope-switch{gap:4px}.today-label{font-size:14px}.schedule-count{font:14px "Segoe UI",sans-serif;background:#eef1f5;padding:3px 8px}.schedule-scroll,.overview-scroll{max-height:360px}.schedule-entry{grid-template-columns:96px minmax(0,1fr);gap:4px 16px;min-height:92px;padding:16px 24px;font-size:16px}.schedule-date,.schedule-title{font-size:16px}.schedule-date small,.schedule-location,.schedule-status{font-size:14px}.schedule-empty{padding:24px;font-size:16px}.overview-table{font-size:16px}.overview-table th{font-size:14px;padding:16px 18px;background:#fafbfc}.overview-table td{padding:16px 18px;line-height:1.55}.overview-open{font-size:16px;min-height:44px}.overview-name,.overview-poster{white-space:normal;overflow-wrap:anywhere}.overview-area,.overview-date,.history-label,.removed-note{font-size:14px}.overview-date{white-space:normal}.overview-table th:nth-child(1){width:33%}.overview-table th:nth-child(2){width:39%}.overview-table th:nth-child(3){width:28%}.rules-note{padding:16px 24px;font-size:14px;background:#fafbfc}
+.app-footer{padding:24px;gap:16px;align-items:center;font-size:14px;background:#fff}.save-state{font-size:15px}.app-footer .shared-note{order:8;font-size:14px;margin-top:4px}.footer-help{order:6;flex:1 1 100%;font-size:14px}.app-footer #saveButton{order:-3}.app-footer #saveOptionsButton{order:-2}.app-footer #exportHistoryButton{order:-1;background:transparent;border-color:transparent;color:#245b94}.app-footer .save-state{margin-left:auto}.app-footer .check-label{font-size:15px}
+dialog{width:min(650px,calc(100vw - 32px));background:white;border-color:#b8c3d2;border-radius:0}.dialog-heading{padding:26px 28px 20px}.dialog-heading h2{font-size:25px}.dialog-heading p,.helper,.rule-block p,.dialog-body label{font-size:15px;line-height:1.65}.dialog-body{padding:0 28px 28px}.dialog-actions{padding:20px 28px;background:#fafbfc;gap:14px}.dialog-actions .btn{font-size:17px}.action-group{gap:12px}.field{margin-bottom:24px}label,.field-label{font-size:16px}input[type=text],input[type=number],input[type=date],select{font-size:16px;min-height:44px;border-radius:0;padding:9px 12px;border:1px solid #b8c3d2;background:#fff;color:var(--ink)}input[type=file]{font-size:16px;min-height:44px}input[type=file]::file-selector-button{font:inherit;min-height:44px;padding:8px 12px;margin-right:12px;background:#f8f9fa;border:1px solid #bbc7d8;color:var(--ink)}.rule-block{padding:20px;margin-bottom:24px;border-radius:0}.rule-block h3{font-size:18px}.area-preview{height:180px}.area-preview span{font-size:15px}.upload-error{font-size:15px}.eyebrow{font-size:14px}.toast{font-size:16px;padding:16px 24px;border-radius:0}.demo-banner{font-size:14px;padding:14px 24px}.demo-banner .btn{font-size:15px;min-height:44px}
+.help-popout{top:130px;right:32px;width:560px;max-height:calc(100dvh - 48px);border-color:#b8c3d2;border-radius:0}.help-titlebar{padding:12px 20px;min-height:64px;background:#fafbfc}.help-titlebar h2{font-size:20px}.help-close{min-width:44px;min-height:44px;font-size:28px}.help-content{padding:24px;max-height:calc(100dvh - 160px)}.help-content p{font-size:16px;line-height:1.65;margin-bottom:20px}.help-content strong{margin-bottom:6px}
+.context-menu{position:fixed;z-index:80;width:290px;max-width:calc(100vw - 16px);background:#fff;border:1px solid #b8c3d2;box-shadow:0 4px 18px #22314626;padding:6px}.context-menu button{display:block;width:100%;text-align:left;border:0;background:white;padding:12px;min-height:48px;font-size:16px}.context-menu button:hover{background:#edf2f8}#existingPin{width:100%;margin:8px 0 12px}
+@media(max-width:1000px){.bottom-panels{grid-template-columns:1fr}.overview-panel{border-left:0;border-top:1px solid var(--line)}.board-toolbar{align-items:flex-start}.app-header{padding:24px}.schedule-scroll,.overview-scroll{max-height:320px}}
+@media(max-width:650px){body{padding:8px}.app-header{min-height:100px;padding:20px 16px;gap:12px}.brand{gap:12px}.brand-logo{width:44px;height:44px}.brand-name{font-size:25px}.brand-subtitle{font-size:14px}.header-actions .help-button{display:inline-flex}.header-actions .btn{font-size:16px;min-height:44px;padding:9px 12px}.board-tabs{padding:0 12px}.tab{font-size:16px;padding:14px;min-height:60px}.board-toolbar{padding:16px;gap:12px}.board-actions{gap:10px}.board-actions>.btn{width:auto;height:auto;min-height:44px;font-size:16px;padding:9px 12px}.board-actions>.btn span{display:inline}.zoom-controls{height:44px}.zoom-button{width:44px}.plan-viewport{height:480px;padding:16px}.board-footer{padding:16px;font-size:14px}.scope-label{max-width:135px}.scope-arrow{width:44px;height:44px}.overview-head,.schedule-panel>summary{padding:16px}.schedule-heading{gap:8px}.today-label{display:none}.pin-editor{width:430px;padding:16px;max-width:calc(100% - 16px)}.pin-fields .date-fields{grid-template-columns:1fr}.pan-controls{grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);right:12px;bottom:12px}.pan-button{min-width:44px;min-height:44px}.app-footer{padding:20px 16px;gap:12px;flex-direction:row}.app-footer .save-state{margin-left:0;flex-basis:100%}.app-footer .check-label{font-size:15px}.list-options{padding:16px}.help-popout{left:12px!important;right:12px;top:70px;width:auto;max-height:calc(100dvh - 90px)}.help-content{max-height:calc(100dvh - 170px)}.dialog-heading{padding:24px 20px 20px}.dialog-body{padding:0 20px 24px}.dialog-actions{padding:20px}.overview-table td,.overview-table th{padding:14px 12px}.overview-table{min-width:480px}.overview-open{font-size:16px}.overview-date{font-size:14px}.rules-note{font-size:14px;padding:16px}}
+@media print{html,body{margin:0!important;padding:0!important;background:#fff!important}body>:not(#planPrintSheet){display:none!important}#planPrintSheet{display:block!important}#planPrintSheet>svg{width:100%;height:100%;display:block}}
+</style>
+<style id="printPageStyle">@page{size:A4 landscape;margin:10mm}</style>
+<meta name="color-scheme" content="light"></head>
+<body>
+<div class="app-shell">
+<header class="app-header">
+  <div class="brand"><img class="brand-logo" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAAIGNIUk0AAHomAACAhAAA+gAAAIDoAAB1MAAA6mAAADqYAAAXcJy6UTwAAAAGYktHRAD/AP8A/6C9p5MAAAAHdElNRQfqCxMSExAtjX3MAAA61UlEQVR42u2dd7wcxZXvv6d65gbdpHyVcxYSSeQgRAZjsElee20WR+z1erG9ZtdhDV4n/GwW55wD2DhgHACDwYicRBRJQgFFlPONM13n/dGpuqfn3rkgjD/vUXwumunprq4659QJv1MBXiuvldfKa+W18lp5rfz/WOTVbkBNpf1AMAYKjWAFVGHjfa92q/6fKP+YAjD7JBqtRaGIMBPkCNCZwFCgE1iN8ojA44jdo7ZI9/Lb/q5NbJh8HNJQQK0OQmQusACYAjQCuwSeB5YgshylVNdcz+4lN7/alK0o/3AC0DDjBEAMYo8AeS8iJ4vQruChcaNVYY/AI8APUbkB0c6uTQK7/vbKt3HmiQB1iJ4u6LtBjkIYAmJUFYKGloHNgtyuynfV6gMi2O7li19tEqfKP5QANM5cBFCv8B7QjyKMAdHgLyqKiAAqqioCXSDXApcjbOzZo9gNi1+R9tWPW4g0CShDMPIxgUtAW1VEBVENmhf+TyP6iiCbFK7E2u8CPd3L73y1SR0X79VuQFRC5tchfEyEK8IRFY15IRj4En4OiyhIQeAQYIoqd3h10lHe/sIr0sbiqEkAQxC+DHoJIg1hGyBkdtBG52vQhxZgoSAW7P2FYZNsefuaV5vkwD+IADTMXIh4BUDfqvBZYBAYJaFitsTXJRpkMBPBU8sdxeGT7f4WgoYZC1GlIIZPIPI+RDwQlfw2SvIXC2wdogtAVhjD0zJkEv6OV18IzKvdgKgZ6vuTFS4DaQ5HTYqoqmCtqlp1zAGiqGjwswDvFMMJGJCRR+6/1k08PFDkRhaBvBfFQ0VRxzapYq1irSXVQuIvFmgF/staGWfMP4b1fdUFoH7GokjTvwl0DqgN1GhiTFWhfdhgDpwzg7Htw5DEyIbUVQk+62CEt6JeoX7IoP3WxmJdI9bXOlV9B+jQ8F1BM1RRq3jGMHXiWObPmcnQ1iasdWQ4lgGxCPMRzkagbtrCV5v8FF7tBoT+XAvC6dE3IOZ/sVjkonPP4N1vOosx7cNl+87des2fbudbv7iejn0diEnJsALHQXkCyKr908IDI0U+Lag7svlhMxUd1T5cLnv3W3jdCUfSNKiR5avX8OUf/46b7rgPtZGMEgm6B3KK+vJ9MVp6ten/qgtAWCaAzgDU1fy+tXL+Kcdy5WWX0NI8CGstI4YOlv/+17exd89evn3tDRnjKyowSoUZAqvwhoO/7eW1rNUGUYfqQQgjccYzoMWix0cveYte8pY3BA1Q5ZhhBzJh7Gg2bdnKQ088g2cqXK3ZGB0JbHi1Cf/qmgCpi3yk0QT2MWU9BzU28ObXnxIw3/djO1tfX8eFZ53EkLa2wD5E1QX/1AkyBhFoGfHyCdTcEFU+FSgCKIoCvrVMmTCG1590DABqbdhGy/jRI3nDqcdFIasTKASmSmDIP4IX8OoKQP2giGlNRBFJaNkVZVBDPWNGDoOQ4Bp+UlVGDBtMU2N9eDlFSlElcAD2NLzsJkrv7gh5ao6vRZxUlRFDBtPa3Iyqxo2IhHL86JEUPM95LH7UQ7X4qtI+LK+uAPSMDuGSZHjEcbRGKEqVcRL6WO74d71CULBN+6GRgwGLiFRGfBq6BxIP7ZQKC35wfAD3SRHlH6C8ugKgEyO2JdyLGe4MbCUfslQETcQglpxQSwRo7Mssdc0EEVwKgIo1ukThnPbBz2TsaywQ/EPw/+/nBDZNPxHPKt0GYzxTQBBVX0tea7no76nTBEHTgL6CO+gicsVcSBRu+CXAAyTwtevKvfVSP7NQEDk5uCe0xaqgKgTBQygyvgUxqNhw1EpwH4BalEYVygVXICtEMnAUKwVVJI/XglKUQp3XMPskT0OQw1ot6wldyo2DKL+4+O/Cl1dMAOqmnIDf2Uuxrb4NI7N9Zb7vMcPAGLAtKJ6gfsHfaxUdFyBrhJBOREZJEVRS/+abBkUU0XcUij0nOPYjlq/ArGiC4Ckh6GgDOdPoIQ0CfUHCHPRcKlgpFQNfM63WzG+hsLYgXK22d1fcE8F6BbOHe5rX0sazhbYTn1TV50VMl6VE73N3vSJ82u8C0DDjBFRVxMhUb3DDuSqcBRyAaBuKSY9lm9BGUYIRn8vZ2jzmKD6XuQgHUEtFEgaPOSYnzVuJjVTqao6PotXVeyiFUgQ9JlRYwS+uKREpo2wTkYfB/saod1Pj7JO3qy3RvWz/JpL2mwA0TDsOLRTA2jFizLsQ3qaiU0AMiX9kE0eqgpbxeMteSj5nqe9+F/dK2h+rUBmSekMqlxN+T5x6jQauVNQkQtos5JW4r47kx9+TBHe6aQbRdpTXA6ciLFFb/jbK9Q0zT+gqlHayb9UT+4Vv+8UJbJh+PKgaUT0Vkd8iejkwNURLbRw4pxiV+5diXR59Xew9cRrTCTiRTL2aOONRLeo2St3rFSO/WkIqigWr8DCps8qjbrIoamOSPFJREEuAPRyD8D1EvqnKpFJxKPXTjt8frHv5AtAw8wQwpkih8K8IP0c4KgXpJinSNKP7IEn6QmVR9+dKIxvGgDmU18o/1QhbCHmZerLKsI7fo1Wcf6m4t0qHlGwNQYOy1LAgDYhcLEZ+IeiCQn09ddOOfbnse3kC0DBzIajWI/IRRK4EGRFKrdP4vA6m5nfkBdDhrTEqlEvkSjudHti1lHx3Lfs9w49+1X5eVa7U5d+RL7euskAJtMFP/HLpaCkWaJj+8hJKL1kAGqYvBF89xHwQ+CQBmqcZYkmsyBWstVjrh38Wa61a66u1toKPaVuQT5IgVExfD0K94D0avCN4n+/H15I/55pqfD25T+P7khAvyfBJanqKOq2PEkX5zNQQLlarolbD9pXVhu3I9N8xj0IwwGQuwrfEMg8jNLwMc/CSnMCG6cdjGurQ3tKbVfgo0BD2W5KY2yGHoo2NgxgxapwMbx9Lc+sQjFeIp3KUyyUef/BO9uzenvKq+9PE2aKo1Nc3cujRJ9HcMjghYXoKQcg4SecRwu/xNUkYbYywaeNalj5yD9hIwWWRieRa1pN1nVdVy6gx45lz8FFgCqBWVJXenh527dzGlg2r2bltM+VyCRHjTo1wYxQLHAh8EeEiCt7Wv5sA1I85CIzB9vQeisingMFhg0Cy2l5pGzKcAxccxwGHHMvocZNoaGyCMDsWQb2dHXtZvfxp3bNrmwRBQ5q0bqkeDgb2uL6hkWNOPJeRYyeGDM08pJoO3TQZZxGS5F4XgYJnWHLfbSxdcrfDA5e91UolYqGqjJ00nTPOe3cQ9ISRr6pSLpfYt3sHL6x4kgfvuoVVy5dire+MJ1cQREX0FNBLsXJ548xFtmvZHa+8AEjLYFCaEflYmCGLhkRqyIoxzDnoSE583VsYN3GGeJ6Hqo2ZEJHRKvhWVdPjpA82u/Mrsj+FI1BU1Fps/L7MjdEo11BphfGnugM7BKRUwRcJ5qmE81PSaE86EI0SVrkNj6athKYpQAkDyVOFQqHAkOHtDB1xGjPnHcGDd97I4r/8jo59u5KsYhLmooEJfw/CrQh3NcxYyEAnnA5IABqnH4cG4vgGRM+M9ZOjSxXE8wxHLzqbk1//NgY1t2LV4lvfcfDTJsIYgokdEvUwHyeQzL9pOkeOY9rxznEUXQFMns2E/W5OQpKvbtIB+lD1Fd1MgpPEtmCiTGN8RVVBfQY1tbLozH9i6Igx3HDtt9gbm8c49tWQ/iMQ3gfmIYx0D4j7DNAJVFMAGIpwCUgjmenaAEaEI44/k9PPfQeNTa2BpKdCrnS4JSHwr7EDlC3VDUHGdRYnexjXlFdjHHKnLmoGhk50TTqc0cit0JTPUPFUxSsz7U9SiImvkjTcqmIV5h+2kNed/y4aGpuy8VQUGqjA6aDhJMjTBsLS2gWgOP3YKO95AnAoDo5L6FlZtUyZOV9PPfsiratvDNVmHi8TJakhdYwxOOpNAcq+pbdUipGdpBKlVPbVtzZLPoxnEFPoEzmWEHWuqrQzWIRVEFMInLLoydCR7CmVKZf9iAip9/T0lDITVoL+eYVi7IdozPU4dogHSJgj4uCjTtTDjj09HjIpERNURQYD55W7u6mfMTAlULMAFEwRFA84B2hMKWQBVZVBTS2y6IwLaWkbiqqtDv/EpjToZaFYp82Dh7nmDRFhb0cnTzy7slKIRHjm+VXs3L0HEZMCBwc1tUrjoKZQlbovdOuQ+J80lu9oZ9cXQLWlbQjFuvqUA2KMYc36F1m1bkMowJG5EHzf5+Glz1H2/YhIseAMGToSY7wEgEo1USpabEyBY046h5FjJoR+VAZoUgB7fKG+rr3q/ImXJQCFdlQEFcYqHFVJscANmD77YKbMPBDf2spb3F5l2lhXV8e48ZPJuuzlss/3fvUHnlq2So3nqfE8jDGsWLOBb13zB7q7eyI2RtZeRo+fQn1Dc4qwgXbPQg3pkRmMq4QhkT3WsG9DhrUHoaXGi1NERNi8fSdf/9kNbNuxC+N5mHAG0E133M/vb70bYzzXgZBiXaOMmzwjMYX5Ippqo7WW4e1jOHDB8dXuVpTJwGwAhoyqWQBqcwIHFaIGzUMYR1r9K0ChUMcBhx4nhWKDWOtX8j/ruovLACOTp82jobGJ3p7u+AFjhCeeW6n/8pHP8k9nncz0yeNZ++IW/eUf/8rjz67A8woxPqMoxfoGZs0/EuMVwpESqdUYiwoBHWekV0DKoV8bm21FFWlpG6aTps1l26Z1yXIQBBHDr2+6nU1btvDG0xfp4JYmefiJZ/j1zXeyZdtO3Pn/qpaRo8czduJMrJ8xj3m+Tir+E2bOO4x7bruBrs594YQix44JzSgHirAYbyKwaT8KQLk1JKbOFqURkVTrVS2tg0cwYfJMdefGpTgvldciRvjWZ/yU2UydeSBPP35/SLQkhn5q+Wo++ZUfUiwWKZfLWGsxxjgGUVFrZcLkWUybdZATsjkvdgQwEQtH40iwui+yw67PEYRodXLo0Sfx9GP30dO1Lw7fUPDLZf52/6N658NLMcbQ29ODMYbs4g9jPA464iSaWocGGqnCD81gFO5vVhnRPo7hI8ew7oVlVCpvEdBZw8aOZUtpLb01ToauyQQUhw+GekB1gvtGRwB02IhRtIQdq+IJV3Yq9uOVhsYmjjv1XFpah2TUtYoxRgSkXCoBiBetBQjss6iqDGpuYeHpFzCouc1x6Socj1TLKtqY5w9ETqL6TJkxn0OOXOTgCNFjJrDp1scvl/A8r4KR1vpMmjaHg488KdO0jINUZWqZqtIwqIlho8Ymt4T+kEg0e0pGbV2zvphZK9FnqelOqSvi7/ENIsOyQXjk2rS0DaNQLGbIGnaujwxbgptbps06iJNf/2aKxfpginUSMKYIpESTeoLvxWIdC0+7gBlzDwuf67M3KYInIWnifMZT0RwtpApeochJZ72FGXMPIWXmNI7vc4evtZYR7eM487x30do2NMPkYH5o7JBKdaE1xqO5xRHwZP5sdKUFkQIDcARrEgCD4BkxAhXrraK+FIvFxLuOKaFpjVA55Jx6gh+PPOH1nHHe22lqHRwzM+sXS3izWkt94yBOOuvNHHvKeY4nLg5okn2xVnyPEoiVOEQaMFKrtA0ZyXkXXcrcg44K2x2aG00/F/ffWkaNm8S5F13KxKlzA3Sygj95DEtrGUIBKRSKuThU+LEonjHi1a4BavIBNJhAKRJBVxUQWDACRLKsgv5sgTiqVlXxCkWOO+Vc2sdO4s6//FbWrHiKnu6uEOkR1RCwqatv0ImTZsixJ5/LnIOOxnheyEDH4XO9u0pgMb+vTh0VMTfBaB42chwXvvMy7r/jzyy552Z2bt8SLgqVWKWIGJpa2phz0FEcf+r5tI+ZhM1kFGNHU8PPKRDK4azjRqXxkORL4uIMLAysEQqO89G5L3fC3DS8GrZHtZoUZK21BGvpRJh5wGFMnDKbtSufYfmzj7Fl41rtLfVSV9/AkCHDmTxjPlNnHURTy+DgmezMnOwrK5A47eO7+zWdnRQCcKapeTAnvu4tHHT4Caxa9jirVjzLnp3bULU0NDYxetxkps85lHGTZlAo1iVOnzqMJ9IVVXIHUTTiWNLUDcmUwjipIdXqezkCIMYDv0SweEchZ/l25FPnPp/0J83slEOWxtHUWuobmphxwOFMm7sAv1TGt74YYwJzg8HXMKlSteQx2U3bJj9VLul2xloKykgcVxFhWPs4ho8az6HHnEHZLyMoxvMoFOpC/MGFuDXOOua3MXupcp6sZn7P+FYDXm1SmwawClJw3pwmUMrvj1H5dG8i6DU9QPNiX/f3cEIG4BUL4mkhbE6QMKkm6+FQiHMNaT0Tjr6MqszOD3CFJUgRJMhnOi+nWLUYz1Dn1cU/uP5LwiMXAxEq1hHEuQhX26ajlioefpRA0zy/ua9So7eQE1dnS9Wf0x51hTWBvNRMqk7J6r8++udmDCNvPnAKazGPCW7tOpF5sXkqOSiOCsmRygQHTDPHSAUhwvrcRJTE9ApYrFVZUEmF/kttTiDRVhj5JIxWwKkGncqAarijJuvfpOqpxGyoyOVHN2ZmEGRrTGkaSfjS51pDMrLqrurJ9Q1dRDG4N38hkNOq0OuTzEuzS2BiQU5wqpDGVaNNBDFaO++BATiBmhbWDK6neEYoeAZfhWq7n6S6mHHWYuZrQuQo/nZ55D6WVV+aaO2AyCLEixLUIWaV59LIYNprSPUhz/ZkieNGcZozdMIGSdXRqqnRbxU1xlAwSBoJiuqJXySitZuA2pxAIJmqVRlbG2N0/QvPc+sffipWwUji52adcnE5jTsqA4dHbXIt+J7As1VVW3hfRIhYG5soAeuknx24VTOMcfZ5S80r8Ew0kVPFxChkJnSLvXyJr2taIuN+xmZacNqSTDcIfhIJFp5Gl4OBtWrZk8mC1MQh1cjdER2YH1i7AIStynrvQccM69euYt2aFXHHq6clHSJIXGVA0Ix9yzpwDmKQ0hzugIjWhCQpnZi9WU4n9UoiNtnBqpGUuO1N2JK0yVEzmTl8GTjCdX8rIxN1wrv0EAoiChFREc81NOqqG6U/JPQlCEDwAgvh/jhSKQQhihks/Ys91TwdqhHR4yfDfzXJsjmG2xG+mNKSUCdVhXshIl6FGMZRbOqBdIiaCEgix5ll4FnmOEFCpsNuVOK2PV1fvPtlTKOKIiJeFD5UZdQrEga6Cb4K1ofjJsVnB/Tou705TU4Jtqvq+uy3S33XqJMafvEtErc7eVc/rnOtpHXrdUxNWgNlvkMkIVK9WnWHRKYkxB4gEFijBoiyv2psKhhQsuKQdDzmST/hYwX1KjGE4GlNz9rNJUDGOeoLFRsYYJbTzhr6NKDx2Pe9WY2T+kkkZsNAkcCacAAN98Jzcv2ZF+aH/3G/8iS+T0K4fw4ttY/7c6DbeKJndjkakZfg1lFrcdz7ZKr4AJ6v9r6+6tE+ngu7E3TbaopN/ZfanMAIRXEzbBnHSG2AiAmizlKBFJ6V0k+ZaKB656Sf0eqq1io3Rq/t0z+qgYmuMxclfcjQJXtj3ltCJzmzwMBZlRRh+kmF0W/GmEo9H5lcQUQHpgFewtIwB4gI/7FWOfSA6Zxz8rHxRa0AN6LHXdQsHabF5jmLpLnLxdLYdx/NTPz1lNummjIsaTc+cz0VxknGpKs7Aioa7kYCiQJMWqKpV7kwdBqLcLtpjHDLXQ9xz5Kl1dDJeMOqWkuNTqAzniU9siFIkc6bMYX/fO/bkAG7IbWWPnCA//dK1Y7u3L2Pux56goLnVeicOMQewItqEoAAs44WKgYlFujYHxSstXGImHXl8l27dG+1yudqz+VTKp8IeXXlRal5Jasbsu6l9H1/Rb/y+k0/90AwDT3KfqaD8OTNVdPLVUptySDxwt3RAzgwL2LKTmbIujQ5Ci5JcGR+z3smt785v1WAVBW/J9c157f+SJfXj1ySkWZ+nrDkvU+dZ/Momu9si6a+DkBT1pgNjHddcOZoObbPset5HapGoGoEzxKrWuSbJaTWcG+1d2QJmA0q+6oj2w+p8b68flS7X6vVHuMwwVq1/uCMbKkxG2gdFMt9geOcOVf6UvHRv1Ll3jzC5V3PtqKatkhpnGjCJ5XCFZFOcbxxKjVWtq/ZflVSpj/a9l9X/HsV6ZbEAbX0r8RSpeYowJ0DlM84zR2Cfdu1ynv7an1fv6fVrCSJIBG11tLT2ytd3T10dvVoZ1c3vaUSqogxQrFYYFBDA02NDTQ01FNfV4zXJsQLQLXqGKxqTgZS+hsUiWDkLUiN52PGCyxrLTUmgyTCwhPfLxa6aEcj6fPV/TGv/zb0c10EE47w3t4SW7buZOWaDTy7Yg3LVq1h9fpNbNmxiz179tHZ3U257EdRfCAAjQ20Ng9ixNDBTBo7ihlTxjNrykSmThxL+/AhNNTVJdrBzWTW2N5qDmxfmrOCB0EDMi9x4tVICQxABGoMA6MZh2JS73J+jxdjZrRENTtazSnqr1SM9OAoF3p7S6xct5EHHnuaxQ88po89s5yNm7fR0dkVrVXUKJZPdvpNaooyjNE0ds8z2tTYwKgRQzlg+hQ57rD5HH3oPGZOmUBTY0NIa1u13Xl+TF9aohYTGnwRstPT4qeidMIA1E/tE0JS4q45wq85T1XatFpGRrU6UvVIMEN9+67d3P3wk/rH2+7h7oee4MWtO6S3VMKIYExArDhmjib3aeVb0hosuKGjs4sVL6xn+ep1/OG2uxk+ZDCHzpvJWScezanHHsb4Me0BM2oQBLfvfYV9VK1DQUyGfkHYJ9mc+CuDBMaqhgo2RgCRC8OTb9Py1GYekFpJwOCqCd+1ccs2/nz7ffzyT7fx+LMr6OzsCmFSKHgmbkwWhctP0OQSTCKnMYx92bZzFzctvp/b7nmYaRPHcfbJx/Kms05k1rRJeMZAOIG1L0b2p/Gqj/4kqEy2z0tjHq45rLXUPB9A1cnXZ5uo1Z7qv9QsrwJGDFt27OS3Ny/mZ9f/haXLVlEql/GMwQuWZUsFmV3mu9ckQzcX9q1CQCHQJlaV51at4bnvreFXf75Nzz9jERefd4ZMnzw+HCa1j8Ba+h/3yPG50jdoZj7C/tYAYgJ6ZZYrV7SS2tSb1vB7VIcQqPLO7h69afH9fPMXv+fhJ56TUqmEMQbP3fc9R7+oKjaMjwWRglGKnlIQH8+AVaHkKyU1lK0GoBeBfFQfSBKs+0dZu3ELV//oOv50+72888Kz+OdzTmXk8MHBqWFVsJHK2ippUWkqHalN4TAuP7JeYv+lZg0Qms50u9zsWCYM7C+cy1aRCx2HHHjiuRV89Se/5Ya/3s2+fZ144UYRlcMnGH82TF0Xi3W0trYwqkUYX9zEzOatzBrcQXtjDy31vtQVFN8KHb0eWzs9XtjbqM/tGcLyfcNYt7couzt6KZfLgS+RkrHEwJnQLD//wno+8b/f4+Y7H+Qj734zi448iELBQ62mGFwrdyrxBxeDSZgvaW2X55ztBwFIZvhE65QCAxRNYApsZdU8VDV8P+u2uL6tGGFfZxfX/vE2vvKj61i5ZgOeZ/A847QnmVoWHdrYUF/HpHGjOezAuXrUnFEyv/gM43ffIm0dy2iQLoJtBaKXOC9XVI1Q8tezozSYdfUH61JvIfeuLcj9jz3NmvUbKZVtEGq6XndYmTGBtln84KMsfW4F73zTWXzgovNpHz6kz9VLWag4S7PUt0wEGO2BHXk7GuzhNqAwYABRgIQHKyTSnzcH/qWgeymEMIznl61ex+e/9XNuuPUuuntLeJ5JKbzoieCgLqV9+BAWHnEwrz/pGDnq4Dk6qudJik9cBevvUu3tgWCiQrTRZ0wziQ7vERCreJRpL27TUdwmCxqf45/PvIj1F3+Ee5/dzO9vWcx9S55k575OTBxOpv0NT4Qdu/fwvz/4FY8sXcYV//52Dj9oTvh7JZiUDyNnJ95pInSarLjO+twiA2N+7QIQbouTNCvwB1Iedh/2rpbESfAh8HBvvutBLv/yD3nyuRXBThs5D0fr7iaMaeeNpy3kgjMXMX/WNOqlhC79ruiSL2A7tgSVR4sDnNdFgVMytVtFo3NFRMRaYNc6Co9cqVOmPs7UE/+XN552hSx58hl+dv1fuHnxfezcvS8xRU4xgTrg9vuWsHLtBj75gYu58HUnUlcoBmsFq9AgEYa8nF5IxXDWcWZ1ZmQQohm7+1cAQqokUui2KfRMavVkq6k6MYau7h5+8Os/88XvXsPW7bswVXa6sL5lxLAhXPi6E3n7+Wcye9okPM9De/dgH/g0PP4NxPaoO5NXU6s+UlFzsq2NRginRoNOxVj0hRvRrq00nfhdFh11CEceNIf7Hj2Vb/78em6/7xG6e3qDlHkKCRM8z2PNhk186DNfY+WajXzoHRfS2tKU2sSi2sDI0itNt0TRp7zfwNnd/05gsNLEht0K/ePMa6o5ADXBvMawfedurvz2z/nBdX+mp7cUb/bg1m/VUiwUOHXR0Vx68fkcdfABFAseVkHLnfDgZ5XHvga2JJpdZ1YJYCZwtqLaOExk2Oxgb77tz0PHZjWew4QXH4K7LsU/+SfUt07mpGMWsGD+LH73lzv52o9/w7MrVidtdk+CMYZ9nd186fu/ZP2mrXzmw+9k9IhhKb9goHkDSGB4d+aVgi8Dmw8ykHUBgZcUr9hJGa78PEB/zI9CvLUvbuFjX/wu19+yOK4uW3zfZ9L40Vz69gt5y9mnMLi1OdwCXgN9uPT78PjXwZaSChIbFegwRaN0iVqhZFEjCBNPwxz+CRg+L9j2acfzyJKrYOVvRa2voRkR1t8FD34aFn0DW2ikpWkQbz//TI4+5AC++J1r+N1f7qC7txRqgzR5fN/nFzfcwo5du7nq4+9nyoQxWN9W2P88xDRVm/bB4QAe3f/JoNgECJWGPgIe8jHCKvYuRPU8YeXajXzw01/j1rsfyuyqlWDzRuC0hUdw+Qcu5pADZiKhQAT5LwPr7oCHrgS/21XyoX8X+suClq2wfEcTd28expPbm9m2z8pR86byrxd9TcyQyYTr0sSMXgAnfx0t7UZe+Et8pqkALLtOGH8SzH4raHCmwMwpE/japz7Egnkz+eL3rmXjlm0BPuEIYuR43HjH/XR0dvHVKz7IrKkTsb6fC5fnArsp78Uhk8RHjBhlYMtDa9skKky4SOgwa4ZPEaMyl+I2Z/8C5hueX72e919+Nbfe81DFlmoAVi2DGhv497dfwA+/8FEWzJsVe8GB22agazv68JXQsdlpUwz7CqgYgXUdjXzyoWmcfeN8+dBd0+T7S0dx/cpRlGe8lfqhkyE+FEIDSLdxBMx5KxSLSQJJQMpd8MQ3oWNT3BtrLYMa63nvW9/ID//Pxzho9nR8m+8YGSPc8eDjvP/yq3luxQvxxpLVBo0Tc4XpAMlRD85OlNRmdgckAA5Rq885zXh4fSF9xjOsXreRf//0V7nj/kcxYsg+aX3LqBFDuerj7+d/Pvguhg9pww+x9jiQF0FX/h7ZsFgxjpsc1SRBB5dsbuOiv86RLz8xQdZ3NIAqBbHSWGdk1qSxlT2KammZpNY0pkM1g7JlieoLf4mhwiRVCycdfSg/ueoTnHLsYentap23eEa4Z8mTfOBTX+b51euCbeX6YJtW/VJRbBCr1y4CtQlA6AOqquQt0HBn2rjqLC8/aIxhw6atfOizX+Nv9y0JR376Tt8q0yaP5zufvYyLzz+TYrEQb7AUS7gIdG2HZ36i+KXoB42HccjEZ3Y08/67ZnLvi20YLMbhiG+VHbv3ZDiUMJPeXRhKcYdUw4ptGVn9Byh3Ra5Y/J9vLXOmT+Y7n7uM889YlFAjQwxjhLsefpL/+NzXWf/illwNmM+K3ElfsS/br4i8FAFwNkasIeCrXsQIO/fs47//93vcvPiB3DDP930OmDGZ737uMs5YeKTTvSzqK+imB5Gtj1XYmOjj3t4Cn1kyiUe3NlOQrGIN9iK+8Y4H2NvRGTAg2lHEGCh3Kyuvh1JXeKhoFESEA2zzI7BnbWCG3GYRaK/xo0bw5cv/nbe+8fRoLm3y6vDPiHDr3Q/z8au+x47de6uGvTHpcWDhzDvjgaEDY1GNs4Ij4sQ1V2qlvKxbpo7e3hJXff+XXHfTHZWdVfB9y4Gzp/Htz/wHxx46L1D5uV5v6Aituw1KnYlzhBAH/AK3rxvKzWuH4UmeVlQ8z+OWux7kym/9nE3bdobNFLbv3M2Pr/0Vyx74YwQlhK6WA8J3bIbtz1YJgBRrleFD2vjCf17C2954enq3EbcnRvjdzYu56vu/pKe3VMPqTolZktpLJqbiwJTAAHAAd7MyqbD5UavyoeDARPzyT7fx7WtviNcPuHcGqnMS3/ifD3PEgbPDeyoDjrglvXtg85IYE48uR7LR6xt+t7qdjpJHwahTQ7r0lEp87We/Y/EDj3LovNkUCh6PPfUcS55azucPb2DOgVEjEig2GOa9sGclJFdcLgDBesqhg1v53EfeTU+pl1/96TbnBOMkneNby3euuYHpk8Zz8flnVIR66VEfbWoJqXUaA54PPAABCDuUTDaS8O3uuTl9SK7xDA889jSf/ebP2NfRFaZwE6zLLwcx/lc+eSlHHDgH392GNbc9Al3bYPeaBNGL+ROE+ls663l8azOmn9XJguCXfR55ejlLli4LCGkExeOx7YMp+xswFUv1wnZ0bUnlk/Iym9Zahg1p48rL3suevR1y49/uVWPS4boIdHR184Xv/Jx5MyezYP7sECOoHErxRhTxo0lCjmAjz1ciDCScZStJBOjYsihdnCZsCMOLYefuvVz57V+wZv1GvMwWrqowYvhQPv+R97DwiINyM2fZiEJEoGcnlPfFP6Qm7gps7SqyvbtQaTNjc5a+bETwPEOh4OGFe/xv7jD0+lHGUbONUSl14G6ekA/bBkIwesQwvvBf7+PwA+fk7EkYIIar173IF75zDbv37htYLJdw3TDASYE14wDBZKsgH5gXl2jmeJiYF0Z47JnnuevhJ/C8SoVjrc/ZJx/DOaccH+4JmN94x0cP7vC7Q9QvbKLGdhEEyirqq0nrxYpVtRUfku9q8QzOfjyVTdJ+jrhzf7PWMmPyeP7rfW+TpqbGcM9bN6esGGO4+6HHWL5qbYWP5B6y01f+IDzYo+ZSexgYHfHiBGLJ731L3NC2Ftqam/L2uFNjPL3zwcd56PGnMZ7XLyFjFSsF4kmSEsp9pB4VmopKQ8Gm50q6bdVszRVvk7EtvtQZK8kEAueDgBbbkqxoTm0ps2CEvfs6uXnxA3T19IYaU1KktL7P+DGjaB8+tGJAZbG3qpwa4NG5tYWBRO5l9UyTVHnOWssBM6Zw8flnhGnS6KcwtWmEFS+s4yNXfpOnlwcJlTw0KwWNKlDXghQb44HvtkSBUYO6mDBoHxrtmpWyndUSsomeKYjPwUN34sW4SnpZuSJIy7gK9Z9lPgTmpbe3xNU/+jU/u/4vYTZQUt1UVdpam7nsPW9h/Jj2YNezvNb2YeIlBGoGkg+sOQzUIE7WClnMG1AuMVTxPMP7/vkNnHDkwfg21TNBVTzj8chTy/ngZ76qK9duVOOZtK6pqFeRxuFoY3sOxhJAJUMaSpw6ZW+YvsysmOqHQFZhfGtJF47eVXmcWJAJEyk2CUNmVieZQ7uyb/nOtTfwlR9dR6lcdnCBCENX9TyPf7voPM497fgqoS9uEJrqbdovHFgZ+OHRMTDt9lQrWpD1hNuHD+VTl76dKRPGio0dpwS99TzDXQ89wQc//VVWrd0YTfbMn2CiCvVDYcjcnLYFsbEAb5ryokxv2Yuf2myKzGfN/AWJ9bfO3MyMoV3E4pp1HFsnwOBpVSmv4TPWWn74mxv57Dd/Rmd3T2ZP4iSXcP4ZJ3Dp2y+g4HlQLaRLCbsT8oeYc56u2k8CoAEWoJrZB7ZKxytIGqBjhx84h09d+g7aWpqdSRHJXcYIt97zEP/2qa+wYs2G2CfI1ikoeEUYfwJkUbbwg1WY3tqhHztsHW31YdpYybSqsg++Gk6dtJtLZq/DuFMsU9vDgY45Bga1p2x1Sv1LcHTc93/1Jy6/+gfs2deZSRMH7fCt5YQjDubTH3oXbS3NwUbYmfrcbxkXKodRDCgSHIAT6HSvYuK7M6Cp/CUC01SV805fyEfe/Wbq6+sivCNlXI0xcts9D3PJJ77I0udWVncMFRh/Ito6LdDZbgbQ4fGFM7by6cNXMKy+h7KrqDJtteEevKdP2M7VRy+jfVBvsMrOQRkD/0Oh2IRMeUMghDnsMMbQ01viqz/5Df999Q/YvXefM2Mo8ah833Lo3Jly9X9/QCaOaa8Av3IRDKnmHSW/D2SXmAGagCopnj6kLvWEKgXP8P63ncslbz4n3oJVXXUWEvDuh5/knR+9kjsfeAzJbIwUaD0fWifDzAszyiaNVxfw9d1zX+Snpy3ntIk7aSr6WBV8FfVV1LeiAjq5tZuPHbaG7534LNPaOsQmWza6zQ+SYqOPhzHHxkvCEhEJ2r5rzz7+52s/5jNf/yn7OsKRnxkzvrXMmTaJr1x+KXNnTOnn3IM0o6WKECQzNvYzFKwST6irdE3DEdKf1MVSrcqg+no+/v63sa+zU37825s0PAdGojeIgOcZHn92Be/86JV88gMX80+vP5m6YjEmVAT+6pyLRVf+QWX7UkecI1gwmL/uiXLKhO0c3r6Hhze36r0vtrFq7yB6ysLwhl4OGtHBcaN3Mq2tEyOB+YjlKMI7JYDEtb4VDvzX4F/rp9oSHGq5niu+8iN+f8td4fF2ldrR9y0zJweTSI44cDbW991WZ29PRRR9UlnCjRwGUGrMBYRMltSOhJUMdgG3nI7EnVRLW0szn/nwu/Gt8vPrb8ZaVZFECBDwjGHdi1v58Oe+wVPLV/PBt1/I2FEjwgOpNdg7t20quuAjwh3vg3KnZnchC6UTa6G1rqwnT9jOSeO3q2+NWIWCBFMJUtsJitNax/FTAZ35VphwMhKP2CCU9X3Lrfc8qP/z1R/z6FPLMEYkfXBVwvw50ybx9U99iGMPm08UFOXSKYfpeQdW46x4HegeQTUuD7c4e/9V/h4iZ30xvuIZaxk6uJXPX/YePBF+8rubwpx/NPKCmowROjq7+cZPf8eSpcv46Hv/mUVHHUKxUAgdSYtMvwDd+ijy+NfDdsREiP6XZErD+W0GSzQVIbWiPtNFCUEmVGHMcciC/0S9eqKNoY0xvLhlO9+59gb9/nV/YtuOXWEEk8EuQ6fwkLkz+Mrll3LkQXOCg6ZqoT9J4JWXaMPB4ge4S9wAdguP0Y8cMr2EGFQjIWhrlc9fdgktzYP49jU30BOeuunKf2Ty7n3kSS6+bI2++fUn8Z43nyMzJo8PZN9rQA77BNqxBVn+q0BlRTsxxh5o2oKF/UnnbiT1Ibg/hBh1+DzkuKuhdSISHhHT0dnFrXc/xFd/8lsefPxpUatx+JqloFrLiUcdylUffz8HzJjcL/Mrs4GVnyuBAREdoATUeGhUSMX+tgHJNL6aMnKvWWtpa23mikvfwYihg/nS965h1559CRbu6GTPGN25ew/f/Pn13Hr3w1x07ulccOYiJo4dhQwaAcdfLSoesvyXgO+sC0hV5E6qCRSOu/++RMhhuDmzKjriYOTEbyDtCxCBzu5e7n/0KX74mxu55a4H2buvE88zSd7A8SFUoeAZLnz9KXzqg+9kwpiR+H7/Ca9chudtbeA4ZxJ5a/v7wIhwz3wl3jW6IuuZKFxnqkA15ldEw1ZpqK/j0ndcyISx7Vx+9Q9YuXYjBc9UPBWtG3z+hXVc8eUfcO0Nt+p5Zy6Sc04+lplTJ1K/6Gvo4InKk99Cu3aGU8MkWCeQ4DxJlfGylsTYR26EShGZdhbeMZ/DDp7F1u07ueeRJ7nuT7ex+MHH2bl7LyZar+h0KDpix7fK0LYWPvAv5/NvF51Ha0tTivl56ePsb2k/IOt/ua55XzD3yxYAwGpwcFi6BakGZ53APDWWgDlu5wNV6xnDBWeeyKRxo7niKz9i8QOPoda6YU88jyTUEPrsqrV87ps/0x/95kY5dsF8Tjv+CA6f907GHncwjc98E9nyQDCTN3zWPf8BJ7UWDXxRwBSQEbMpzXoH29vP5tnle1h834/4670P88zzL9DZ1R0y3nN6BQ4WgW+VebOm8skPXMzrFh2N55mqqe5qoz6PRn3tBaswwPNCBrA/QL9qpToW1IcNcyVcY0T58Pmz+cmXPs7Xf/o7fnDdn9ixa0/atrp5/HAu38Yt27nuz7fz+1vuZNTI4XLAjKm6YMY5Mrd+DpN772OkrqKl0EG9UTxsMFEkVKlWhV7f0FGuY6c3UdbVHaHP7ZrPk7/39bFnvsiqNevYu68TRcXZjCLD/OAf37c0DWrggjMX8ZH3vIXpk8bHG0vlMbsaVV3NEN+T2qw4S+LIU30FloYhQMGjz+22w6GdN/UtF9HKVO/e7Vtl5NAhXPHvF3PMgnl86bvX8sBjT+GHx8ZXPK7hdraeh28t6zZuZs2GTXLznUbr6uppaxwjw+paGFHfwfDGEi2FMnUm6IuPoaNUYEd3gW09jbLNb2NX93bp7LxJ/XIpWg+BSZ3xVknjYKd0OOSAGXzwHf/E2ScfQ2NDfYzu9UWH7O95yjzJZlfhr0Qqrg9C55Ta9wdQn4o1T4lVpZpuytr7rDZQKqVdQoJ6xuOM44/g4DnT+fnvb+HHv7lRV63diBLs71fZ1SSnEM0UKJd62NYLWynwLIOzqYxUTBOEOV0RnC6e52m27vTHEDRCmTimnbe+4TQuPv/MIJ2rmr+vL5XV5PGsUtSqGdVUFQOOxwYCBGWysxUNqkn2qt2kOZ811Abtw4byH+/6J8468Wh+ev1f+O1Nf2Pdi1tQqAy7KoZZsEKsIoqW3PEV/D8lJRlBC508G/omE8e0c+7pJ/C2N57GrKkTMWJSaGU1lmUjpWoczLI5Qh0ralIHDBiAGNRoAmJChKKQOZpOoT8fIcuXLLxZLXSMkEOAWVMnymc//G7++ZxT+O1Ni/njbXfz/AvrCbaFM5XLplJv7gtrS789B+RQFLHhqG5oqNfZUydy9knHyLmnL2TG5Al4nkGtjU1BX1FQLaVScMJAL8ok5Y4jFR3gnMDaw0CsiooNjXyIkCRU7C2XJe+4uP7UQjW9lZvBt8EWLQfMmMLc6ZN555vO4o4HHuXmO+5nydLn2LRlO72lMtGuoWEI2IduzP6iMb/R8PyV8DzChvo6xo0eyZEHz+WMhUfKsQvm0T58aIA32eSM42z7XTr0padzBT9FwyBx1t3TQ+rgwTSlXplcQEgQH2QfSfY23KUw8D227NhFT2+JxoZ63Nx5Lp7dhzC49+RHD8GiC0EYP3ok/3LuGbzpzBN5Yf0mHl76LPc/9jRPPPM8azduZvfeffT2lvGdBaXx6h8HIoz5Hn7wPENDXR1DWptlysSxeui8WRx50FwOnjudsaNGUFcshqM9AV1c5vYV1uVQtmrJCkWp7PPi1h0VVHJO3+lQa8v73Qn0u7upa22z1vc3pu1o0AYjRlet2cDmrTuYMmGM+H1srKxVPucxPY8ISZ0anypaV1dk5tQJzJo2kbecfQq79uxjw+atrFm/iVXrXmTtxk1s3raTnbv2sK+zi57eEmW/DAS7eNTXFWlpbmLo4BZGjxjKpLGjmTJhLJPGtjN65HBpaR6EMSY8PMvG2Tu3zf3RvD8PrS9zEfnYO/fsZdXajZI5QVydyGCL39Pb6xVr3/+zpjvLG7dRbG5BYKUiNkpvRK0zCBs2b+WhJ59lysSxuSOhP1WfR4RqYVMlDBmM8ChIHdrWwtDBrcyfNS2iEOWyT2+pRLlcplT2Y0fNGEOxWKBYCP4KBc89zjX+i5ieVeO1JL9q0ckV6ChpjWKM8NTy1axe/yKeiWeqpu296opiYz2lnXtqeGNQahMVvzGKP5eC7gFpS58eqvT0lvj1jX/jdYuOpnlQQ8oUZSHNvqQ9e181AekrdLKq4eFQEfQfLMlubKgD6qurYqXClkP/WizlDPVT+vL0q2pEEcq+z59uv5c9+zozkU90h3YpPAlQ3txQQ0uCUuOMoGciLi5DWR1vppU0QjzjyR0PPCo3Lr4fV0X1Nar7Gj21mIf+0e/MZmthtBLuHhodshcjdfEM2z7ak1X3/dn9vvol/VyP/jXG8NSyVfzxtnsiKCZuhrNp2HpEngyE/l5qLQPYIAIKLXu3AbeHmVRnhVrw19nVw5e+ew3PVtn5IkuIakTNK65G6M+hrAYwkbmep0GqtaUamtcfyNNff/qrQ0To6OzSr//0t7p+05bKKEuJdN09VtkwkH2KIdr9poZS3v4CpnUWiOwF3gAMytAYEcPmbTtZ9+JWjl0wn7bW5j43Tq7FWe0LI+irrv6EaiBJ8/4EdX++K6VdRLCqfOeaG/jWL64Poh93QW6UIVLtROQzRlhW7iljd62t+X01CwBAYfgkQLYABwDzydHMIsLza9az4oX1HDxnOiOGDemTCNVCRZeotRC4LxUsfVzLK/3hEtXa1ZfmqNaOavcaYyiVy/zoNzfy2W/8lI7OrmTSj9trVYPq7ar2KlXtLa28m4GUgQlA0ygoFnyUTQhnAq3VOrJ89Vrue2SpDhncwqRxo6W+vi51YFM1Bldjtmaeq3xGqjyf/FoNk+hLe/TH5GpAl/RTb7a+YC9zEyef1m3cwv/57jVc9b1fsrejI5pgmIHiEWAf8DFBllq12B21j/68/vRb6qcvxJasePXefyNyBX34EdZabR7UyEnHLJALzlzEYfNmM3L4EOrrigM/5/wfrAw089KPz6DWWjq7e2TNhk3cdu8Srv3jX1n63CpChL96IlH1h1h9P0JP9/I7X1I/BlwaZi0CGAb8EDinL1oEWTGNodSpE8bQPnwo9Q5YEW1DlyBy8cNx4sNdUhU7edHGUdFvaaHSZGezBCoLYUD3rvh7UoWE2xar+7qEiaoiYkIU0XlvuLlE2qUPMQWrKU9WiBd0CQr7urp03cYtsnLtBjZv24GN5hdKboCggEH1UVW9EJGV2rGH3vWP/n0EoG76URhTDzAb4Rcgh5CZNpw3QtQJvXIPa87cnqJg9nKKebndiGCACNXJry6PJBI+kGyNoxkDUiPdsm1NRMh5X9I+IT75LPk1TsI5wIsaYD2q7xDDX21Z6VlxV838y/T2pZX6acdi6upR6x8BfB+YRxYl7Jc40t8NNbQx8YncUFEraqoBV4x5qy6E4OqH8PtAMc0qfQsSa+JecrVcRccCwTHAVuAD3cvuuq5+xrH0LH9pzIcBOoFu8XesxRsykYKRDaosEWGuIOPjbuWNNZcR+cefu46SUMN4zQpAhaetVe6Pf5T8nyp8NneTrLw6BxR/S7X6oqPwnNcnCf9gC5h1IB8WkV8Xh03kpdh9t7xkAQDwt7+AGTwF8diIyh0IQwVmKtSFfVB3bCUcllwTUN1DdoiT+jX9zR2r+XeR+ZYjXvmNcLSBw7s+S23KtaKmdPgRTC9OOv4gKv9myt6fFUv38sUD4FZ+eVkCAODvWE15h1IYNngX8FfgBYSJgoyI6k9oWIUomfN888gX4Z7R6tfobBRJtEQ8c4OM5uhDCLTCkYgkNqw4Y/GjlRGpnenS7xHnX0kJbTUBzxQHYNVgt1tlM/AtkMuk4D1p/RI9K17eyO+nDS+tNMw4ge6tXTSMHDRWRN8IXAAcSIAXSPrQ0crIvKbGpNb+OSSLT3pwq+nPVmckoGKqVaJSNOd1iQav1qX075WIZo6Dr/FWgmVgncDNqvwUq48g4u+PUV+dGvup1E0/nt6tu2loH9oKeghwAnAwMFmE4UA94LlwZmUUJ5oaDBVzDiPKSqUkxWYz5Wxn7omX/yZ8dRePuBTSmIvpe8NPwXV1lhimLZ8rBckUjgTED3vhK3SgbAB9BrgX5B5BVgF+17I7XglWvTIC4Ja6GYvoLXk01Pl1gg4GhinaBFIMR5Fm8gUR4hnmbTRZu5MZoSExQ7oq8QwlDc6GCHVFNGDD46IigQljPdXg4MHgVLyQK5GVEZILqSY6Z8FptFGVTSI6TXk6yaL9+Ny/6Aw+DU76EgXp1SDVvg1r92LEljt3UV73+CvNotfKa+W18lp5rbxWXiuvldfKa+W18v9V+b+XxX5otshobQAAACV0RVh0ZGF0ZTpjcmVhdGUAMjAyNi0xMS0xOVQxODoxNzoxNCswMDowMEqOkN4AAAAldEVYdGRhdGU6bW9kaWZ5ADIwMjYtMTEtMTlUMTg6MTc6MTQrMDA6MDA70yhiAAAAKHRFWHRkYXRlOnRpbWVzdGFtcAAyMDI2LTExLTE5VDE4OjE5OjE2KzAwOjAw5ZAoJwAAAABJRU5ErkJggg=="><div><h1 class="brand-name">F.R.A.N.K.</h1><p class="brand-subtitle">Fristenbasiertes Ressourcen- und Aushangmanagement<br>mit Nachverfolgung und Koordination</p></div></div><div class="header-actions">
+    <button type="button" class="btn ghost help-button" id="helpButton" aria-controls="helpPopout" aria-expanded="false">Hilfe</button>
+    </div>
+</header>
+<section id="startupError" role="alert" style="padding:16px" hidden><h2>Diese Poster-Tracker-Datei kann nicht geöffnet werden.</h2><p>Die gespeicherten Daten fehlen, sind beschädigt oder haben ein nicht unterstütztes Format. Es wurden keine Daten verändert und keine leeren Ersatzdaten angelegt.</p><p id="startupErrorText"></p><p>Bitte diese Datei schließen und eine intakte gespeicherte Poster-Tracker-Datei oder eine Sicherung im Browser öffnen.</p></section>
+<main id="appMain" aria-label="Schaukastenpläne">
+  <div class="demo-banner" id="demoBanner" hidden><span>Beispielplan · frei erfundene Inhalte</span><button class="btn ghost" id="clearDemoButton">Beispiel leeren</button></div>
+  <div class="board-tabs"><div class="tabs" id="areaTabs" role="tablist" aria-label="Gebäudeteile"></div><button class="icon-btn add-area" id="addAreaButton" title="Gebäudeteil hinzufügen" aria-label="Gebäudeteil hinzufügen">+</button></div>
+  <section id="areaPanel" role="tabpanel" aria-label="Gebäudeplan">
+    <div class="board-toolbar"><button class="overview-status" id="overviewStatus" title="Zur gemeinsamen Terminliste"></button><div class="board-actions"><div class="zoom-controls" role="group" aria-label="Planzoom"><button type="button" class="zoom-button" id="zoomOut" title="Plan verkleinern" aria-label="Plan verkleinern">−</button><button type="button" class="zoom-label" id="zoomLabel" title="Gesamten Plan einpassen" aria-label="Gesamten Plan einpassen">100%</button><button type="button" class="zoom-button" id="zoomIn" title="Plan vergrößern" aria-label="Plan vergrößern">+</button></div><button type="button" class="btn ghost" id="printPlanButton" title="Gesamten Gebäudeplan mit Pins auf eine A4-Seite drucken" aria-label="Gebäudeplan drucken" disabled><span>Gebäudeplan drucken</span></button><button class="btn" id="editModeButton" aria-pressed="false" title="Schaukästen setzen und verschieben"><span>Pins setzen</span></button></div></div>
+    <div class="plan-frame">
+    <div class="plan-viewport" id="planViewport">
+      <div class="plan-stage" id="planStage"><div class="plan-canvas" id="planCanvas" aria-label="Gebäudeplan"></div></div>
+
+    </div>
+      <form class="pin-editor" id="pinForm" aria-label="Schaukasten bearbeiten" novalidate hidden>
+        <div class="pin-editor-head"><strong>Schaukasten <span class="pin-badge" id="pinNumber"></span></strong><button type="button" class="delete-case" id="deletePinButton" hidden>Schaukasten entfernen</button></div>
+        <div class="pin-fields">
+          <div><label for="pinName">Schaukastenname</label><input id="pinName" type="text" maxlength="100" required></div>
+          <div><label for="pinTitle">Plakat</label><input id="pinTitle" type="text" maxlength="180" required placeholder="Plakattitel"></div>
+          <div class="date-fields">
+            <div><label for="pinExpiryDate">Nicht mehr aushängen ab</label><input id="pinExpiryDate" type="date" min="1900-01-01" max="2199-12-31"></div>
+            <div id="changedOnField"><label for="pinChangedOn">Wechsel durchgeführt am</label><input id="pinChangedOn" type="date" min="1900-01-01" max="2199-12-31"></div>
+          </div>
+        </div>
+        <div class="pin-actions"><button type="button" class="btn" id="changePosterButton">Plakat gewechselt</button><button type="submit" class="btn primary" id="updatePinButton">Eintrag aktualisieren</button><button type="button" class="btn" id="cancelPinButton">Abbrechen</button></div>
+        <p class="editor-hint" id="pinEditorHint" role="status"></p>
+      </form>
+    <div class="pan-controls" role="group" aria-label="Kartenausschnitt verschieben"><button type="button" id="panUp" class="pan-button pan-up" title="Ausschnitt nach oben" aria-label="Ausschnitt nach oben">↑</button><button type="button" id="panLeft" class="pan-button pan-left" title="Ausschnitt nach links" aria-label="Ausschnitt nach links">←</button><button type="button" id="panDown" class="pan-button pan-down" title="Ausschnitt nach unten" aria-label="Ausschnitt nach unten">↓</button><button type="button" id="panRight" class="pan-button pan-right" title="Ausschnitt nach rechts" aria-label="Ausschnitt nach rechts">→</button></div>
+    </div>
+    <div class="board-footer"><span id="boardHint">Pin anklicken: Inhalt auf- oder zuklappen.</span><div class="legend"><span><i class="dot"></i>Aktuell</span><span><i class="dot exchange"></i>Bald fällig</span><span><i class="dot overdue"></i>Überfällig</span></div></div>
+  </section>
+  <div class="list-options"><label class="check-label"><input id="showHistory" type="checkbox">Alte Aushänge anzeigen</label><span id="historyLocationNote" class="helper" hidden>Standortbezeichnungen in der Historie: aktueller Datenstand.</span></div>
+  <div class="bottom-panels">
+  <details class="schedule-panel" id="schedulePanel" open>
+    <summary><span class="schedule-heading">Termine · <span class="scope-switch"><button type="button" class="scope-arrow" id="schedulePrevArea" title="Vorheriger Bereich" aria-label="Vorheriger Bereich">‹</button><span class="scope-label" id="scheduleScope">alle Bereiche</span><button type="button" class="scope-arrow" id="scheduleNextArea" title="Nächster Bereich" aria-label="Nächster Bereich">›</button></span> <span class="schedule-count" id="scheduleCount">0</span></span><span class="today-label" id="todayLabel"></span></summary>
+    <div class="schedule-scroll"><ul class="schedule-list" id="scheduleList" aria-label="Chronologische Veranstaltungs- und Austauschtermine"></ul></div>
+  </details>
+  <section class="overview-panel" aria-labelledby="overviewTableTitle">
+    <div class="overview-head"><h2 id="overviewTableTitle"><span>Schaukästen ·</span><span class="scope-switch"><button type="button" class="scope-arrow" id="tablePrevArea" title="Vorheriger Bereich" aria-label="Vorheriger Bereich">‹</button><span class="scope-label" id="tableScope">alle Bereiche</span><button type="button" class="scope-arrow" id="tableNextArea" title="Nächster Bereich" aria-label="Nächster Bereich">›</button></span></h2><span class="schedule-count" id="overviewTableCount">0</span></div>
+    <div class="overview-scroll" id="caseOverview"></div>
+  </section>
+  </div>
+  <div class="rules-note" id="rulesNote"></div>
+</main>
+<footer class="app-footer" id="appFooter"><div class="save-state" id="saveState" role="status"></div><label class="check-label"><input type="checkbox" id="autoSave">Automatisch speichern</label><div class="footer-help" id="footerHelp"></div><p class="shared-note">Keine Live-Synchronisierung: Änderungen anderer Benutzer werden erst nach erneutem Öffnen der Datei übernommen.</p><button type="button" class="btn ghost" id="saveOptionsButton">Speicheroptionen</button>
+    <button type="button" class="btn ghost" id="exportHistoryButton">Historie exportieren</button><button type="button" class="btn primary" id="saveButton">Speichern</button>
+  </footer>
+</div>
+
+<dialog id="areaDialog" aria-labelledby="areaDialogTitle">
+<form id="areaForm">
+  <div class="dialog-heading"><div><div class="eyebrow">Gebäudeteil</div><h2 id="areaDialogTitle">Plan &amp; Name</h2><p>Jeder Bereich hat seinen eigenen Plan. Die Terminliste bleibt gemeinsam.</p></div><button type="button" class="icon-btn close-dialog" aria-label="Schließen">×</button></div>
+  <div class="dialog-body">
+    <div class="field"><label for="areaName">Name des Bereichs</label><input id="areaName" required type="text" maxlength="70" placeholder="Zum Beispiel: Foyer oder Nordflügel"></div>
+    <div class="field"><label for="areaImage">Gebäudeplan als Bild</label><div class="area-preview" id="areaPreview"><span>Noch kein Plan hinterlegt</span></div><input type="file" id="areaImage" accept="image/png,image/jpeg,image/webp,image/svg+xml"><p class="helper">PNG, JPG, WebP oder SVG. Das Bild wird in die HTML-Datei eingebettet. Vorhandene Pins behalten beim Bildwechsel ihre relative Position.</p><p class="upload-error" id="imageError" role="alert" hidden></p></div>
+  </div>
+  <div class="dialog-actions"><button type="button" class="btn danger" id="deleteAreaButton" hidden>Bereich löschen</button><div class="action-group"><button type="button" class="btn close-dialog">Abbrechen</button><button type="submit" class="btn primary" id="saveAreaButton">Übernehmen</button></div></div>
+</form>
+</dialog>
+<dialog id="saveDialog" aria-labelledby="saveDialogTitle">
+  <div class="dialog-heading"><div><div class="eyebrow">Direkt speichern</div><h2 id="saveDialogTitle">Deine Speicherdatei</h2><p>Ein fester Speicherort für Pläne, Schaukästen und Inhalte.</p></div><button type="button" class="icon-btn close-dialog" aria-label="Schließen">×</button></div>
+  <div class="dialog-body">
+    <div class="rule-block"><h3 id="saveTargetName">Noch keine Datei verbunden</h3><p id="saveTargetHelp"></p><button type="button" class="btn primary" id="chooseSaveFileButton">Speicherdatei wählen &amp; speichern</button></div>
+    <p class="upload-error" id="saveErrorText" role="alert" hidden></p>
+    <div class="field" style="margin-top:20px"><label class="field-label">Vorhandenen Stand weiterbearbeiten</label><p class="helper" style="margin-bottom:11px">Eine bereits gespeicherte Schaukasten-Datei öffnen. Der Plan wird geladen und diese Datei als Speicherziel verbunden.</p><button type="button" class="btn" id="openExistingFileButton">Bestehende Datei öffnen</button></div>
+    <div class="field"><label class="field-label">Daten aus einer bisherigen Version übernehmen</label><p class="helper" style="margin-bottom:11px">Übernimmt Pläne, Schaukästen, Aushänge, Historie und Einstellungen. Die Quelldatei bleibt unverändert; gespeichert wird mit dem Programm dieser Version.</p><button type="button" class="btn" id="importDataButton">Daten importieren</button><input type="file" id="importDataFile" accept=".html,.htm,text/html" hidden></div>
+    <div class="field"><label class="field-label">Zusätzliche Sicherung</label><p class="helper" style="margin-bottom:11px">Für eine separate Kopie zum Weitergeben oder Aufbewahren.</p><button type="button" class="btn ghost" id="backupButton">Kopie herunterladen</button></div>
+  </div>
+  <div class="dialog-actions"><span></span><button type="button" class="btn close-dialog">Schließen</button></div>
+</dialog>
+<aside class="help-popout" id="helpPopout" role="region" aria-labelledby="helpTitle" hidden>
+  <div class="help-titlebar" id="helpTitlebar" tabindex="0" aria-label="Hilfe verschieben"><h2 id="helpTitle">Hilfe</h2><button type="button" class="help-close" id="closeHelpButton" aria-label="Hilfe schließen">×</button></div>
+  <div class="help-content">
+    <p><strong>Bereiche bearbeiten</strong>Rechtsklick auf den Namen eines Reiters öffnet „Plan und Namen bearbeiten“. Mit Tastatur den Reiter fokussieren und Umschalt + F10 drücken. Über + legst du einen neuen Bereich an.</p><p><strong>Übersichtskarte</strong>Im Reiter Karte einen Stadtplan, Lageplan oder Gesamtplan als Bild hinterlegen. Im Setzmodus eine freie Stelle anklicken und einen vorhandenen Schaukasten auswählen. Seine Kartenposition ist unabhängig vom Gebäudeplan. Ein Pin-Menü bietet „Hier bearbeiten“ oder „Im Gebäudeplan öffnen“. Das Entfernen einer Kartenmarkierung entfernt nur die Markierung.</p><p><strong>Karte bewegen</strong>Den Plan mit Maus oder Finger ziehen. Mit fixierten Pins lässt sich auch über einem Pin ziehen; kurzes Antippen öffnet ihn. Im Setzmodus verschiebt ein Zug am Pin dessen Position, ein kurzer Tipp auf freie Planfläche setzt einen neuen Pin. Mausrad und zwei Finger zoomen am Zeiger beziehungsweise Gestenmittelpunkt. Strg + Mausrad bleibt Browser-Zoom. Das Steuerkreuz verschiebt den Ausschnitt.</p>
+    <p><strong>Schaukasten entfernen</strong>Entfernt nur den aktiven Platz. Dokumentierte Wechsel bleiben unter „Alte Aushänge anzeigen“ und im CSV erhalten, auch nach Entfernen des Bereichs. Ein Entfernen dokumentiert keinen zusätzlichen Plakatwechsel.</p>
+    <p><strong>Was ist ein Schaukasten?</strong>Ein Schaukasten ist ein einzelner Rahmen beziehungsweise Platz für genau ein Plakat. Bietet ein physischer Schaukasten mehrere Plätze, wird jeder als eigener Schaukasten mit eigener Nummer angelegt. Ein physischer Schaukasten mit drei Plakatrahmen wird hier als drei separate Schaukästen erfasst. Gleiche Standortnamen und Pin-Positionen sind dabei möglich.</p>
+    <p><strong>Eintrag aktualisieren</strong>Korrigiert die Angaben des aktuellen Aushangs und den Schaukastennamen. Dabei wird kein Plakatwechsel dokumentiert. Beim ersten Aushang heißt die Aktion „Eintrag speichern“.</p>
+    <p><strong>Plakat gewechselt</strong>Archiviert den zuvor gespeicherten Aushang mit seiner bisherigen Frist und dem tatsächlichen Wechseldatum. Die eingegebenen Plakatdaten werden zum neuen aktuellen Aushang; der Schaukasten bleibt bestehen.</p>
+    <p><strong>Wechsel durchgeführt am</strong>Ist bei einem bestehenden Aushang mit heute vorbelegt. Bei nachträglicher Erfassung lässt sich der tatsächliche Tag eintragen. Ein durchgeführter Wechsel kann nicht in der Zukunft liegen. Das Feld wird ausschließlich bei „Plakat gewechselt“ verwendet.</p>
+    <p><strong>Nicht mehr aushängen ab</strong>Der erste Tag, an dem das Plakat nicht mehr hängen darf. Ab diesem Tag ist ein weiterhin aktiver Aushang überfällig. Ohne Frist bleibt er aktiv und erzeugt keine datumsbezogene Erinnerung.</p>
+    <p><strong>Alte Aushänge anzeigen</strong>Blendet die bisherigen Plakate in den beiden Listen zusätzlich ein. Sie erzeugen keine offenen Aufgaben. Ein Klick führt zum zugehörigen Schaukasten.</p>
+    <p><strong>Historie exportieren</strong>Exportiert alle dokumentierten Plakatwechsel als CSV für Excel, auch wenn alte Aushänge gerade ausgeblendet sind. Die Namen der Schaukästen und Bereiche entsprechen dem aktuellen Datenstand, nicht zwingend ihrer Bezeichnung zum Zeitpunkt des Wechsels.</p>
+    <p><strong>Daten importieren</strong>Übernimmt den vollständigen gespeicherten Datenbestand einer bisherigen HTML-Datei in diese Programmversion. Die Quelle bleibt unverändert. Danach eine Speicherdatei wählen.</p>
+    <p><strong>Automatisch speichern</strong>Schreibt bestätigte Änderungen in die einmal gewählte Datei. Ohne diese Option muss manuell gespeichert werden. Unbestätigte Eingaben im Pin werden erst durch die gewählte Bearbeitungsaktion übernommen.</p>
+    <p><strong>Speicherstatus</strong>Grün: Datei gespeichert. Gelb: Änderungen noch nicht gespeichert oder noch keine Datei gewählt. Rot: Speichern fehlgeschlagen. Bei zwischenzeitlich veränderten Dateien wird das Überschreiben gestoppt.</p>
+    <p><strong>Gebäudeplan drucken</strong>Druckt den vollständigen ausgewählten Plan mit nummerierten Pins auf eine A4-Seite, unabhängig vom Zoom. Im Druckdialog ist auch eine PDF-Ausgabe möglich.</p>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" hidden></div>
+<div id="planPrintSheet" aria-hidden="true"></div>
+<noscript><p>Bitte JavaScript aktivieren, um Pläne und Pins zu bedienen.</p></noscript>
+<!-- Dauerhafter lokaler Lesevertrag: Kennung und Feldnamen unabhängig von Programm-
+und Datenschema-Version beibehalten. Nur bestätigte aktive Plätze; ISO-Kalendertage.
+Der abgeleitete JSON-Block ist ausschließlich zum Lesen, nie eine Importquelle. -->
+<script id="poster-tracker-reader" type="application/json">{"datasetId":"","updatedAt":0,"cases":[]}</script>
+<script id="app-state" type="application/json">{"schema":2,"id":"","revision":0,"updatedAt":0,"nextNumber":1,"demo":false,"settings":{"leadDays":3,"autoSave":false},"areas":[{"id":"first-area","name":"Gebäudeteil 1","image":"","imageWidth":1600,"imageHeight":1000,"pins":[]}],"activeAreaId":"first-area"}</script>
+<div id="contextMenu" class="context-menu" role="menu" aria-label="Aktionen" hidden></div><dialog id="placementDialog" aria-labelledby="placementTitle"><div class="dialog-heading"><h2 id="placementTitle">Vorhandenen Schaukasten platzieren</h2></div><div class="dialog-body"><label for="existingPin">Schaukasten auswählen</label><select id="existingPin"></select><p class="helper">Es wird derselbe Schaukasten zusätzlich auf der Übersichtskarte markiert.</p></div><div class="dialog-actions"><button id="cancelPlacementButton" type="button" class="btn">Abbrechen</button><button id="placeExistingButton" type="button" class="btn primary">Platzieren</button></div></dialog><script>
+(function(){
+"use strict";
+const SOURCE_HTML="<!doctype html>\n"+document.documentElement.outerHTML;
+const $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function uid(){return globalThis.crypto&&crypto.randomUUID?crypto.randomUUID():"id-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)}
+function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function dateObject(s){const d=new Date(2000,0,1,12);if(typeof s==="string"){const a=s.split("-").map(Number);d.setFullYear(a[0],a[1]-1,a[2])}return d}
+function validDate(s){if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))return false;const d=dateObject(s);return d.getFullYear()===Number(s.slice(0,4))&&d.getMonth()+1===Number(s.slice(5,7))&&d.getDate()===Number(s.slice(8,10))}
+function localISO(d){return String(d.getFullYear()).padStart(4,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function addDays(s,n){if(!validDate(s))return "";const d=dateObject(s);d.setDate(d.getDate()+n);return localISO(d)}
+function calendarDay(s){const y=Number(s.slice(0,4)),m=Number(s.slice(5,7)),d=Number(s.slice(8,10)),p=y-1;return 365*p+Math.floor(p/4)-Math.floor(p/100)+Math.floor(p/400)+[0,31,59,90,120,151,181,212,243,273,304,334][m-1]+d+(m>2&&y%4===0&&(y%100!==0||y%400===0)?1:0)}
+function dayDiff(a,b){return calendarDay(a)-calendarDay(b)}
+function formatDate(s,options){return validDate(s)?new Intl.DateTimeFormat("de-DE",Object.assign({day:"2-digit",month:"2-digit",year:"numeric"},options||{})).format(dateObject(s)):"—"}
+function shortDate(s){return formatDate(s,{day:"2-digit",month:"2-digit",year:undefined})}
+function clamp(n,min,max){return Math.min(max,Math.max(min,n))}
+function checkText(value,label,empty){if(typeof value!=="string"||value.length>10000||!empty&&!value.trim())throw new Error(label+" fehlt oder ist ungültig.");return value}
+function checkOptionalDate(value,label){if(typeof value!=="string"||value&&!validDate(value))throw new Error(label+" ist kein gültiges Kalenderdatum.");return value}
+function caseLabel(p){return "Schaukasten "+String(p.number||"?").padStart(2,"0")+(p.id?" (ID "+p.id+")":"")}
+function activeTitles(p){return (Array.isArray(p.current)?p.current:p.current?[p.current]:typeof p.title==="string"?[{title:p.title}]:[]).map(function(a){return a&&typeof a.title==="string"?a.title:""}).filter(Boolean)}
+function caseConflict(p,explanation,posters){return new Error("Datenkonflikt: Für "+caseLabel(p)+" "+explanation+(posters&&posters.length?": "+posters.map(function(t){return "„"+t+"“"}).join(" und "):"")+". Der Import wurde nicht durchgeführt.")}
+function legacyPosterId(id,title,date){return "legacy:"+JSON.stringify([id,title,date])}
+function validateState(input){
+ if(!input||![1,2].includes(input.schema))throw new Error("Unbekanntes Datenformat.");
+ const s=JSON.parse(JSON.stringify(input)),legacy=s.schema===1,oldSettings=legacy?Object.assign({},s.settings):null;
+ if(!s.settings||!Array.isArray(s.areas)||!s.areas.length)throw new Error("Bereiche oder Einstellungen fehlen.");
+ if(legacy){
+  if(!Number.isInteger(s.settings.eventOffset)||Math.abs(s.settings.eventOffset)>365||!Number.isInteger(s.settings.exchangeOffset)||Math.abs(s.settings.exchangeOffset)>365)throw new Error("Die bisherigen Fristen sind ungültig.");
+  s.legacySettings=oldSettings;s.settings={leadDays:Math.max(0,-oldSettings.eventOffset),autoSave:false};
+ }else if(!Number.isInteger(s.settings.leadDays)||s.settings.leadDays<0||s.settings.leadDays>365||typeof s.settings.autoSave!=="boolean")throw new Error("Ungültige Einstellungen.");
+ const ids=new Set(),pinIds=new Map();let largest=0;
+ s.areas.forEach(function(a){
+  if(!a||typeof a.id!=="string"||!a.id||ids.has(a.id)||!Array.isArray(a.pins))throw new Error("Ungültiger Gebäudebereich.");
+  ids.add(a.id);if(a.removed!==undefined&&typeof a.removed!=="boolean")throw new Error("Ungültiger Bereichsstatus.");a.removed=!!a.removed;checkText(a.name,"Bereichsname",false);
+  if(typeof a.image!=="string"||a.image&&!/^data:image\/(jpeg|png|webp|svg\+xml)[;,]/i.test(a.image))throw new Error("Ungültiges Planbild.");
+  if(legacy){a.imageWidth=Number(a.imageWidth)||1600;a.imageHeight=Number(a.imageHeight)||1000}
+  if(!Number.isFinite(a.imageWidth)||!Number.isFinite(a.imageHeight)||a.imageWidth<=0||a.imageHeight<=0)throw new Error("Ungültige Planabmessungen.");
+  a.pins.forEach(function(p){
+   if(!p||typeof p.id!=="string"||!p.id||!Number.isInteger(p.number)||p.number<1||!Number.isFinite(p.x)||!Number.isFinite(p.y)||p.x<0||p.x>1||p.y<0||p.y>1)throw new Error("Ungültiger Schaukasten.");
+   if(pinIds.has(p.id))throw caseConflict(p,"sind mehrere Datensätze mit derselben ID vorhanden",activeTitles(pinIds.get(p.id)).concat(activeTitles(p)));
+   pinIds.set(p.id,p);if(p.removed!==undefined&&typeof p.removed!=="boolean")throw new Error("Ungültiger Schaukastenstatus.");p.removed=!!p.removed;checkText(p.name,"Schaukastenname",false);largest=Math.max(largest,p.number);
+   if(Array.isArray(p.current)&&p.current.length>1)throw caseConflict(p,"sind mehrere gleichzeitig aktive Plakate eingetragen",activeTitles(p));
+   if(legacy){
+    const title=typeof p.title==="string"?p.title:"",event=p.eventDate||"",exchange=p.exchangeDate||"";
+    checkText(title,"Plakattitel",true);checkOptionalDate(event,"Bisheriger Veranstaltungstermin");checkOptionalDate(exchange,"Bisheriges Austauschdatum");
+    const deadline=exchange||(event?addDays(event,oldSettings.exchangeOffset):"");
+    if(p.history!==undefined&&!Array.isArray(p.history))throw new Error("Die bisherige Aushanghistorie hat ein unbekanntes Format. Die Quelle bleibt unverändert.");
+    p.current=title.trim()?{title:title,expiresOn:deadline}:null;p.history=p.history||[];
+    if(event||exchange)p.legacyDates={eventDate:event,exchangeDate:exchange,exchangeOffset:oldSettings.exchangeOffset};
+    delete p.title;delete p.eventDate;delete p.exchangeDate;
+   }
+   if(p.current!==null){
+    if(!p.current||typeof p.current!=="object")throw new Error("Der aktuelle Aushang fehlt.");
+    checkText(p.current.title,"Plakattitel",false);checkOptionalDate(p.current.expiresOn,"Ablaufdatum");
+    if(p.current.id!==undefined)checkText(p.current.id,"Aushangkennung",false);else p.current.id=legacyPosterId(p.id,p.current.title,p.current.expiresOn);
+   }
+   if(!Array.isArray(p.history))throw new Error("Die Aushanghistorie fehlt.");
+   p.history.forEach(function(h){if(!h||typeof h!=="object")throw new Error("Ungültiger alter Aushang.");checkText(h.title,"Historischer Plakattitel",false);checkOptionalDate(h.expiresOn,"Historisches Ablaufdatum");if(!validDate(h.changedOn))throw new Error("Ungültiges tatsächliches Wechseldatum.")});
+  });
+ });
+ if(s.overview!==undefined){
+  const o=s.overview;if(!o||typeof o!=="object"||Array.isArray(o))throw new Error("Die Übersichtskarte ist ungültig.");
+  checkText(o.name,"Kartenname",false);
+  if(typeof o.image!=="string"||o.image&&!/^data:image\/(jpeg|png|webp|svg\+xml)[;,]/i.test(o.image)||!Number.isFinite(o.imageWidth)||o.imageWidth<=0||!Number.isFinite(o.imageHeight)||o.imageHeight<=0||!Array.isArray(o.placements))throw new Error("Die Übersichtskarte ist unvollständig.");
+  const placed=new Set();o.placements.forEach(function(r){if(!r||typeof r.pinId!=="string"||!pinIds.has(r.pinId)||placed.has(r.pinId)||!Number.isFinite(r.x)||!Number.isFinite(r.y)||r.x<0||r.x>1||r.y<0||r.y>1)throw new Error("Datenkonflikt: Eine Kartenmarkierung fehlt, ist doppelt oder verweist auf einen unbekannten Schaukasten. Der Import wurde nicht durchgeführt.");placed.add(r.pinId)});
+ }
+ if(typeof s.id!=="string"||!Number.isInteger(s.revision)||s.revision<0||!Number.isFinite(s.updatedAt)||s.updatedAt<0)throw new Error("Ungültige Dateikennung.");
+ s.nextNumber=Math.max(largest+1,Number.isInteger(s.nextNumber)?s.nextNumber:1);
+ const liveAreas=s.areas.filter(function(a){return !a.removed});if(!liveAreas.length)throw new Error("Mindestens ein aktiver Gebäudebereich ist erforderlich.");if(!liveAreas.some(function(a){return a.id===s.activeAreaId}))s.activeAreaId=liveAreas[0].id;
+ if(legacy){
+  s.schema=2;s.revision++;s.updatedAt=Math.max(Date.now(),s.updatedAt+1);
+  s.migrationNotice="Altdaten übernommen: Bisherige Austauschdaten gelten unverändert als „Nicht mehr aushängen ab“. Ab diesem Tag ist ein aktiver Aushang überfällig. Berechenbare alte Fristen wurden aus den bisherigen Einstellungen rekonstruiert. Ursprüngliche Datumsangaben und Einstellungen bleiben intern erhalten; ein Veranstaltungstermin wurde nie allein als Ablaufdatum verwendet.";
+ }
+ return s;
+}
+function correctPoster(pin,name,title,expiresOn){checkText(name,"Schaukastenname",false);checkText(title,"Plakattitel",false);checkOptionalDate(expiresOn,"Ablaufdatum");const id=pin.current?(pin.current.id||legacyPosterId(pin.id,pin.current.title,pin.current.expiresOn)):uid();pin.name=name;pin.current={id:id,title:title,expiresOn:expiresOn}}
+function replacePoster(pin,title,expiresOn,changedOn){
+ checkText(title,"Plakattitel",false);checkOptionalDate(expiresOn,"Ablaufdatum");if(!validDate(changedOn))throw new Error("Bitte ein gültiges tatsächliches Wechseldatum eintragen.");
+ if(changedOn>todayISO())throw new Error("Ein tatsächlich durchgeführter Plakatwechsel kann nicht in der Zukunft liegen.");
+ if(!pin.current)throw new Error("Es gibt noch keinen bisherigen Aushang.");
+ const previous={id:pin.current.id||legacyPosterId(pin.id,pin.current.title,pin.current.expiresOn),title:pin.current.title,expiresOn:pin.current.expiresOn,changedOn:changedOn};
+ pin.history.push(previous);pin.current={id:uid(),title:title,expiresOn:expiresOn};
+}
+let embeddedState,data;
+try{
+ const stateNode=$("app-state");if(!stateNode)throw new Error("Der eingebettete Datenbestand fehlt.");
+ embeddedState=JSON.parse(stateNode.textContent);data=validateState(embeddedState);
+}catch(e){
+ $("startupError").hidden=false;
+ $("startupErrorText").textContent=e.name==="SyntaxError"?"Der eingebettete Datenbestand enthält beschädigte JSON-Daten.":e.message||"Die gespeicherten Daten konnten nicht gelesen werden.";
+ $("appMain").hidden=true;$("appFooter").hidden=true;
+ ["saveButton","saveOptionsButton","helpButton"].forEach(function(id){$(id).disabled=true});
+ return;
+}
+let fileRevision=embeddedState.revision;
+let storageOK=true,cacheRecovered=false,autoSaveTimer=null,protectedImportSource=null,importingData=false,importError="";
+const directSaveSupported=typeof window.showSaveFilePicker==="function"&&window.isSecureContext;
+let saveHandle=null,knownFile=null,savingFile=false,saveError="",loadingTarget=!!directSaveSupported;
+const pathKey="poster-tracker:path:"+location.href.split("#")[0];
+try{
+ if(!data.id){data.id=localStorage.getItem(pathKey)||uid();localStorage.setItem(pathKey,data.id)}
+ const cached=localStorage.getItem("poster-tracker:data:"+data.id);
+ if(cached){const c=validateState(JSON.parse(cached));if(c.id===data.id&&c.updatedAt>data.updatedAt){data=c;cacheRecovered=true}}
+}catch(e){storageOK=false;if(!data.id)data.id=uid()}
+const planViews=new Map(),ZOOM_STEPS=[.5,.75,1,1.25,1.5,2,3,4,6];
+let overviewScope=null,showHistory=false,overviewActive=false,contextTarget=null,placementPosition=null;
+const OVERVIEW_ID="__frank_overview__";
+let TODAY=todayISO(),editing=false,selectedPinId=null,pinContext=null,areaContext=null,areaDraft=null,imageBusy=false,uploadSequence=0,drag=null,lastDragEnd=0,toastTimer=null;
+let printContext=null,printScreenView=null,printing=false,preparingPrint=false;
+function activeAreas(){return data.areas.filter(function(a){return !a.removed})}
+function activeArea(){return overviewActive?overviewArea():activeAreas().find(function(a){return a.id===data.activeAreaId})||activeAreas()[0]}
+function overviewData(create){if(!data.overview&&create)data.overview={name:"Karte",image:"",imageWidth:1600,imageHeight:1000,placements:[]};return data.overview||{name:"Karte",image:"",imageWidth:1600,imageHeight:1000,placements:[]}}
+function overviewArea(){
+ const o=overviewData(),items=new Map(allPins().map(function(item){return [item.pin.id,item]}));
+ return {id:OVERVIEW_ID,name:o.name,image:o.image,imageWidth:o.imageWidth,imageHeight:o.imageHeight,pins:o.placements.filter(function(r){return items.has(r.pinId)}).map(function(r){
+  const pin=Object.assign({},items.get(r.pinId).pin);Object.defineProperties(pin,{x:{enumerable:true,configurable:true,get:function(){return r.x},set:function(v){r.x=v}},y:{enumerable:true,configurable:true,get:function(){return r.y},set:function(v){r.y=v}}});return pin;
+ })};
+}
+function viewPin(id){return activeArea().pins.find(function(p){return p.id===id})}
+function editorInView(){return !!pinContext&&(overviewActive?!!viewPin(pinContext.pinId):pinContext.areaId===activeArea().id)}
+function storedPins(){return data.areas.flatMap(function(a){return a.pins.map(function(p){return {area:a,pin:p}})})}
+function isActivePin(item){return !item.area.removed&&!item.pin.removed}
+function allPins(){return storedPins().filter(isActivePin)}
+function currentPin(){if(pinContext&&pinContext.isNew)return pinContext.original;const a=pinContext&&data.areas.find(function(a){return a.id===pinContext.areaId});return a?a.pins.find(function(p){return p.id===pinContext.pinId}):null}
+function posterOf(p){return p.current}
+function exchangeDate(p){return p.current?p.current.expiresOn:""}
+function remindersFor(p){if(p.removed)return [];const date=exchangeDate(p);return date&&date<=addDays(TODAY,data.settings.leadDays)?[{type:"exchange",date:date,overdue:date<=TODAY}]:[]}
+function pinStatus(p){const r=remindersFor(p);return r.some(function(x){return x.overdue})?"overdue":r.length?"due":"ok"}
+function statusText(p){const date=exchangeDate(p);return !p.current?"Leer":!date?"Ohne Frist":date<=TODAY?(date===TODAY?"Ab heute überfällig":dayDiff(TODAY,date)+" Tage überfällig"):pinStatus(p)==="due"?"Wechsel steht an":"Aktuell"}
+function scheduleEntries(){
+ return storedPins().flatMap(function(item){
+  const entries=[],p=item.pin;
+  if(isActivePin(item)&&p.current&&p.current.expiresOn)entries.push({date:p.current.expiresOn,pin:p,area:item.area,poster:p.current,historical:false});
+  if(showHistory)p.history.forEach(function(h){entries.push({date:h.changedOn,pin:p,area:item.area,poster:h,historical:true})});return entries;
+ }).sort(function(a,b){return a.date.localeCompare(b.date)||Number(a.historical)-Number(b.historical)||a.pin.number-b.pin.number});
+}
+function persist(markChanged){
+ if(markChanged){data.revision++;data.updatedAt=Math.max(Date.now(),data.updatedAt+1)}
+ try{localStorage.setItem("poster-tracker:data:"+data.id,JSON.stringify(data));localStorage.setItem(pathKey,data.id);storageOK=true}catch(e){storageOK=false}
+ updateReaderData();renderSaveState();if(markChanged)scheduleAutoSave();
+}
+function change(message){persist(true);render();if(message)toast(message)}
+function toast(message){clearTimeout(toastTimer);$("toast").textContent=message;$("toast").hidden=false;toastTimer=setTimeout(function(){$("toast").hidden=true},3500)}
+function visiblePins(){return allPins().filter(function(item){return !overviewScope||item.area.id===overviewScope})}
+function renderAreaNavigation(){
+ if(activeAreas().length<2||overviewScope&&!activeAreas().some(function(a){return a.id===overviewScope}))overviewScope=null;
+ const area=overviewScope&&activeAreas().find(function(a){return a.id===overviewScope}),label=area?area.name:"alle Bereiche";
+ ["scheduleScope","tableScope"].forEach(function(id){$(id).textContent=label;$(id).title=label});
+ ["schedulePrevArea","scheduleNextArea","tablePrevArea","tableNextArea"].forEach(function(id){$(id).disabled=activeAreas().length<2});
+}
+function navigateOverview(direction){
+ if(activeAreas().length<2||!closePinEditor(false))return;
+ const scopes=[null].concat(activeAreas().map(function(a){return a.id})),index=Math.max(0,scopes.indexOf(overviewScope)),next=scopes[(index+direction+scopes.length)%scopes.length];
+ overviewScope=next;
+ if(next){switchArea(next);return}
+ renderAreaNavigation();renderOverviewTable();renderSchedule();
+}
+function planView(){
+ const id=activeArea().id;if(!planViews.has(id))planViews.set(id,{zoom:1,x:0,y:0});return planViews.get(id);
+}
+function rememberPlanScroll(){if(printing||window.matchMedia("print").matches)return;const view=planView();view.x=$("planViewport").scrollLeft;view.y=$("planViewport").scrollTop}
+function updateZoomControls(){
+ const zoom=planView().zoom;$("zoomLabel").textContent=Math.round(zoom*100)+"%";$("zoomLabel").title="Gesamten Plan einpassen (100%)";
+ $("zoomOut").disabled=zoom<=ZOOM_STEPS[0];$("zoomIn").disabled=false;
+}
+function zoomStep(direction){const current=planView().zoom,steps=direction>0?ZOOM_STEPS:ZOOM_STEPS.slice().reverse(),next=steps.find(function(z){return direction>0?z>current+.001:z<current-.001});zoomTo(next!==undefined?next:direction>0?current*1.25:Math.max(ZOOM_STEPS[0],current/1.25),false)}
+function revealPin(){
+ const p=currentPin()&&viewPin(currentPin().id);if(!p)return;
+ const viewport=$("planViewport"),r=viewport.getBoundingClientRect(),canvas=$("planCanvas").getBoundingClientRect(),x=canvas.left-r.left+p.x*canvas.width,y=canvas.top-r.top+p.y*canvas.height;
+ if(x<28||x>viewport.clientWidth-28)viewport.scrollLeft+=x-viewport.clientWidth/2;
+ if(y<32||y>viewport.clientHeight-24)viewport.scrollTop+=y-viewport.clientHeight/2;
+ rememberPlanScroll();positionPinEditor();
+}
+function overviewEntries(){
+ return storedPins().filter(function(item){return !overviewScope||item.area.id===overviewScope}).flatMap(function(item){
+  const result=[];if(isActivePin(item))result.push({pin:item.pin,area:item.area,poster:item.pin.current,historical:false});
+  if(showHistory)item.pin.history.forEach(function(h){result.push({pin:item.pin,area:item.area,poster:h,historical:true})});return result;
+ });
+}
+function renderOverviewTable(){
+ $("historyLocationNote").hidden=!showHistory;
+ const items=overviewEntries();$("overviewTableCount").textContent=visiblePins().length;
+ if(!items.length){$("caseOverview").innerHTML='<div class="schedule-empty">Noch keine Schaukästen in diesem Bereich.</div>';return}
+ $("caseOverview").innerHTML='<table class="overview-table"><thead><tr><th>Schaukasten / Standort</th><th>Plakat</th><th>Frist / Status</th></tr></thead><tbody>'+items.map(function(item,i){
+  const p=item.pin,poster=item.poster,date=poster?poster.expiresOn:"",removed=!isActivePin(item),status=item.historical?"Historie · gewechselt "+formatDate(poster.changedOn)+(removed?" · Platz entfernt":""):statusText(p);
+  return '<tr class="'+(item.historical?"historical":pinStatus(p))+(removed?" removed":"")+'"><td><button class="overview-open" '+(removed?'disabled ':"")+'data-open-overview="'+i+'"><span class="overview-name">#'+p.number+' · '+esc(p.name)+'</span><span class="overview-area">'+esc(item.area.name)+'</span></button></td><td class="overview-poster">'+esc(poster?poster.title:"—")+'</td><td class="overview-date '+(!item.historical?pinStatus(p):"")+'">'+(date?formatDate(date):"—")+'<small>'+esc(status)+'</small></td></tr>';
+ }).join("")+'</tbody></table>';
+ $("caseOverview").querySelectorAll("[data-open-overview]").forEach(function(button){button.addEventListener("click",function(){const item=items[Number(button.dataset.openOverview)];navigateToPin(item.area.id,item.pin.id)})});
+}
+function renderOverview(){renderOverviewTable();const items=allPins(),due=items.filter(function(item){return pinStatus(item.pin)==="overdue"}).length;$("overviewStatus").textContent=items.length+" "+(items.length===1?"Schaukasten":"Schaukästen")+(due?" · "+due+" überfällig":" · keine überfälligen Aushänge")}
+function render(){
+ renderAreaNavigation();
+ const area=activeArea();
+ $("todayLabel").textContent=formatDate(TODAY,{weekday:"short",day:"numeric",month:"short",year:undefined});
+ $("demoBanner").hidden=!data.demo;
+ const tabs=[overviewArea()].concat(activeAreas());
+ $("areaTabs").innerHTML=tabs.map(function(a){return '<button class="tab" role="tab" id="tab-'+esc(a.id)+'" aria-controls="areaPanel" aria-selected="'+(a.id===area.id)+'" tabindex="'+(a.id===area.id?"0":"-1")+'" data-area="'+esc(a.id)+'">'+esc(a.name)+(a.id===OVERVIEW_ID?'':'<span class="tab-count">'+a.pins.filter(function(p){return !p.removed}).length+'</span>')+'</button>'}).join("");
+ $("areaPanel").setAttribute("aria-labelledby","tab-"+area.id);
+ $("areaTabs").querySelectorAll("[data-area]").forEach(function(button){
+  button.addEventListener("click",function(){switchArea(button.dataset.area)});
+  button.addEventListener("contextmenu",function(e){e.preventDefault();showAreaMenu(button.dataset.area,button)});
+  button.addEventListener("keydown",function(e){
+   if(e.key==="ContextMenu"||e.key==="F10"&&e.shiftKey){e.preventDefault();showAreaMenu(button.dataset.area,button);return}
+   let n=tabs.findIndex(function(a){return a.id===button.dataset.area});
+   if(e.key==="ArrowRight")n=(n+1)%tabs.length;else if(e.key==="ArrowLeft")n=(n-1+tabs.length)%tabs.length;else if(e.key==="Home")n=0;else if(e.key==="End")n=tabs.length-1;else return;
+   e.preventDefault();if(switchArea(tabs[n].id))$("tab-"+tabs[n].id).focus();
+  });
+ });
+ $("editModeButton").className="btn"+(editing?" edit-mode":"");
+ $("editModeButton").setAttribute("aria-pressed",String(editing));$("editModeButton").setAttribute("aria-label",editing?"Pins fixieren":"Pins setzen");
+ $("editModeButton").textContent=editing?"Pins fixieren":"Pins setzen";
+ $("editModeButton").title=editing?"Setzen und Verschieben wieder sperren":"Schaukästen setzen und verschieben";
+ $("boardHint").className=editing?"edit-hint":"";
+ $("boardHint").textContent=editing?(overviewActive?"Freie Stelle: vorhandenen Schaukasten platzieren. Markierung ziehen: verschieben.":"Freie Stelle: Pin setzen. Pin ziehen: verschieben."):(overviewActive?"Pin anklicken: hier bearbeiten oder im Gebäudeplan öffnen.":"Pin anklicken: Inhalt auf- oder zuklappen.");
+ renderOverview();renderPlan();renderSchedule();renderSaveState();
+ $("rulesNote").textContent=data.migrationNotice||"Bereiche bearbeiten: Rechtsklick auf den Reiter oder Umschalt + F10.";
+}
+function switchArea(id){if(!closePinEditor(false))return false;cancelMapGesture();rememberPlanScroll();overviewActive=id===OVERVIEW_ID;if(!overviewActive)data.activeAreaId=id;if(overviewScope)overviewScope=overviewActive?null:id;selectedPinId=null;closeContextMenu();persist(false);render();return true}
+function fitPlan(){
+ if(printing||window.matchMedia("print").matches)return;
+ const viewport=$("planViewport"),canvas=$("planCanvas"),stage=$("planStage"),a=activeArea(),style=getComputedStyle(viewport),w=Math.max(1,viewport.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight)),h=Math.max(1,viewport.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom)),ratio=a.image?a.imageWidth/a.imageHeight:1.6,view=planView();
+ const cw=Math.max(1,Math.min(w,h*ratio)*view.zoom),ch=cw/ratio,sw=Math.max(w,cw),sh=Math.max(h,ch);
+ stage.style.width=sw+"px";stage.style.height=sh+"px";
+ canvas.style.width=cw+"px";canvas.style.height=ch+"px";canvas.style.left=(sw-cw)/2+"px";canvas.style.top=(sh-ch)/2+"px";
+ viewport.scrollLeft=view.x;viewport.scrollTop=view.y;view.x=viewport.scrollLeft;view.y=viewport.scrollTop;
+ updateZoomControls();updatePanControls();positionPinEditor();
+}
+function renderPlan(){
+ const a=activeArea(),canvas=$("planCanvas");canvas.className="plan-canvas"+(editing?" editing":"");
+ renderPrintButton();
+ canvas.innerHTML=a.image?'<img class="plan-image" draggable="false" alt="Gebäudeplan: '+esc(a.name)+'" src="'+esc(a.image)+'">':'<div class="plan-empty"><div class="empty-inner"><h2>Ein Plan für deine Schaukästen</h2><p>Gebäudeplan auswählen und mit „Pins setzen“ die Schaukästen platzieren.</p><div class="empty-buttons"><button class="btn primary" id="uploadFirstPlan">'+""+'Plan auswählen</button>'+(!allPins().length&&!data.demo?'<button class="btn" id="tryDemo">Beispiel ansehen</button>':"")+'</div></div></div>';
+ if(overviewActive&&!a.image){canvas.innerHTML='<div class="plan-empty"><div class="empty-inner"><h2>Die Übersichtskarte</h2><p>Stadtplan, Lageplan oder Gesamtgebäudeplan als Bild hinterlegen. Danach vorhandene Schaukästen auf der Karte platzieren.</p><button class="btn primary" id="uploadFirstPlan">Karte auswählen</button></div></div>'}
+ if($("uploadFirstPlan"))$("uploadFirstPlan").addEventListener("click",function(e){e.stopPropagation();openArea(a.id)});
+ if($("tryDemo"))$("tryDemo").addEventListener("click",function(e){e.stopPropagation();loadDemo()});
+ const displayed=a.pins.filter(function(p){return !p.removed});if(pinContext&&pinContext.isNew&&pinContext.areaId===a.id)displayed.push(pinContext.original);
+ displayed.forEach(function(p){
+  const button=document.createElement("button");button.type="button";button.className="pin "+pinStatus(p)+(selectedPinId===p.id?" focused":"");button.style.left=(p.x*100)+"%";button.style.top=(p.y*100)+"%";button.dataset.pin=p.id;
+  button.setAttribute("aria-label",p.name+((p.current?p.current.title:"")?" – "+(p.current?p.current.title:""):" – leer"));button.setAttribute("aria-expanded",String(!!pinContext&&pinContext.pinId===p.id));button.setAttribute("aria-controls","pinForm");
+  button.innerHTML='<span class="pin-body"><span class="pin-number">'+p.number+'</span></span><span class="pin-label">'+esc(p.name)+((p.current?p.current.title:"")?" · "+esc((p.current?p.current.title:"")):"")+'</span>';
+  button.addEventListener("click",function(e){if(e.detail!==0)return;e.stopPropagation();if(overviewActive){showMapPinMenu(p.id,button);return}if(pinContext&&pinContext.pinId===p.id)closePinEditor(false);else openPin(a.id,p.id)});
+  button.addEventListener("keydown",function(e){
+   if(!editing||pinContext&&pinContext.isNew||!commitPinEditor()||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;e.preventDefault();const step=e.shiftKey?.05:.01;
+   p.x=clamp(p.x+(e.key==="ArrowLeft"?-step:e.key==="ArrowRight"?step:0),.02,.98);p.y=clamp(p.y+(e.key==="ArrowUp"?-step:e.key==="ArrowDown"?step:0),.07,.98);selectedPinId=p.id;persist(true);renderPlan();const replacement=pinButton(p.id);if(replacement)replacement.focus();
+  });
+  canvas.appendChild(button);
+ });
+ fitPlan();renderPinEditor();
+}
+function renderPrintButton(){
+ const button=$("printPlanButton");button.disabled=preparingPrint||!activeArea().image;
+ button.title=preparingPrint?"Druckansicht wird vorbereitet …":activeArea().image?"Gesamten Gebäudeplan mit Pins auf eine A4-Seite drucken":"Bitte zuerst einen Gebäudeplan hinterlegen";
+}
+function printLayout(area){
+ const iw=Math.max(1,Number(area.imageWidth)||1600),ih=Math.max(1,Number(area.imageHeight)||1000),landscape=iw>=ih;
+ const width=landscape?277:190,height=landscape?189:276,mapHeight=height-25;
+ const scale=Math.min((width-10)/iw,(mapHeight-11)/ih),imageWidth=iw*scale,imageHeight=ih*scale;
+ return {orientation:landscape?"landscape":"portrait",width:width,height:height,imageWidth:imageWidth,imageHeight:imageHeight,left:(width-imageWidth)/2,top:24+(mapHeight-11-imageHeight)/2};
+}
+function preparePlanPrint(area){
+ const source=area||activeArea(),a=Object.assign({},source,{pins:source.pins.filter(function(p){return !p.removed})}),layout=printLayout(a),sheet=$("planPrintSheet");
+ const titleSize=Math.min(4.6,(layout.width-1)/Math.max(1,Array.from(a.name).length));
+ const colors={ok:"#315eaf",due:"#e79532",overdue:"#b64138"};
+ const subtitle="Gebäudeplan · "+a.pins.length+" "+(a.pins.length===1?"Schaukasten":"Schaukästen")+" · Stand: "+formatDate(todayISO());
+ let map=a.image?'<image x="'+layout.left+'" y="'+layout.top+'" width="'+layout.imageWidth+'" height="'+layout.imageHeight+'" preserveAspectRatio="none" href="'+esc(a.image)+'"/>':'<text x="'+(layout.width/2)+'" y="'+(layout.height/2)+'" text-anchor="middle" font-size="4">Für diesen Bereich ist noch kein Gebäudeplan hinterlegt.</text>';
+ if(a.image)a.pins.forEach(function(p){
+  const x=layout.left+p.x*layout.imageWidth,y=layout.top+p.y*layout.imageHeight,color=colors[pinStatus(p)],number=String(p.number),size=Math.min(2.8,8/number.length);
+  map+='<g data-print-pin="'+esc(p.id)+'" transform="translate('+x+' '+y+')"><title>'+esc(p.name)+'</title><path d="M-3.25-8H3.25V-1.8L0 0-3.25-1.8Z" fill="'+color+'" stroke="white" stroke-width="0.65"/><path d="M-3.25-8H3.25V-1.8L0 0-3.25-1.8Z" fill="none" stroke="#263245" stroke-width="0.2"/><text x="0" y="-3.5" text-anchor="middle" font-size="'+size+'" font-weight="700" fill="white">'+esc(number)+'</text></g>';
+ });
+ const legend=a.image?'<g transform="translate(0 '+(layout.height-4)+')" font-size="2.7"><rect x="0" y="-2.3" width="2.5" height="2.5" fill="'+colors.ok+'"/><text x="4" y="0">Aktuell</text><rect x="23" y="-2.3" width="2.5" height="2.5" fill="'+colors.due+'"/><text x="27" y="0">Bald fällig</text><rect x="52" y="-2.3" width="2.5" height="2.5" fill="'+colors.overdue+'"/><text x="56" y="0">Überfällig</text></g>':"";
+ sheet.style.width=layout.width+"mm";sheet.style.height=layout.height+"mm";
+ sheet.innerHTML='<svg xmlns="http://www.w3.org/2000/svg" width="'+layout.width+'mm" height="'+layout.height+'mm" viewBox="0 0 '+layout.width+' '+layout.height+'" role="img" aria-label="'+esc("Gebäudeplan: "+a.name)+'" style="font-family:Arial,Helvetica,sans-serif;fill:#263245;stroke:none"><title>'+esc(a.name)+'</title><text x="0" y="5" font-size="'+titleSize+'" font-weight="700">'+esc(a.name)+'</text><text x="0" y="11" font-size="3">'+esc(subtitle)+'</text>'+map+legend+'</svg>';
+ $("printPageStyle").textContent="@page{size:A4 "+layout.orientation+";margin:10mm}";
+ return layout;
+}
+async function printPlan(){
+ if(preparingPrint||!commitPinEditor())return;
+ if(!activeArea().image){toast("Bitte zuerst einen Gebäudeplan hinterlegen.");return}
+ cancelMapGesture();refreshDay();const area=JSON.parse(JSON.stringify(activeArea()));
+ preparingPrint=true;renderPrintButton();
+ try{
+  await new Promise(function(resolve,reject){
+   const image=new Image(),timer=setTimeout(function(){finish(false)},10000);
+   function finish(okay){clearTimeout(timer);image.onload=null;image.onerror=null;if(okay)resolve();else reject(new Error("Planbild nicht geladen"))}
+   image.onload=function(){finish(true)};image.onerror=function(){finish(false)};image.src=area.image;
+  });
+  printContext=area;preparePlanPrint(area);
+  await new Promise(function(resolve){requestAnimationFrame(function(){requestAnimationFrame(resolve)})});
+  window.print();
+ }catch(e){toast("Der Gebäudeplan konnte nicht für den Druck vorbereitet werden. Bitte das Planbild prüfen.")}
+ finally{printContext=null;preparingPrint=false;renderPrintButton()}
+}
+window.addEventListener("beforeprint",function(){cancelMapGesture();if(!printing)printScreenView={areaId:activeArea().id,view:Object.assign({},planView())};printing=true;preparePlanPrint(printContext||activeArea())});
+window.addEventListener("afterprint",function(){printContext=null;requestAnimationFrame(function(){requestAnimationFrame(function(){if(printScreenView)planViews.set(printScreenView.areaId,printScreenView.view);printing=false;printScreenView=null;fitPlan()})})});
+function pinButton(id){return Array.from($("planCanvas").querySelectorAll("[data-pin]")).find(function(b){return b.dataset.pin===id})}
+function positionPinEditor(){
+ const p=currentPin()&&viewPin(currentPin().id),editor=$("pinForm");if(!p||editor.hidden||!editorInView())return;
+ const viewport=$("planViewport"),r=viewport.getBoundingClientRect(),canvas=$("planCanvas").getBoundingClientRect(),width=editor.offsetWidth,height=editor.offsetHeight,x=canvas.left-r.left+p.x*canvas.width,y=canvas.top-r.top+p.y*canvas.height;
+ let left=x+20;if(left+width>viewport.clientWidth-8)left=x-width-20;
+ editor.style.left=clamp(left,8,Math.max(8,viewport.clientWidth-width-8))+"px";editor.style.top=clamp(y-27,8,Math.max(8,viewport.clientHeight-height-8))+"px";
+}
+function editorRecord(){return pinContext?pinContext.draft:null}
+function readEditorDraft(){if(!pinContext)return null;const d=pinContext.draft;d.name=$("pinName").value;d.title=$("pinTitle").value;d.expiresOn=$("pinExpiryDate").value;d.changedOn=$("pinChangedOn").value;return d}
+function editorDirty(){if(!pinContext)return false;const d=readEditorDraft(),o=pinContext.original;return pinContext.isNew||d.name!==o.name||d.title!==(o.current?o.current.title:"")||d.expiresOn!==(o.current?o.current.expiresOn:"")||d.changedOn!==pinContext.initialChangedOn}
+function renderPinEditor(){
+ const p=currentPin(),form=$("pinForm");
+ if(!p||!pinContext||!editorInView()){form.hidden=true;return}
+ const d=editorRecord();form.hidden=false;$("changedOnField").hidden=!p.current;$("changePosterButton").hidden=!p.current;$("updatePinButton").textContent=p.current?"Eintrag aktualisieren":"Eintrag speichern";$("deletePinButton").hidden=!editing||pinContext.isNew;$("pinNumber").textContent=p.number;
+ $("pinName").value=d.name;$("pinTitle").value=d.title;$("pinExpiryDate").value=d.expiresOn;$("pinChangedOn").value=d.changedOn;
+ $("pinChangedOn").max=todayISO();
+ ["pinName","pinTitle","pinExpiryDate","pinChangedOn"].forEach(function(id){$(id).setCustomValidity("")});
+ $("changedOnField").hidden=!p.current;$("changePosterButton").disabled=!p.current||pinContext.isNew;
+ $("updatePinButton").textContent=p.current?"Eintrag aktualisieren":"Eintrag speichern";
+ $("deletePinButton").hidden=!editing||pinContext.isNew;positionPinEditor();
+}
+function commitPinEditor(){if(editorDirty()){toast("Bitte die Eingaben ausdrücklich übernehmen oder mit „Abbrechen“ verwerfen.");$("pinEditorHint").textContent="Ungesicherte Eingaben: Aktion wählen oder abbrechen.";return false}return true}
+function closePinEditor(returnFocus){
+ if(!commitPinEditor())return false;
+ const id=pinContext&&pinContext.pinId;pinContext=null;$("pinForm").hidden=true;
+ const b=id&&pinButton(id);if(b){b.setAttribute("aria-expanded","false");if(returnFocus)b.focus()}return true;
+}
+function cancelPinEditor(){const id=pinContext&&pinContext.pinId;pinContext=null;selectedPinId=null;renderPlan();const b=id&&pinButton(id);if(b)b.focus();renderSaveState()}
+function beginPinEdit(areaId,p,isNew){
+ pinContext={areaId:areaId,pinId:p.id,isNew:!!isNew,original:JSON.parse(JSON.stringify(p)),initialChangedOn:p.current?todayISO():"",draft:{name:p.name,title:p.current?p.current.title:"",expiresOn:p.current?p.current.expiresOn:"",changedOn:p.current?todayISO():""}};
+ selectedPinId=p.id;$("pinEditorHint").textContent="";renderPlan();$(isNew?"pinName":"pinTitle").focus();
+}
+function openPin(areaId,pinId){
+ if(!closePinEditor(false))return;
+ const area=activeAreas().find(function(a){return a.id===areaId}),p=area&&area.pins.find(function(item){return !item.removed&&item.id===pinId});if(!p)return;
+ if(overviewActive||data.activeAreaId!==areaId){rememberPlanScroll();overviewActive=false;data.activeAreaId=areaId;persist(false)}
+ beginPinEdit(areaId,p,false);
+}
+function createPin(position){
+ if(!closePinEditor(false))return;
+ if(overviewActive){choosePlacement(position);return;}
+ const area=activeArea(),number=data.nextNumber,p={id:uid(),number:number,name:"Schaukasten "+number,current:null,history:[],x:position.x,y:position.y};
+ beginPinEdit(area.id,p,true);$("pinName").select();
+}
+function applyPinAction(action){
+ if(!pinContext)return false;
+ const d=readEditorDraft(),p=currentPin(),name=d.name.trim(),title=d.title.trim(),expires=d.expiresOn,changed=d.changedOn;
+ ["pinName","pinTitle","pinExpiryDate","pinChangedOn"].forEach(function(id){$(id).setCustomValidity("")});
+ if(!name)$("pinName").setCustomValidity("Bitte den Schaukasten benennen.");
+ if(!title)$("pinTitle").setCustomValidity("Bitte den Plakattitel eintragen.");
+ if(expires&&!validDate(expires))$("pinExpiryDate").setCustomValidity("Bitte ein gültiges Ablaufdatum eintragen.");
+ if(action==="change"){
+  if(!validDate(changed))$("pinChangedOn").setCustomValidity("Bitte ein gültiges tatsächliches Wechseldatum eintragen.");
+  else if(changed>todayISO())$("pinChangedOn").setCustomValidity("Ein tatsächlich durchgeführter Plakatwechsel kann nicht in der Zukunft liegen.");
+  if(name!==p.name){$("pinName").setCustomValidity("Beim Plakatwechsel bleibt der Schaukastenname erhalten. Für eine Namenskorrektur „Eintrag aktualisieren“ verwenden.");}
+ }
+ const fields=["pinName","pinTitle","pinExpiryDate"].concat(action==="change"?["pinChangedOn"]:[]);
+ const invalid=fields.find(function(id){return !$(id).reportValidity()});if(invalid)return false;
+ if(action==="change"&&p.current&&expires&&expires===p.current.expiresOn&&!confirm("Die bisherige Frist (Nicht mehr aushängen ab: "+formatDate(expires)+") wurde nicht geändert.\n\nSoll diese Frist auch für das neue Plakat gelten?\n\nOK: Frist übernehmen und Plakatwechsel dokumentieren.\nAbbrechen: Zurück zur Bearbeitung, um die Frist zu prüfen oder zu ändern.")){
+  $("pinEditorHint").textContent="Die bisherige Frist ist noch eingetragen. Der Plakatwechsel wurde noch nicht übernommen.";
+  $("pinExpiryDate").focus();return false;
+ }
+ try{
+  if(action==="change")replacePoster(p,title,expires,changed);
+  else correctPoster(p,name,title,expires);
+  if(pinContext.isNew){activeArea().pins.push(p);data.nextNumber=Math.max(data.nextNumber,p.number+1)}
+ }catch(e){toast(e.message);return false}
+ const number=p.number;pinContext=null;selectedPinId=p.id;change(action==="change"?"Plakatwechsel dokumentiert.":"Eintrag übernommen.");
+ const b=pinButton(p.id);if(b)b.focus();return true;
+}
+function renderSchedule(){
+ const entries=scheduleEntries().filter(function(e){return !overviewScope||e.area.id===overviewScope});$("scheduleCount").textContent=entries.length;
+ if(!entries.length){$("scheduleList").innerHTML='<li class="schedule-empty">Keine offenen Wechseltermine'+(showHistory?" oder alten Aushänge":"")+'.</li>';return}
+ $("scheduleList").innerHTML=entries.map(function(e,i){
+  const removed=!isActivePin({area:e.area,pin:e.pin}),status=e.historical?"Historie · gewechselt am "+formatDate(e.poster.changedOn)+(removed?" · Platz entfernt":""):statusText(e.pin);
+  return '<li><button '+(removed?'disabled ':"")+'class="schedule-entry'+(e.historical?" historical":pinStatus(e.pin)==="overdue"?" overdue":pinStatus(e.pin)==="due"?" due":"")+'" data-entry="'+i+'"><span class="schedule-date"><strong>'+formatDate(e.date)+'</strong><small>'+esc(e.historical?"Gewechselt":"Nicht mehr aushängen ab")+'</small></span><span class="schedule-title">'+esc(e.poster.title)+'</span><span class="schedule-location">#'+e.pin.number+' · '+esc(e.area.name)+' · '+esc(e.pin.name)+'</span><span class="schedule-status">'+esc(status)+'</span></button></li>';
+ }).join("");
+ $("scheduleList").querySelectorAll("[data-entry]").forEach(function(b){b.addEventListener("click",function(){const e=entries[Number(b.dataset.entry)];navigateToPin(e.area.id,e.pin.id)})});
+}
+function navigateToPin(areaId,pinId){
+ openPin(areaId,pinId);if(!pinContext||pinContext.areaId!==areaId||pinContext.pinId!==pinId)return;
+ if(overviewScope)overviewScope=areaId;renderAreaNavigation();renderOverviewTable();renderSchedule();revealPin();$("planViewport").scrollIntoView({block:"nearest",behavior:"auto"});
+}
+// Alle Kartenbewegungen bleiben Ansichtsänderungen. Nur ein abgeschlossener
+// Ein-Finger-/Maus-Pinzug im Setzmodus verändert Schaukastenkoordinaten.
+const mapPointers=new Map(),MAP_MOVE_THRESHOLD=6;
+let mapGesture=null,mapClickBlockedUntil=0;
+function mapPoint(e){return {id:e.pointerId,x:e.clientX,y:e.clientY,type:e.pointerType||"mouse"}}
+function mapDistance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function mapMiddle(a,b){return {x:(a.x+b.x)/2,y:(a.y+b.y)/2}}
+function mapIsEditor(target){return !!target.closest("#pinForm")}
+function mapIsControl(target){return !!target.closest("button:not(.pin),input,select,a")}
+function mapPinTarget(target){const node=target.closest("[data-pin]");return node?activeArea().pins.find(function(p){return !p.removed&&p.id===node.dataset.pin})||null:null}
+function mapSetScroll(x,y){
+ const viewport=$("planViewport");
+ viewport.scrollLeft=clamp(x,0,Math.max(0,viewport.scrollWidth-viewport.clientWidth));
+ viewport.scrollTop=clamp(y,0,Math.max(0,viewport.scrollHeight-viewport.clientHeight));
+ rememberPlanScroll();positionPinEditor();updatePanControls();
+}
+function updatePanControls(){
+ if(printing||window.matchMedia("print").matches)return;
+ const v=$("planViewport"),maxX=Math.max(0,v.scrollWidth-v.clientWidth),maxY=Math.max(0,v.scrollHeight-v.clientHeight);
+ $("panLeft").disabled=v.scrollLeft<=.5;$("panRight").disabled=v.scrollLeft>=maxX-.5;
+ $("panUp").disabled=v.scrollTop<=.5;$("panDown").disabled=v.scrollTop>=maxY-.5;
+}
+function panPlan(dx,dy){mapSetScroll($("planViewport").scrollLeft+dx,$("planViewport").scrollTop+dy)}
+function mapZoomAt(zoom,clientX,clientY,anchor){
+ const canvas=$("planCanvas"),viewport=$("planViewport"),old=canvas.getBoundingClientRect(),view=planView();
+ if(!old.width||!old.height)return;
+ const fixed=anchor||{x:(clientX-old.left)/old.width,y:(clientY-old.top)/old.height};
+ const size={width:viewport.clientWidth,height:viewport.clientHeight};
+ if(!Number.isFinite(zoom)||zoom<=0)return;
+ const a=activeArea(),fitWidth=Math.max(1,Math.min(viewport.clientWidth,viewport.clientHeight*(a.imageWidth/a.imageHeight)));
+ if(!Number.isFinite(fitWidth*zoom))return;
+ view.zoom=Math.max(zoom,ZOOM_STEPS[0]);fitPlan();
+ if(size.width!==viewport.clientWidth||size.height!==viewport.clientHeight)fitPlan();
+ const next=canvas.getBoundingClientRect();
+ mapSetScroll(viewport.scrollLeft+next.left+fixed.x*next.width-clientX,viewport.scrollTop+next.top+fixed.y*next.height-clientY);
+}
+function zoomTo(value,fit){
+ const viewport=$("planViewport"),r=viewport.getBoundingClientRect();
+ if(fit){const v=planView();v.zoom=1;v.x=0;v.y=0;fitPlan();return}
+ mapZoomAt(value,r.left+viewport.clientWidth/2,r.top+viewport.clientHeight/2);
+}
+function rollbackMapPin(){
+ if(!drag)return;
+ drag.pin.x=drag.originalX;drag.pin.y=drag.originalY;
+ const button=pinButton(drag.pin.id);if(button){button.style.left=(drag.pin.x*100)+"%";button.style.top=(drag.pin.y*100)+"%";button.classList.remove("dragging")}
+ drag=null;
+}
+function startMapPinch(){
+ if(mapPointers.size<2)return;
+ rollbackMapPin();
+ const points=Array.from(mapPointers.values()),middle=mapMiddle(points[0],points[1]),r=$("planCanvas").getBoundingClientRect();
+ mapGesture={kind:"pinch",moved:true,ids:[points[0].id,points[1].id],distance:Math.max(1,mapDistance(points[0],points[1])),zoom:planView().zoom,anchor:{x:(middle.x-r.left)/r.width,y:(middle.y-r.top)/r.height}};
+ $("planViewport").classList.add("map-moving");mapClickBlockedUntil=Date.now()+500;
+}
+function startMapPan(point,moved){
+ mapGesture={kind:"pan",moved:!!moved,startX:point.x,startY:point.y,scrollX:$("planViewport").scrollLeft,scrollY:$("planViewport").scrollTop};
+}
+function mapPointerDown(e){
+ if((e.pointerType!=="touch"&&e.button!==0)||mapIsEditor(e.target)||mapIsControl(e.target))return;
+ if(!e.target.closest("#planStage")&&e.target!==$("planViewport"))return;
+ e.preventDefault();const point=mapPoint(e);mapPointers.set(e.pointerId,point);
+ try{$("planViewport").setPointerCapture(e.pointerId)}catch(ignored){}
+ if(mapPointers.size>1){startMapPinch();return}
+ const pin=mapPinTarget(e.target);
+ if(pin&&editing)mapGesture={kind:"pin",pin:pin,moved:false,blocked:false,startX:point.x,startY:point.y};
+ else{startMapPan(point,false);mapGesture.tapPin=pin}
+}
+function mapPointerMove(e){
+ if(!mapPointers.has(e.pointerId)||!mapGesture)return;
+ e.preventDefault();const point=mapPoint(e);mapPointers.set(e.pointerId,point);
+ if(mapGesture.kind==="pinch"){
+  const a=mapPointers.get(mapGesture.ids[0]),b=mapPointers.get(mapGesture.ids[1]);if(!a||!b)return;
+  const middle=mapMiddle(a,b),zoom=mapGesture.zoom*mapDistance(a,b)/mapGesture.distance;
+  mapZoomAt(zoom,middle.x,middle.y,mapGesture.anchor);return;
+ }
+ const g=mapGesture,dx=point.x-g.startX,dy=point.y-g.startY;
+ if(!g.moved&&Math.hypot(dx,dy)<MAP_MOVE_THRESHOLD)return;
+ if(!g.moved){
+  g.moved=true;mapClickBlockedUntil=Date.now()+500;
+  if(g.kind==="pin"){
+   if(!commitPinEditor()){g.blocked=true;return}
+   const button=pinButton(g.pin.id);drag={pin:g.pin,button:button,originalX:g.pin.x,originalY:g.pin.y,moved:false};
+  }else $("planViewport").classList.add("map-moving");
+ }
+ if(g.kind==="pin"){
+  if(g.blocked||!drag)return;
+  const r=$("planCanvas").getBoundingClientRect();drag.moved=true;
+  g.pin.x=clamp((point.x-r.left)/r.width,.02,.98);g.pin.y=clamp((point.y-r.top)/r.height,.07,.98);
+  const button=pinButton(g.pin.id);if(button){button.style.left=(g.pin.x*100)+"%";button.style.top=(g.pin.y*100)+"%";button.classList.add("dragging")}
+  positionPinEditor();
+ }else mapSetScroll(g.scrollX-dx,g.scrollY-dy);
+}
+function mapTap(g,point){
+ if(g.tapPin||g.pin){
+  const pin=g.tapPin||g.pin;
+  if(overviewActive){showMapPinMenu(pin.id,pinButton(pin.id));return}if(pinContext&&pinContext.pinId===pin.id)closePinEditor(false);else openPin(activeArea().id,pin.id);
+ }else if(editing){
+  const r=$("planCanvas").getBoundingClientRect();if(point.x<r.left||point.x>r.right||point.y<r.top||point.y>r.bottom)return;
+  createPin({x:clamp((point.x-r.left)/r.width,.02,.98),y:clamp((point.y-r.top)/r.height,.07,.98)});
+ }else closePinEditor(false);
+}
+function mapPointerEnd(e,cancelled){
+ if(!mapPointers.has(e.pointerId))return;
+ e.preventDefault();const point=mapPoint(e),g=mapGesture;mapPointers.delete(e.pointerId);
+ try{if($("planViewport").hasPointerCapture(e.pointerId))$("planViewport").releasePointerCapture(e.pointerId)}catch(ignored){}
+ if(g&&g.kind==="pinch"){
+  mapClickBlockedUntil=Date.now()+500;
+  if(mapPointers.size>=2){startMapPinch();return}
+  if(mapPointers.size===1){startMapPan(Array.from(mapPointers.values())[0],true);return}
+ }else if(g){
+  if(g.kind==="pin"&&drag){
+   if(cancelled)rollbackMapPin();
+   else{
+    const moved=drag.moved,pin=drag.pin;drag=null;const button=pinButton(pin.id);if(button)button.classList.remove("dragging");
+    if(moved){lastDragEnd=Date.now();change()}
+   }
+  }else if(!cancelled&&!g.moved)mapTap(g,point);
+  if(mapPointers.size===1){startMapPan(Array.from(mapPointers.values())[0],true);return}
+ }
+ if(!mapPointers.size){mapGesture=null;$("planViewport").classList.remove("map-moving");rememberPlanScroll();scheduleAutoSave()}
+}
+function cancelMapGesture(){
+ rollbackMapPin();const ids=Array.from(mapPointers.keys());mapPointers.clear();mapGesture=null;
+ ids.forEach(function(id){try{if($("planViewport").hasPointerCapture(id))$("planViewport").releasePointerCapture(id)}catch(ignored){}});
+ $("planViewport").classList.remove("map-moving");mapClickBlockedUntil=Date.now()+500;
+}
+function mapWheel(e){
+ if(e.ctrlKey||mapIsEditor(e.target)||mapIsControl(e.target)||mapGesture)return;
+ const delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?$("planViewport").clientHeight:1);
+ if(!delta)return;e.preventDefault();
+ mapZoomAt(planView().zoom*Math.exp(-clamp(delta,-300,300)*.0018),e.clientX,e.clientY);
+}
+$("planViewport").addEventListener("pointerdown",mapPointerDown);
+$("planViewport").addEventListener("pointermove",mapPointerMove);
+$("planViewport").addEventListener("pointerup",function(e){mapPointerEnd(e,false)});
+$("planViewport").addEventListener("pointercancel",function(e){mapPointerEnd(e,true)});
+$("planViewport").addEventListener("lostpointercapture",function(e){if(mapPointers.has(e.pointerId))mapPointerEnd(e,true)});
+$("planViewport").addEventListener("wheel",mapWheel,{passive:false});
+$("planViewport").addEventListener("click",function(e){if(mapIsEditor(e.target)||mapIsControl(e.target))return;if(e.detail!==0){e.preventDefault();e.stopPropagation()}},true);
+$("panUp").addEventListener("click",function(){panPlan(0,-Math.max(40,$("planViewport").clientHeight*.2))});
+$("panDown").addEventListener("click",function(){panPlan(0,Math.max(40,$("planViewport").clientHeight*.2))});
+$("panLeft").addEventListener("click",function(){panPlan(-Math.max(40,$("planViewport").clientWidth*.2),0)});
+$("panRight").addEventListener("click",function(){panPlan(Math.max(40,$("planViewport").clientWidth*.2),0)});
+window.addEventListener("blur",cancelMapGesture);
+new ResizeObserver(fitPlan).observe($("planViewport"));
+$("planViewport").addEventListener("scroll",function(){rememberPlanScroll();positionPinEditor();updatePanControls()});
+$("zoomOut").addEventListener("click",function(){zoomStep(-1)});
+$("zoomIn").addEventListener("click",function(){zoomStep(1)});
+$("zoomLabel").addEventListener("click",function(){zoomTo(1,true)});
+$("printPlanButton").addEventListener("click",printPlan);
+[["schedulePrevArea",-1],["scheduleNextArea",1],["tablePrevArea",-1],["tableNextArea",1]].forEach(function(pair){
+ $(pair[0]).addEventListener("click",function(e){e.preventDefault();e.stopPropagation();navigateOverview(pair[1])});
+});
+["pinName","pinTitle","pinExpiryDate","pinChangedOn"].forEach(function(id){["input","change"].forEach(function(type){$(id).addEventListener(type,function(){this.setCustomValidity("");readEditorDraft();$("pinEditorHint").textContent=""})})});
+$("pinForm").addEventListener("submit",function(e){e.preventDefault();applyPinAction("update")});
+$("changePosterButton").addEventListener("click",function(){applyPinAction("change")});
+$("cancelPinButton").addEventListener("click",cancelPinEditor);
+function removeCase(){
+ const p=currentPin();if(!p||!editing||pinContext.isNew)return false;
+ if(!confirm("Diesen Schaukasten aus der aktiven Verwaltung entfernen? Dokumentierte Plakatwechsel bleiben erhalten. Es wird kein neuer Wechsel eingetragen."))return false;
+ cancelMapGesture();p.removed=true;pinContext=null;selectedPinId=null;change("Schaukasten entfernt. Seine Historie bleibt erhalten.");return true;
+}
+function removeArea(){
+ const a=activeAreas().find(function(item){return item.id===areaContext});
+ if(!a||activeAreas().length<2)return false;
+ if(!confirm("Den Bereich „"+a.name+"“ aus der aktiven Verwaltung entfernen? Alle dokumentierten Plakatwechsel und ihre Standortzuordnung bleiben erhalten."))return false;
+ cancelMapGesture();a.removed=true;a.pins.forEach(function(p){p.removed=true});
+ if(data.activeAreaId===a.id)data.activeAreaId=activeAreas()[0].id;
+ pinContext=null;selectedPinId=null;overviewScope=null;$("areaDialog").close();change("Bereich entfernt. Die Historie bleibt erhalten.");return true;
+}
+$("deletePinButton").addEventListener("click",removeCase);
+$("showHistory").addEventListener("change",function(){showHistory=this.checked;renderOverviewTable();renderSchedule()});
+$("autoSave").addEventListener("change",function(){data.settings.autoSave=this.checked;persist(true);if(!this.checked)clearTimeout(autoSaveTimer)});
+$("exportHistoryButton").addEventListener("click",exportHistory);
+$("importDataButton").addEventListener("click",function(){if(commitPinEditor())$("importDataFile").click()});
+$("importDataFile").addEventListener("change",async function(){const file=this.files[0];if(file)await importDataFromFile(file);this.value=""});
+function scheduleAutoSave(){clearTimeout(autoSaveTimer);if(data.revision===fileRevision||importingData||!data.settings.autoSave||!saveHandle||saveError)return;autoSaveTimer=setTimeout(function(){if(!drag)saveFile(false,true)},450)}
+function renderSaveState(){
+ const dirty=data.revision!==fileRevision,level=saveError?"error":dirty||!saveHandle?"unsaved":"saved";
+ const status=saveError?"Speichern fehlgeschlagen":savingFile?"Datei wird gespeichert …":importingData?"Daten werden geladen …":loadingTarget?"Speicherdatei wird verbunden …":!saveHandle?"Speicherdatei wählen":dirty?"Änderungen nicht gespeichert":"Datei gespeichert";
+ $("saveState").className="save-state "+level;$("saveState").textContent=status+(saveHandle?" · "+saveHandle.name:"");
+ $("saveState").title=saveError||status;$("saveButton").disabled=savingFile||loadingTarget||importingData;$("saveButton").textContent=savingFile?"Speichert …":"Speichern";
+ $("saveOptionsButton").disabled=savingFile||loadingTarget||importingData;$("autoSave").checked=data.settings.autoSave;
+ $("footerHelp").textContent=saveError||(!saveHandle?"Einmal über „Speichern“ die Zieldatei wählen.":data.settings.autoSave?"Bestätigte Änderungen werden automatisch in dieser Datei gespeichert.":"Bestätigte Änderungen mit „Speichern“ in die Datei übernehmen.");
+ if(!storageOK&&dirty)$("footerHelp").textContent+=" Der lokale Zwischenspeicher ist nicht verfügbar.";
+ if($("saveDialog").open)renderSaveOptions();
+}
+function openArea(id){
+ if(!closePinEditor(false))return;
+ const a=id===OVERVIEW_ID?overviewData():id?data.areas.find(function(a){return a.id===id}):null;areaContext=id;areaDraft={image:a?a.image:"",imageWidth:a?a.imageWidth:1600,imageHeight:a?a.imageHeight:1000};imageBusy=false;uploadSequence++;
+ $("areaDialogTitle").textContent=a?"Plan & Name":"Bereich hinzufügen";$("areaName").value=a?a.name:"";$("areaName").setCustomValidity("");$("areaImage").value="";$("imageError").hidden=true;$("saveAreaButton").disabled=false;$("saveAreaButton").textContent="Übernehmen";$("deleteAreaButton").hidden=id===OVERVIEW_ID||!a||activeAreas().length<2;renderAreaPreview();$("areaDialog").showModal();$("areaName").focus();$("areaName").select();
+}
+function renderAreaPreview(){$("areaPreview").innerHTML=areaDraft.image?'<img alt="Vorschau des Gebäudeplans" src="'+esc(areaDraft.image)+'">':'<span>Noch kein Plan hinterlegt</span>'}
+function readImage(file){
+ return new Promise(function(resolve,reject){
+  if(!file||file.size>20*1024*1024){reject(new Error("Bitte ein Bild bis 20 MB auswählen."));return}
+  if(!["image/png","image/jpeg","image/webp","image/svg+xml"].includes(file.type)){reject(new Error("Bitte PNG, JPG, WebP oder SVG verwenden."));return}
+  const reader=new FileReader();reader.onerror=function(){reject(new Error("Das Bild konnte nicht gelesen werden."))};reader.onload=function(){
+   const img=new Image();img.onerror=function(){reject(new Error("Das Bild konnte nicht geöffnet werden."))};img.onload=function(){
+    try{if(!img.naturalWidth||!img.naturalHeight)throw new Error("Das Bild hat keine gültigen Abmessungen.");resolve({image:reader.result,imageWidth:img.naturalWidth,imageHeight:img.naturalHeight})}catch(e){reject(e)}
+   };img.src=reader.result;
+  };reader.readAsDataURL(file);
+ });
+}
+$("areaImage").addEventListener("change",async function(){
+ const file=this.files[0];if(!file)return;const sequence=++uploadSequence;imageBusy=true;$("saveAreaButton").disabled=true;$("saveAreaButton").textContent="Bild wird geladen …";$("imageError").hidden=true;
+ try{const image=await readImage(file);if(sequence!==uploadSequence)return;areaDraft=image;renderAreaPreview()}catch(e){if(sequence!==uploadSequence)return;$("imageError").textContent=e.message;$("imageError").hidden=false}finally{if(sequence===uploadSequence){imageBusy=false;$("saveAreaButton").disabled=false;$("saveAreaButton").textContent="Übernehmen"}}
+});
+$("areaName").addEventListener("input",function(){$("areaName").setCustomValidity("")});
+$("areaForm").addEventListener("submit",function(e){e.preventDefault();if(imageBusy||!$("areaForm").reportValidity())return;const name=$("areaName").value.trim();if(!name){$("areaName").setCustomValidity("Bitte einen Namen eingeben.");$("areaName").reportValidity();return}if(areaContext===OVERVIEW_ID){Object.assign(overviewData(true),areaDraft,{name:name});overviewActive=true;}else{let a=areaContext?data.areas.find(function(a){return a.id===areaContext}):null;if(!a){a={id:uid(),pins:[]};data.areas.push(a)}Object.assign(a,areaDraft,{name:name});data.activeAreaId=a.id;overviewActive=false;}$("areaDialog").close();change("Bereich übernommen.")});
+$("areaDialog").addEventListener("close",function(){uploadSequence++;imageBusy=false});
+$("deleteAreaButton").addEventListener("click",removeArea);
+/*
+ Dauerhafter lokaler Lesebestand: Meta-Kennung und JSON-Block sind unabhängig
+ von Programm- und internem Datenschema. Bei späteren Umbauten diesen Vertrag
+ beibehalten und die Ableitung anpassen; keine Versionsnummer zur Erkennung.
+ id="poster-tracker-reader": {datasetId:string, updatedAt:number, cases:Array}
+ cases: {id:string, number:number, name:string, areaId:string, areaName:string,
+         title:string, expiresOn:string}. expiresOn ist YYYY-MM-DD oder "".
+ Nur aktive Plätze; ein leerer Platz hat title="" und expiresOn="".
+ Dies ist eine abgeleitete Leseansicht, niemals die Import- oder Bearbeitungsquelle.
+*/
+function readerData(state){
+ return {datasetId:state.id,updatedAt:state.updatedAt,cases:state.areas.filter(function(a){return !a.removed}).flatMap(function(a){return a.pins.filter(function(p){return !p.removed}).map(function(p){
+  return {id:p.id,number:p.number,name:p.name,areaId:a.id,areaName:a.name,title:p.current?p.current.title:"",expiresOn:p.current?p.current.expiresOn:"",...(p.current?{posterId:p.current.id||legacyPosterId(p.id,p.current.title,p.current.expiresOn)}:{})};
+ })})};
+}
+function updateReaderData(){const node=$("poster-tracker-reader");if(node)node.textContent=JSON.stringify(readerData(data)).replace(/</g,"\\u003c")}
+function buildSnapshot(){
+ const doc=new DOMParser().parseFromString(SOURCE_HTML,"text/html");
+ doc.getElementById("app-state").textContent=JSON.stringify(data).replace(/</g,"\\u003c");
+ doc.getElementById("poster-tracker-reader").textContent=JSON.stringify(readerData(data)).replace(/</g,"\\u003c");
+ return "<!doctype html>\n"+doc.documentElement.outerHTML;
+}
+function targetStore(action,value,key){
+ return new Promise(function(resolve){
+  try{if(!globalThis.indexedDB){resolve(null);return}}catch(e){resolve(null);return}
+  let db=null,finished=false;
+  const timer=setTimeout(function(){finish(null)},4000);
+  function finish(result){if(finished)return;finished=true;clearTimeout(timer);if(db)db.close();resolve(result)}
+  try{
+   const req=indexedDB.open("poster-tracker-save-targets",1);
+   req.onupgradeneeded=function(){if(!req.result.objectStoreNames.contains("targets"))req.result.createObjectStore("targets")};
+   req.onerror=function(){finish(null)};req.onblocked=function(){finish(null)};
+   req.onsuccess=function(){
+    db=req.result;if(finished){db.close();return}
+    db.onversionchange=function(){db.close()};
+    try{
+     const tx=db.transaction("targets",action==="get"?"readonly":"readwrite"),store=tx.objectStore("targets"),op=action==="get"?store.get(key):store.put(value,key);let result=null;
+     op.onsuccess=function(){result=action==="get"?op.result:true};tx.oncomplete=function(){finish(result)};tx.onerror=function(){finish(null)};tx.onabort=function(){finish(null)};
+    }catch(e){finish(null)}
+   };
+  }catch(e){finish(null)}
+ });
+}
+async function restoreSaveTarget(){
+ if(!directSaveSupported){loadingTarget=false;renderSaveState();return}
+ try{
+  const saved=await targetStore("get",null,data.id+"|"+pathKey);
+  if(saved&&saved.handle&&saved.handle.kind==="file"){
+   saveHandle=saved.handle;knownFile=saved.stamp||null;
+   if(await saveHandle.queryPermission({mode:"read"})==="granted"){
+    const file=await saveHandle.getFile(),text=await file.text();
+    if(fileHasChanged(file,knownFile)||knownFile&&knownFile.hash&&await textHash(text)!==knownFile.hash)saveError="Die verbundene Datei wurde zwischenzeitlich verändert. Bitte die aktuelle Datei erneut öffnen.";
+    else if(JSON.stringify(readStateFromText(text))===JSON.stringify(data))fileRevision=data.revision;
+   }
+  }
+ }catch(e){saveError=fileSaveError(e)}finally{loadingTarget=false;renderSaveState()}
+}
+async function rememberSaveTarget(){return targetStore("put",{handle:saveHandle,stamp:knownFile,revision:fileRevision},data.id+"|"+pathKey)}
+function fileStamp(file){return file?{lastModified:file.lastModified,size:file.size}:null}
+function fileHasChanged(file,stamp){return !!stamp&&(file.lastModified!==stamp.lastModified||file.size!==stamp.size)}
+async function textHash(text){
+ if(globalThis.crypto&&crypto.subtle){const bytes=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(text));return "sha256:"+Array.from(new Uint8Array(bytes),function(b){return b.toString(16).padStart(2,"0")}).join("")}
+ let hash=2166136261;for(let i=0;i<text.length;i++){hash^=text.charCodeAt(i);hash=Math.imul(hash,16777619)}return "local:"+text.length+":"+(hash>>>0).toString(16);
+}
+function stateHasContents(state){return state.areas.some(function(a){return !!a.image||a.pins.length>0})}
+function readStateFromText(text){
+ if(typeof text!=="string"||text.length>100*1024*1024)throw new Error("Die Datenquelle ist zu groß oder ungültig.");
+ const matches=Array.from(text.matchAll(/<script\b(?=[^>]*\s+id\s*=\s*(?:"app-state"|'app-state'))[^>]*>([\s\S]*?)<\/script\s*>/gi));
+ if(matches.length!==1)throw new Error("Kein eindeutiger eingebetteter Datenbestand gefunden. Bitte eine Poster-Tracker- oder Schaukasten-HTML-Datei wählen.");
+ try{return validateState(JSON.parse(matches[0][1]))}catch(e){throw new Error("Die Daten wurden nicht übernommen: "+e.message)}
+}
+function renderSaveOptions(){
+ $("saveTargetName").textContent=saveHandle?saveHandle.name:"Noch keine Datei verbunden";
+ $("saveTargetHelp").textContent=directSaveSupported?"„Speichern“ aktualisiert die verbundene Datei. „Daten importieren“ übernimmt nur die Daten und lässt die Quelle unverändert.":"Direktes Speichern ist hier nicht verfügbar. Die Datei in Desktop-Chrome oder Edge öffnen oder eine Sicherungskopie herunterladen.";
+ const error=saveError||importError;$("saveErrorText").hidden=!error;$("saveErrorText").textContent=error;
+ $("chooseSaveFileButton").disabled=!directSaveSupported||savingFile||loadingTarget||importingData;
+ $("openExistingFileButton").disabled=typeof window.showOpenFilePicker!=="function"||savingFile||loadingTarget||importingData;
+ $("backupButton").disabled=savingFile;$("importDataButton").disabled=savingFile||loadingTarget||importingData;
+ $("chooseSaveFileButton").textContent=saveHandle?"Speichern unter …":"Speicherdatei wählen & speichern";
+}
+function openSaveOptions(){renderSaveOptions();if(!$("saveDialog").open)$("saveDialog").showModal()}
+function fileSaveError(error){
+ if(error&&error.name==="NotAllowedError")return "Der Dateizugriff fehlt. Bitte mit „Speichern“ die Freigabe erteilen. Die Änderungen bleiben in der Anwendung.";
+ if(error&&error.name==="SecurityError")return "Direktes Speichern ist hier gesperrt. Bitte die HTML-Datei in Desktop-Chrome oder Edge öffnen.";
+ if(error&&error.name==="NotFoundError")return "Die Speicherdatei wurde verschoben oder entfernt. Bitte ein neues Speicherziel wählen.";
+ return error&&error.message?error.message:"Die Datei konnte nicht gespeichert werden. Die Änderungen bleiben in der Anwendung.";
+}
+async function saveFile(pickNew,automatic){
+ if(!automatic&&!commitPinEditor())return false;
+ if(savingFile||loadingTarget||importingData||drag)return false;
+ if(!directSaveSupported){if(!automatic)openSaveOptions();return false}
+ if(automatic&&(!saveHandle||saveError))return false;
+ savingFile=true;saveError="";importError="";renderSaveState();
+ let candidate=saveHandle,stream=null,succeeded=false;const usePicker=!!pickNew||!candidate;
+ try{
+  if(usePicker){
+   const options={id:"poster-tracker-save",suggestedName:pickNew?"FRANK-Tracker.html":saveHandle?saveHandle.name:"FRANK-Tracker.html",types:[{description:"Poster Tracker · HTML",accept:{"text/html":[".html"]}}]};
+   if(saveHandle)options.startIn=saveHandle;candidate=await window.showSaveFilePicker(options);
+  }else{
+   const permission={mode:"readwrite"},granted=await candidate.queryPermission(permission);
+   if(granted!=="granted"&&(automatic||await candidate.requestPermission(permission)!=="granted")){const denied=new Error("Dateizugriff fehlt");denied.name="NotAllowedError";throw denied}
+  }
+  const existing=await candidate.getFile(),existingText=existing.size?await existing.text():"",hash=await textHash(existingText);
+  const sameTarget=!usePicker||!!(saveHandle&&candidate.isSameEntry&&await candidate.isSameEntry(saveHandle));
+  if(sameTarget&&knownFile&&(fileHasChanged(existing,knownFile)||knownFile.hash&&hash!==knownFile.hash))throw new Error("Die Datei wurde außerhalb dieses Fensters geändert. Es wurde nichts überschrieben. Bitte die aktuelle Datei erneut öffnen oder einen neuen Dateinamen wählen.");
+  if(protectedImportSource&&existing.name===protectedImportSource.name&&hash===protectedImportSource.hash)throw new Error("Die Importquelle bleibt unverändert. Bitte „Poster Tracker.html“ unter einem anderen Dateinamen oder Speicherort speichern.");
+  if(existing.size){
+   const existingState=readStateFromText(existingText);
+   if(existingState.id&&existingState.id!==data.id&&stateHasContents(existingState))throw new Error("Die gewählte Datei enthält einen anderen Datenbestand. Bitte öffnen oder einen anderen Dateinamen wählen.");
+   if(usePicker&&!sameTarget&&stateHasContents(existingState)&&!confirm("Die gewählte Datei enthält bereits Daten. Diesen Stand durch den aktuellen Stand ersetzen?"))return false;
+  }
+  const savedRevision=data.revision,snapshot=buildSnapshot(),expectedHash=await textHash(snapshot);
+  const check=await candidate.getFile();if(fileHasChanged(check,fileStamp(existing))||await textHash(await check.text())!==hash)throw new Error("Die Datei wurde während des Speichervorgangs geändert. Es wurde nichts überschrieben.");
+  stream=await candidate.createWritable();await stream.write(snapshot);await stream.close();stream=null;
+  saveHandle=candidate;
+  const written=await candidate.getFile(),writtenHash=await textHash(await written.text());
+  if(writtenHash!==expectedHash)throw new Error("Die Datei wurde nach dem Schreiben erneut verändert. Bitte den aktuellen Dateistand prüfen.");
+  knownFile=Object.assign(fileStamp(written),{hash:writtenHash});fileRevision=savedRevision;succeeded=true;
+  await rememberSaveTarget().catch(function(){return null});
+  if($("saveDialog").open)$("saveDialog").close();
+  if(!automatic)toast("Datei gespeichert.");
+  return true;
+ }catch(e){
+  if(stream){try{await stream.abort()}catch(ignored){}}
+  if(e.name==="AbortError"){if(!automatic)toast("Speichern abgebrochen. Änderungen bleiben erhalten.")}
+  else{saveError=fileSaveError(e);toast(saveError)}
+  return false;
+ }finally{
+  savingFile=false;renderSaveState();renderSaveOptions();
+  if(succeeded&&data.revision!==fileRevision)scheduleAutoSave();
+ }
+}
+async function importDataFromFile(file){
+ if(!file||!commitPinEditor()||savingFile||loadingTarget||importingData)return false;
+ importingData=true;importError="";clearTimeout(autoSaveTimer);renderSaveState();
+ try{
+  if(file.size>100*1024*1024)throw new Error("Bitte eine HTML-Datei bis 100 MB wählen.");
+  const text=await file.text(),loaded=readStateFromText(text),count=loaded.areas.reduce(function(n,a){return n+a.pins.length},0),hash=await textHash(text);
+  if(!confirm("Daten aus „"+file.name+"“ übernehmen? "+loaded.areas.length+" Bereiche und "+count+" Schaukästen ersetzen den aktuellen Bestand. Ungespeicherte Änderungen gehen dabei verloren. Die Quelldatei bleibt unverändert."))return false;
+  clearTimeout(autoSaveTimer);cancelMapGesture();if(!loaded.id)loaded.id=uid();
+  data=loaded;fileRevision=-1;saveHandle=null;knownFile=null;saveError="";protectedImportSource={name:file.name,hash:hash};
+  pinContext=null;selectedPinId=null;editing=false;overviewScope=null;showHistory=false;overviewActive=false;planViews.clear();
+  $("showHistory").checked=false;persist(false);render();$("saveDialog").close();
+  toast(data.migrationNotice||"Daten übernommen. Bitte eine Speicherdatei für diese Programmversion wählen.");return true;
+ }catch(e){importError=e.message;toast(e.message);$("saveErrorText").textContent=e.message;$("saveErrorText").hidden=false;return false}
+ finally{importingData=false;renderSaveState();if(data.revision!==fileRevision)scheduleAutoSave()}
+}
+async function openExistingFile(){
+ if(!commitPinEditor()||savingFile||loadingTarget||importingData)return;
+ importingData=true;importError="";clearTimeout(autoSaveTimer);renderSaveState();
+ try{
+  const handles=await window.showOpenFilePicker({id:"poster-tracker-open",multiple:false,types:[{description:"Poster Tracker · HTML",accept:{"text/html":[".html",".htm"]}}]}),handle=handles[0],file=await handle.getFile(),text=await file.text(),loaded=readStateFromText(text);
+  const oldFormat=JSON.parse(Array.from(text.matchAll(/<script\b(?=[^>]*\s+id\s*=\s*(?:"app-state"|'app-state'))[^>]*>([\s\S]*?)<\/script\s*>/gi))[0][1]).schema===1;
+  if(oldFormat){importingData=false;await importDataFromFile(file);return}
+  if(data.revision!==fileRevision&&stateHasContents(data)&&!confirm("Die aktuelle Bearbeitung durch den gespeicherten Stand aus „"+file.name+"“ ersetzen?"))return;
+  clearTimeout(autoSaveTimer);cancelMapGesture();if(!loaded.id)loaded.id=uid();data=loaded;saveHandle=handle;knownFile=Object.assign(fileStamp(file),{hash:await textHash(text)});fileRevision=data.revision;saveError="";protectedImportSource=null;
+  pinContext=null;selectedPinId=null;editing=false;overviewScope=null;showHistory=false;overviewActive=false;planViews.clear();$("showHistory").checked=false;
+  persist(false);await rememberSaveTarget().catch(function(){return null});$("saveDialog").close();render();toast("Gespeicherten Stand geöffnet.");
+ }catch(e){if(e.name!=="AbortError"){importError=e.message;toast(e.message)}}
+ finally{importingData=false;renderSaveState();if(data.revision!==fileRevision)scheduleAutoSave()}
+}
+function downloadFile(blob,name){
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},15000);
+}
+function exportFile(){if(!commitPinEditor())return;downloadFile(new Blob([buildSnapshot()],{type:"text/html;charset=utf-8"}),"FRANK-Sicherung.html");toast("Sicherungskopie erstellt. Die verbundene Datei bleibt erhalten.")}
+function csvCell(value){let text=String(value==null?"":value);if(/^[\s\uFEFF]*[=+\-@\uFF1D\uFF0B\uFF0D\uFF20]/.test(text)||/^[\t\r\n]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"'}
+function buildHistoryCSV(state){
+ const rows=[["Schaukastennummer","Schaukastenname (aktueller Datenstand)","Gebäudebereich (aktueller Datenstand)","Plakattitel","Nicht mehr aushängen ab","Tatsächliches Wechseldatum"]];
+ state.areas.forEach(function(a){a.pins.forEach(function(p){p.history.forEach(function(h){rows.push([p.number,p.name,a.name,h.title,h.expiresOn?formatDate(h.expiresOn):"",formatDate(h.changedOn)])})})});
+ return "\uFEFF"+rows.map(function(row){return row.map(csvCell).join(";")}).join("\r\n")+"\r\n";
+}
+function exportHistory(){downloadFile(new Blob([buildHistoryCSV(data)],{type:"text/csv;charset=utf-8"}),"FRANK-Historie.csv");toast("Alle dokumentierten Plakatwechsel als CSV exportiert.")}
+function examplePlan(second){
+ const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740"><rect width="1200" height="740" fill="#f8fafc"/><g fill="#eff3f7" stroke="#9aacc0" stroke-width="5"><path d="M85 85h1030v570H85z"/><path d="M85 85h300v230H85zM85 425h300v230H85zM815 85h300v230H815zM815 425h300v230H815z"/><path d="M465 85h270v160H465zM465 495h270v160H465z"/></g><g fill="none" stroke="#f8fafc" stroke-width="14"><path d="M385 180v70m0 245v70m430-385v70m0 245v70M550 245h100m-100 250h100M550 655h100"/></g><g font-family="Arial,sans-serif" fill="#667b91" text-anchor="middle"><text x="235" y="200" font-size="21">'+(second?"Besprechung":"Garderobe")+'</text><text x="235" y="550" font-size="21">'+(second?"Büro":"Information")+'</text><text x="965" y="200" font-size="21">'+(second?"Büro":"Saal 1")+'</text><text x="965" y="550" font-size="21">'+(second?"Teeküche":"Saal 2")+'</text><text x="600" y="174" font-size="21">Treppe</text><text x="600" y="580" font-size="21">Eingang</text><text x="600" y="383" font-size="33" fill="#91a5bc" letter-spacing="5">'+(second?"NORDFLÜGEL":"FOYER")+'</text><text x="600" y="708" font-size="13" fill="#7f91a6">BEISPIELPLAN · FREI ERFUNDEN</text></g><g stroke="#b1bfce" stroke-width="2"><path d="M520 100v120m20-120v120m20-120v120m20-120v120m20-120v120m20-120v120m20-120v120m20-120v120"/></g></svg>';
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+}
+function loadDemo(){
+ if(stateHasContents(data)&&!confirm("Aktuelle Pläne und Inhalte durch ein Beispiel ersetzen?"))return;
+ cancelMapGesture();const a=uid(),b=uid();data.areas=[
+ {id:a,name:"Foyer",image:examplePlan(false),imageWidth:1200,imageHeight:740,pins:[
+ {id:uid(),number:1,name:"Eingangsbereich",current:{title:"Mario Barth",expiresOn:addDays(TODAY,-2)},history:[],x:.43,y:.73},
+ {id:uid(),number:2,name:"An der Garderobe",current:{title:"Dieter Nuhr",expiresOn:addDays(TODAY,2)},history:[{title:"Herbstkonzert",expiresOn:addDays(TODAY,-7),changedOn:addDays(TODAY,-8)}],x:.34,y:.38}]},
+ {id:b,name:"Nordflügel",image:examplePlan(true),imageWidth:1200,imageHeight:740,pins:[
+ {id:uid(),number:3,name:"Am Treppenaufgang",current:{title:"The Australian Pink Floyd Show",expiresOn:""},history:[],x:.63,y:.33}]}];
+ delete data.overview;overviewActive=false;data.activeAreaId=a;data.nextNumber=4;data.demo=true;data.migrationNotice="";editing=false;selectedPinId=null;pinContext=null;showHistory=false;$("showHistory").checked=false;change("Beispiel geladen.");
+}
+function clearDemo(){if(!confirm("Beispielpläne und Beispielinhalte leeren?"))return;cancelMapGesture();const id=uid();delete data.overview;overviewActive=false;data.areas=[{id:id,name:"Gebäudeteil 1",image:"",imageWidth:1600,imageHeight:1000,pins:[]}];data.activeAreaId=id;data.nextNumber=1;data.demo=false;editing=false;selectedPinId=null;pinContext=null;change("Bereit für deinen Gebäudeplan.")}
+document.querySelectorAll(".close-dialog").forEach(function(b){b.addEventListener("click",function(){b.closest("dialog").close()})});
+document.querySelectorAll("dialog").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}})});
+let helpDrag=null;
+function constrainHelp(){
+ const box=$("helpPopout");if(box.hidden)return;
+ if(window.innerWidth<=650){box.style.left="12px";box.style.top="60px";return}
+ const r=box.getBoundingClientRect();box.style.left=clamp(r.left,8,Math.max(8,window.innerWidth-r.width-8))+"px";box.style.top=clamp(r.top,8,Math.max(8,window.innerHeight-r.height-8))+"px";
+}
+function toggleHelp(){const box=$("helpPopout");box.hidden=!box.hidden;$("helpButton").setAttribute("aria-expanded",String(!box.hidden));if(!box.hidden){constrainHelp();$("helpTitlebar").focus()}}
+$("helpButton").addEventListener("click",toggleHelp);
+$("closeHelpButton").addEventListener("click",function(){$("helpPopout").hidden=true;helpDrag=null;$("helpButton").setAttribute("aria-expanded","false");$("helpButton").focus()});
+$("helpTitlebar").addEventListener("pointerdown",function(e){
+ if(window.innerWidth<=650||e.button!==0||e.target.closest("button"))return;
+ const r=$("helpPopout").getBoundingClientRect();helpDrag={x:e.clientX,y:e.clientY,left:r.left,top:r.top};this.setPointerCapture(e.pointerId);e.preventDefault();
+});
+$("helpTitlebar").addEventListener("pointermove",function(e){if(!helpDrag)return;$("helpPopout").style.left=(helpDrag.left+e.clientX-helpDrag.x)+"px";$("helpPopout").style.top=(helpDrag.top+e.clientY-helpDrag.y)+"px";constrainHelp()});
+["pointerup","pointercancel"].forEach(function(type){$("helpTitlebar").addEventListener(type,function(e){helpDrag=null;if(this.hasPointerCapture(e.pointerId))this.releasePointerCapture(e.pointerId)})});
+$("helpTitlebar").addEventListener("keydown",function(e){
+ if(window.innerWidth<=650||!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)||e.target.closest("button"))return;
+ e.preventDefault();const r=$("helpPopout").getBoundingClientRect();$("helpPopout").style.left=(r.left+(e.key==="ArrowLeft"?-10:e.key==="ArrowRight"?10:0))+"px";$("helpPopout").style.top=(r.top+(e.key==="ArrowUp"?-10:e.key==="ArrowDown"?10:0))+"px";constrainHelp();
+});
+window.addEventListener("resize",constrainHelp);
+$("saveButton").addEventListener("click",function(){saveFile(false)});
+$("saveOptionsButton").addEventListener("click",openSaveOptions);
+$("chooseSaveFileButton").addEventListener("click",function(){saveFile(true)});
+$("openExistingFileButton").addEventListener("click",openExistingFile);
+$("backupButton").addEventListener("click",exportFile);
+$("addAreaButton").addEventListener("click",function(){openArea(null)});
+$("editModeButton").addEventListener("click",function(){if(!commitPinEditor())return;editing=!editing;render()});
+$("clearDemoButton").addEventListener("click",clearDemo);
+$("overviewStatus").addEventListener("click",function(){overviewScope=null;renderAreaNavigation();renderOverviewTable();renderSchedule();$("schedulePanel").open=true;$("schedulePanel").scrollIntoView({block:"nearest",behavior:"auto"})});
+document.addEventListener("keydown",function(e){
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="p"&&!e.altKey){
+  e.preventDefault();if(document.querySelector("dialog[open]")){toast("Bitte den geöffneten Dialog zuerst abschließen.");return}printPlan();return;
+ }
+ if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"&&!e.altKey){
+  e.preventDefault();if(document.querySelector("dialog[open]:not(#saveDialog)")){toast("Bitte den geöffneten Dialog zuerst abschließen.");return}saveFile(false);
+ }
+ if(e.key==="Escape"&&!document.querySelector("dialog[open]")&&pinContext){e.preventDefault();closePinEditor(true)}
+});
+function refreshDay(){const t=todayISO();if(t!==TODAY){if(pinContext)readEditorDraft();TODAY=t;render()}}
+window.addEventListener("focus",refreshDay);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)refreshDay()});
+setInterval(refreshDay,60000);
+window.addEventListener("storage",function(e){if(e.key==="poster-tracker:data:"+data.id&&e.newValue)toast("Der Stand wurde in einem anderen Fenster geändert. Zum Übernehmen die Seite neu laden.")});
+window.addEventListener("beforeunload",function(e){if(data.revision!==fileRevision||editorDirty()){e.preventDefault();e.returnValue=""}});
+
+function closeContextMenu(){const menu=$("contextMenu");menu.hidden=true;menu.replaceChildren();}
+function showContextMenu(anchor,items){
+ closeContextMenu();contextTarget=anchor;const menu=$("contextMenu");
+ items.forEach(function(item){const button=document.createElement("button");button.type="button";button.setAttribute("role","menuitem");button.textContent=item.label;button.addEventListener("click",function(){closeContextMenu();item.run()});menu.appendChild(button)});
+ menu.hidden=false;const r=anchor.getBoundingClientRect();menu.style.left=clamp(r.left,8,Math.max(8,window.innerWidth-300))+"px";menu.style.top=clamp(r.bottom+6,8,Math.max(8,window.innerHeight-items.length*48-20))+"px";menu.querySelector("button").focus();
+}
+function showAreaMenu(id,anchor){showContextMenu(anchor,[{label:"Plan und Namen bearbeiten …",run:function(){openArea(id)}}])}
+function showMapPinMenu(id,anchor){
+ const item=allPins().find(function(item){return item.pin.id===id});if(!item||!anchor)return;
+ const actions=[{label:"Hier bearbeiten",run:function(){if(closePinEditor(false))beginPinEdit(item.area.id,item.pin,false)}},{label:"Im Gebäudeplan öffnen",run:function(){navigateToPin(item.area.id,id)}}];
+ if(editing)actions.push({label:"Markierung von Karte entfernen",run:function(){if(!closePinEditor(false))return;data.overview.placements=data.overview.placements.filter(function(p){return p.pinId!==id});change("Kartenmarkierung entfernt. Der Schaukasten bleibt erhalten.")}});
+ showContextMenu(anchor,actions);
+}
+function choosePlacement(position){
+ const placed=new Set(overviewData().placements.map(function(p){return p.pinId})),items=allPins().filter(function(item){return !placed.has(item.pin.id)});
+ if(!items.length){toast("Alle vorhandenen Schaukästen sind bereits auf dieser Karte platziert.");return}
+ placementPosition=position;$("existingPin").innerHTML=items.map(function(item){return '<option value="'+esc(item.pin.id)+'">#'+item.pin.number+' · '+esc(item.pin.name)+' · '+esc(item.area.name)+'</option>'}).join("");$("placementDialog").showModal();$("existingPin").focus();
+}
+$("placeExistingButton").addEventListener("click",function(){
+ const id=$("existingPin").value,item=allPins().find(function(item){return item.pin.id===id});if(!placementPosition||!item)return;
+ const o=overviewData(true);if(!o.placements.some(function(p){return p.pinId===id}))o.placements.push({pinId:id,x:placementPosition.x,y:placementPosition.y});
+ placementPosition=null;$("placementDialog").close();change("Schaukasten auf der Karte platziert.");
+});
+$("cancelPlacementButton").addEventListener("click",function(){placementPosition=null;$("placementDialog").close()});
+$("contextMenu").addEventListener("keydown",function(e){
+ const buttons=Array.from(this.querySelectorAll("button")),index=buttons.indexOf(document.activeElement);
+ if(e.key==="Escape"){e.preventDefault();closeContextMenu();if(contextTarget)contextTarget.focus()}
+ else if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();buttons[(index+(e.key==="ArrowDown"?1:-1)+buttons.length)%buttons.length].focus()}
+});
+document.addEventListener("pointerdown",function(e){if(!e.target.closest("#contextMenu"))closeContextMenu()});
+
+persist(false);render();restoreSaveTarget();
+if(cacheRecovered)setTimeout(function(){toast("Der zuletzt bearbeitete Stand wurde wiederhergestellt.")},350);
+})();
+
+</script>
+</body>
+</html>

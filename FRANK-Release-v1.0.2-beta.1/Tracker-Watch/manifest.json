@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "F.R.A.N.K.",
+  "version": "1.0.2",
+  "minimum_chrome_version": "127",
+  "description": "Persönliche Fristenübersicht für den F.R.A.N.K. Tracker. Liest ausschließlich eine ausgewählte lokale HTML-Datei.",
+  "author": "Linus Terbeck",
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications"
+  ],
+  "optional_host_permissions": [
+    "file:///*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "F.R.A.N.K. – Fristenübersicht öffnen",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src file:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'"
+  },
+  "version_name": "1.0.2-beta.1"
+}
