@@ -20,21 +20,29 @@ Einen tatsächlichen Plakatwechsel mit „Plakat gewechselt“ dokumentieren. �
 
 Die Erweiterung liest ausschließlich die gewählte lokale Datei beziehungsweise einen Explorer-erreichbaren Pfad. Standard: drei Tage vorher plus Stichtag. Warnzeitpunkte und persönliche Pausen sind einstellbar. Die Quelle wird beim vollständigen Browserstart oder über „Aktualisieren“ eingelesen; ohne Zugriff bleibt der letzte gültige Stand aktiv.
 
-Eine bestehende entpackte Erweiterung am bisherigen Ordnerpfad ersetzen und neu laden. Eine vorherige Deinstallation kann persönliche Einstellungen löschen.
+**Tracker öffnen:** Der Button oben prüft die tatsächliche Zieldatei lesend auf die versionsfreie Kennung im HTML-Header, gültige Daten und die passende Datenbestands-ID. Erst danach öffnet er die HTML-Datei im normalen Browserfenster. Eine fehlende Kennung, ein anderer Datenbestand, ungültige Daten oder eine nicht erreichbare Datei verhindern das Öffnen. Der letzte gespeicherte Stand, Erinnerungen, Pausen und Abgleichzeitpunkt bleiben unverändert. Diese Prüfung erfolgt ausschließlich beim Klick; sie ist kein zusätzlicher Fristenabgleich und erzeugt keine Hintergrundüberwachung.
+
+Bei Einrichtung über einen vollständigen Pfad wird dieser auch zum Öffnen verwendet. Nach der Dateiauswahl per Dialog den vollständigen Pfad derselben Datei im gleichen Einrichtungsbereich einmal ergänzen (Explorer → Rechtsklick auf die Datei → „Als Pfad kopieren“). Über „Browserfreigabe einrichten“ in den Erweiterungsdetails einmal „Zugriff auf Datei-URLs zulassen“ einschalten. Falls noch nötig, anschließend „Prüfzugriff erlauben“ bestätigen. Die bereits vorhandene optionale Dateifreigabe wird nur nach diesem ausdrücklichen Klick angefragt. Das reine Einlesen per Dateiauswahl bleibt ohne sie nutzbar.
+
+Kennung und Datenbestands-ID vermeiden Verwechslungen. Sie sind keine digitale Signatur und kein Nachweis gegen gezielte Manipulation einer Datei.
+
+Für eine gemeinsame Arbeitsdatei die Einstellungen mit „Dateipfad mitgeben“ exportieren. Empfänger bestätigen beim Import „Dateipfad übernehmen“ und richten ihre Browserfreigabe ein. Der Pfad muss auf allen Rechnern auf dieselbe Datei zeigen; die vorhandenen Netzlaufwerksrechte gelten weiterhin.
+
+Für dieses Update nur den Inhalt des bisherigen Ordners `Tracker-Watch` am gleichen Speicherort ersetzen und die Erweiterung neu laden. Die bereits befüllte Tracker-Arbeitsdatei weiterverwenden; sie nicht durch die leere Vorlage aus dem Paket ersetzen. Eine vorherige Deinstallation der Erweiterung kann persönliche Einstellungen löschen.
 
 ## Anleitung und Versionsstand
 
 Die ausführliche Bedienung beider Programme steht im beiliegenden **FRANK-Handbuch.pdf**.
 
-Vorabversion `v1.0.0-beta.1`. Die praktische Windows-/Browserabnahme ist noch offen. Die Erweiterung wird als entpacktes Paket bereitgestellt.
+Vorabversion `v1.0.2-beta.1`. Die praktische Windows-/Browserabnahme ist noch offen. Die Erweiterung wird als entpacktes Paket bereitgestellt.
 
 ## Lizenz und Herkunft
 
 MIT-Lizenz, siehe `LICENSE`. Nutzung, Änderung, Weitergabe und Verkauf sind erlaubt; der Copyright- und Lizenzhinweis muss in Kopien oder wesentlichen Teilen der Software erhalten bleiben.
 
-Konzeption und Entwicklung: Linus Terbeck. Fehlermeldungen können über die GitHub-Issues des Projekts gemeldet werden. Es gibt keine zugesagten Support- oder Wartungsfristen.
+Konzept, Anforderungen und Projektgestaltung: Linus Terbeck. Fehlermeldungen können über die GitHub-Issues des Projekts gemeldet werden. Es gibt keine zugesagten Support- oder Wartungsfristen.
 
-Code und Handbuch wurden mit Unterstützung von Codex erstellt. Das Kalender-Auge-Logo wurde mit ChatGPT generiert.
+Code und Handbuch wurden mithilfe von ChatGPT/Codex erstellt. Das Kalender-Auge-Logo wurde mit ChatGPT generiert.
 
 Die Programme liefern keine externen Softwarebibliotheken, Icon-Sammlungen oder Schriftdateien mit. Die Oberfläche verwendet auf dem jeweiligen Rechner vorhandene Schriften. Im PDF-Handbuch sind ausschließlich die benötigten Zeichen folgender Schriften eingebettet:
 
